@@ -145,8 +145,6 @@ a.tel{color:var(--ink2);font-size:14px;text-decoration:none;border-bottom:1px so
 .gal button:focus-visible{outline:2px solid #b08f52;outline-offset:2px}
 .gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
 .gal button:hover img{transform:scale(1.04)}
-.gal .more{display:none}
-.gal.all .more{display:block}
 .lb{position:fixed;top:0;bottom:0;left:max(0px,calc(50% - 195px));width:min(390px,100%);z-index:80;background:rgba(28,32,20,.98);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .35s;touch-action:pan-y}
 .lb.on{opacity:1;pointer-events:auto}
 .lb img{max-width:100%;max-height:78vh;object-fit:contain;display:block;user-select:none;-webkit-user-drag:none}
@@ -421,7 +419,6 @@ svg.map{display:block;width:100%;max-width:322px;height:auto;margin:40px auto 0;
   <section>
     <div class="hd rv"><p class="script gold">Gallery</p><h2>우리의 순간</h2></div>
     <div class="gal rv" id="gal"></div>
-    <button class="btn rv" id="galmore" type="button">사진 더보기</button>
   </section>
 
   <!-- venue -->
@@ -612,9 +609,8 @@ $('copy').addEventListener('click',async()=>{const t=$('addr').textContent,ts=$(
   ts.classList.add('on');setTimeout(()=>ts.classList.remove('on'),2200)});
 
 /* ---------- gallery ---------- */
-const N=17,SHOW=9,pad=n=>String(n).padStart(2,'0'),gal=$('gal');
-gal.innerHTML=Array.from({length:N},(_,i)=>`<button type="button" data-i="${i}"${i>=SHOW?' class="more"':''} aria-label="사진 ${i+1} 크게 보기"><img src="images/thumb/${pad(i+1)}.jpg" alt="" loading="lazy" decoding="async"></button>`).join('');
-$('galmore').addEventListener('click',e=>{gal.classList.add('all');e.currentTarget.remove()});
+const N=17,pad=n=>String(n).padStart(2,'0'),gal=$('gal');
+gal.innerHTML=Array.from({length:N},(_,i)=>`<button type="button" data-i="${i}" aria-label="사진 ${i+1} 크게 보기"><img src="images/thumb/${pad(i+1)}.jpg" alt="" loading="lazy" decoding="async"></button>`).join('');
 const lb=$('lb'),lbimg=$('lbimg');let cur=0,lastFocus=null;
 function show(i){cur=(i+N)%N;lbimg.src=`images/${pad(cur+1)}.jpg`;lbimg.alt=`사진 ${cur+1}`;$('lbct').textContent=`${cur+1} / ${N}`;
   new Image().src=`images/${pad((cur+1)%N+1)}.jpg`}
@@ -662,10 +658,14 @@ let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!op
 
 /* ---------- petals ---------- */
 function petals(){if(reduce)return;const box=document.createElement('div');box.className='petals';box.setAttribute('aria-hidden','true');
-  const cols=[['#fffaf0','#efe5cc'],['#e4ecd2','#c6d4a8'],['#f3e4bd','#dcc58f']];let h='';
-  for(let i=0;i<15;i++){const c=cols[i%3],id='pg'+i,w=(12+rnd()*10).toFixed(0);
-    h+=`<span class="petal" style="--x:${(4+rnd()*88).toFixed(1)}%;--t:${(8+rnd()*5).toFixed(1)}s;--dl:${(rnd()*3.2).toFixed(2)}s;--s:${(2.4+rnd()*1.6).toFixed(1)}s;--r:${(5+rnd()*5).toFixed(1)}s;--w:${w}px"><i><svg viewBox="0 0 20 26"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><path d="M10 25C5.5 22 2.5 16 3 10C3.4 5.5 6.4 3 8.6 4.2L10 6.4L11.4 4.2C13.6 3 16.6 5.5 17 10C17.5 16 14.5 22 10 25Z" fill="url(#${id})" stroke="rgba(120,110,70,.22)" stroke-width=".45"/></svg></i></span>`}
-  box.innerHTML=h;document.body.appendChild(box);setTimeout(()=>box.remove(),19000)}
+  // muted petals and leaves: ivory, sage, dusty olive, soft beige-gold
+  const cols=[['#f8f3e6','#e8dfc8'],['#dfe4cf','#bcc6a2'],['#c9cdae','#a3a982'],['#eee3cb','#d6c59e'],['#e9ecdc','#cdd3b6']];
+  const PET='M10 25C5.5 22 2.5 16 3 10C3.4 5.5 6.4 3 8.6 4.2L10 6.4L11.4 4.2C13.6 3 16.6 5.5 17 10C17.5 16 14.5 22 10 25Z';
+  const LEAF='M10 25.5C5 20 3.2 13 6 7C7.4 4 9 2.2 10 .8C11 2.2 12.6 4 14 7C16.8 13 15 20 10 25.5Z';
+  let h='';
+  for(let i=0;i<20;i++){const leaf=i%2===1,c=leaf?cols[[1,2,4][i%3]]:cols[[0,3,0,4][i%4]],id='pg'+i,w=(leaf?10+rnd()*8:11+rnd()*9).toFixed(0);
+    h+=`<span class="petal" style="--x:${(2+rnd()*92).toFixed(1)}%;--t:${(14+rnd()*7).toFixed(1)}s;--dl:${(rnd()*6).toFixed(2)}s;--s:${(3.2+rnd()*2).toFixed(1)}s;--r:${(8+rnd()*7).toFixed(1)}s;--w:${w}px"><i><svg viewBox="0 0 20 26"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><path d="${leaf?LEAF:PET}" fill="url(#${id})" stroke="rgba(110,105,70,.2)" stroke-width=".45"/>${leaf?'<path d="M10 24C10 18 10 10 10 3" fill="none" stroke="rgba(90,95,60,.28)" stroke-width=".5"/>':''}</svg></i></span>`}
+  box.innerHTML=h;document.body.appendChild(box);setTimeout(()=>box.remove(),28000)}
 
 /* ---------- open envelope ---------- */
 async function openEnv(){if(opened)return;opened=true;
