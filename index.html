@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이세호 · 서예은 결혼합니다</title>
-<meta name="description" content="2027.03.06(토) 오후4시 30분 / 빌라드지디 안산 5층 그랜드볼룸홀">
+<meta name="description" content="2027.03.06(토) 오후 4시 30분&#10;빌라드지디 안산 5층 그랜드볼룸홀">
 <meta property="og:type" content="website">
 <meta property="og:title" content="이세호 ♥ 서예은 결혼합니다">
-<meta property="og:description" content="2027.03.06(토) 오후4시 30분 / 빌라드지디 안산 5층 그랜드볼룸홀">
+<meta property="og:description" content="2027.03.06(토) 오후 4시 30분&#10;빌라드지디 안산 5층 그랜드볼룸홀">
 <meta property="og:url" content="https://sye1214-source.github.io/wedding/">
 <meta property="og:image" content="https://sye1214-source.github.io/wedding/images/og-photo.jpg">
 <meta property="og:image:width" content="1200">
@@ -913,8 +913,18 @@ if(new URLSearchParams(location.search).get('open')==='1'||location.hash==='#ope
   const say=t=>{const ts=$('toast2');ts.textContent=t;ts.classList.add('on');setTimeout(()=>ts.classList.remove('on'),2600)};
   async function copy(){try{await navigator.clipboard.writeText(url());return true}catch(e){return false}}
   $('shareLink').addEventListener('click',async()=>say(await copy()?'링크가 복사되었어요':'링크 복사가 지원되지 않는 환경이에요'));
+  /* Kakao JavaScript key (developers.kakao.com → 내 애플리케이션 → 앱 키). Empty = use the phone's share sheet. */
+  const KAKAO_KEY='';
+  const TITLE='이세호 ♥ 서예은 결혼합니다',DESC='2027.03.06(토) 오후 4시 30분\n빌라드지디 안산 5층 그랜드볼룸홀';
+  let kakao=null;
+  if(KAKAO_KEY){const sc=document.createElement('script');sc.src='https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js';sc.crossOrigin='anonymous';
+    sc.onload=()=>{try{if(!Kakao.isInitialized())Kakao.init(KAKAO_KEY);kakao=Kakao}catch(e){}};document.head.appendChild(sc)}
   $('shareKakao').addEventListener('click',async()=>{
-    if(navigator.share){try{await navigator.share({title:'이세호 ♥ 서예은 결혼합니다',text:'2027.03.06(토) 오후4시 30분 / 빌라드지디 안산 5층 그랜드볼룸홀',url:url()});return}catch(e){if(e&&e.name==='AbortError')return}}
+    const home=url(),base=home.replace(/[^/]*$/,'');
+    if(kakao){try{kakao.Share.sendDefault({objectType:'feed',
+      content:{title:TITLE,description:DESC,imageUrl:base+'images/og-photo.jpg',imageWidth:1200,imageHeight:1555,link:{mobileWebUrl:home,webUrl:home}},
+      buttons:[{title:'모바일 청첩장 보기',link:{mobileWebUrl:home,webUrl:home}}]});return}catch(e){}}
+    if(navigator.share){try{await navigator.share({title:TITLE,text:DESC,url:home});return}catch(e){if(e&&e.name==='AbortError')return}}
     say(await copy()?'링크를 복사했어요. 카카오톡 대화창에 붙여 넣어 주세요':'링크 복사가 지원되지 않는 환경이에요')})}
 }
 </script>
