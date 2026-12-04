@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ko" class="lock">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이세호 · 서예은 결혼합니다</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Nanum+Myeongjo:wght@400;700;800&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 조용하고 다정한 초대. 여백이 말하게.
+   IDEA: 실링으로 봉한 아이보리 봉투 속, 활판 인쇄된 카드 한 장.
+   PICTURE: 가는 펜선으로 그린 들꽃·잎사귀(코드로 그린 손그림 SVG), 올리브 왁스 실링.
+   COLOUR and TYPE: 아이보리 종이, 짙은 올리브 잉크, 금박 그라데이션. 나눔명조 + Cormorant + Pinyon Script.
+   LAYOUT: 390px 한 줄 칼럼, 중앙 정렬, 섹션마다 넉넉한 여백. */
+:root{--paper:#f6f0e2;--paper2:#ede4cf;--ink:#36422a;--ink2:#56613f;--soft:#7f846a;--line:rgba(54,66,42,.2);--olive:#3e4b2c;color-scheme:light;
+--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .27 0 0 0 0 .15 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html.lock,html.lock body{overflow:hidden;height:100%}
+body{background:#ddd5c0;color:var(--ink);font:16px/1.95 "Nanum Myeongjo","AppleMyungjo","Batang",serif;overflow-x:clip;-webkit-font-smoothing:antialiased;word-break:keep-all}
+.stage{position:relative;width:min(390px,100%);margin:0 auto;min-height:100vh;background:var(--paper) var(--grain);box-shadow:0 0 70px rgba(50,45,20,.14);overflow:hidden}
+.gold{background:linear-gradient(100deg,#8c6a2f 0%,#c4a25d 32%,#ead8a6 48%,#b8954f 62%,#8c6a2f 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.script{font-family:"Pinyon Script",cursive;font-weight:400;line-height:1.1}
+.en{font-family:"Cormorant Garamond",serif;font-style:italic}
+svg.art{display:block;margin:0 auto;overflow:visible}
+.art .st{fill:none;stroke:var(--ink);stroke-width:.9;stroke-linecap:round;stroke-linejoin:round}
+.art .lf{fill:var(--paper);stroke:var(--ink);stroke-width:.85;stroke-linejoin:round}
+.art .pt{fill:var(--paper);stroke:var(--ink);stroke-width:.8}
+.art .gd{fill:url(#gfoil)}
+.art .gs{fill:none;stroke:url(#gfoil);stroke-width:1}
+
+/* sections */
+section{padding:104px 34px;text-align:center;position:relative}
+.cover{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:64px 30px}
+.cover::before,.cover::after{content:"";position:absolute;pointer-events:none;border:1px solid rgba(176,143,82,.55)}
+.cover::before{inset:16px}.cover::after{inset:21px;border-color:rgba(54,66,42,.16)}
+.kick{font-size:18px;color:var(--soft);margin:0 0 6px}
+.cover .bq{width:230px;height:184px}
+.cover .duo{font-size:50px;margin:2px 0 8px;padding:0 6px}
+.rule{width:56px;height:1px;margin:18px auto;background:linear-gradient(90deg,transparent,#b08f52,transparent)}
+.names{font-size:22px;font-weight:700;letter-spacing:.2em;margin:0;line-height:1.6}
+.names i{font-style:normal;font-weight:400;color:var(--soft);letter-spacing:0;margin:0 .35em 0 .15em}
+.when{margin:14px 0 0;font-size:15px;color:var(--ink2);line-height:1.8}
+.when b{font-variant-numeric:lining-nums;display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:21px;letter-spacing:.08em;color:var(--ink)}
+.hd .script{font-size:42px;margin:0}
+.hd h2{font-size:15px;font-weight:700;letter-spacing:.32em;margin:4px 0 0;padding-left:.32em;color:var(--ink2)}
+.poem{margin:40px 0 0;font-size:16px;line-height:2.15}
+.poem p{margin:0 0 26px}
+.sign{margin-top:34px;font-size:15px;color:var(--ink2)}
+.sign b{font-size:17px;color:var(--ink);letter-spacing:.06em}
+.div{width:170px;height:36px;margin:44px auto 0}
+.lead{margin:30px 0 0;font-size:17px;font-weight:700;line-height:1.8}
+.lead span{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+.cal{margin:38px auto 0;max-width:300px;padding:26px 0 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cal .mo{display:flex;align-items:baseline;justify-content:center;gap:12px;margin-bottom:16px}
+.cal .mo b{font-variant-numeric:lining-nums;font-family:"Cormorant Garamond",serif;font-weight:400;font-size:40px;line-height:1}
+.cal .mo span{font-size:18px}
+.grid{font-variant-numeric:lining-nums;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:6px;font-family:"Cormorant Garamond",serif;font-size:18px}
+.grid .w{font-family:"Nanum Myeongjo",serif;font-size:13px;color:var(--soft);padding-bottom:6px}
+.grid div{height:38px;display:grid;place-items:center;position:relative}
+.grid .su{color:#9a7b45}
+.grid .on{color:var(--paper);font-weight:500}
+.grid .on svg{position:absolute;left:50%;top:50%;width:46px;height:46px;transform:translate(-50%,-50%);overflow:visible}
+.grid .on span{position:relative}
+.dd{display:flex;justify-content:center;gap:8px;margin:40px 0 0}
+.dd div{width:64px;padding:12px 0 8px;border:1px solid var(--line);background:rgba(255,253,246,.45)}
+.dd b{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:30px;line-height:1.1;font-variant-numeric:lining-nums tabular-nums}
+.dd span{font-size:12px;color:var(--soft)}
+.left{margin:26px 0 0;font-size:15px}
+.left em{font-style:normal;font-weight:800;font-size:17px}
+.venue{font-size:25px;font-weight:800;letter-spacing:.08em;margin:34px 0 0;line-height:1.5}
+.room{margin:2px 0 0;font-size:16px;color:var(--ink2)}
+.house{width:300px;max-width:100%;height:182px;margin:36px auto 0}
+.addr{margin:26px 0 0;font-size:15px;line-height:1.8}
+.btn{appearance:none;font:inherit;font-size:14px;color:var(--ink);background:transparent;border:1px solid rgba(54,66,42,.45);border-radius:999px;min-height:44px;padding:0 24px;margin-top:20px;cursor:pointer;transition:background .25s,color .25s}
+.btn:hover{background:var(--olive);color:var(--paper)}
+.btn:focus-visible{outline:2px solid #b08f52;outline-offset:3px}
+.addr .sub{font-size:13px;color:var(--soft)}
+.maps{display:flex;justify-content:center;gap:8px;margin-top:22px}.maps .btn{margin:0;display:inline-flex;align-items:center;text-decoration:none}
+.toast{display:block;height:22px;margin-top:8px;font-size:13px;color:var(--soft);opacity:0;transition:opacity .3s}
+.toast.on{opacity:1}
+footer{padding:40px 34px 72px;text-align:center}
+footer .script{font-size:34px;margin:18px 0 0}
+footer p{margin:2px 0 0;font-family:"Cormorant Garamond",serif;font-size:16px;letter-spacing:.12em;color:var(--soft)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity 1.3s ease,transform 1.3s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+html.lock .cover .rv{opacity:0;transform:translateY(22px);transition:none}
+
+/* envelope overlay */
+.ov{position:fixed;top:0;bottom:0;left:max(0px,calc(50% - 195px));width:min(390px,100%);z-index:50;background:radial-gradient(120% 80% at 50% 45%,#f7f1e4 0%,#ebe2cc 100%);background-image:var(--grain),radial-gradient(120% 80% at 50% 45%,#f7f1e4 0%,#e8dec6 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .9s ease;-webkit-tap-highlight-color:transparent}
+.ov.gone{opacity:0;pointer-events:none}
+.ov .top{font-size:19px;color:var(--soft);margin:0 0 34px;transition:opacity .6s}
+.ov .hint{font-size:14px;color:var(--ink2);margin:48px 0 0;letter-spacing:.06em;animation:breathe 2.6s ease-in-out infinite;transition:opacity .5s}
+.ov.go .top,.ov.go .hint{opacity:0;animation:none}
+@keyframes breathe{50%{opacity:.35}}
+.env{position:relative;width:min(326px,84vw);aspect-ratio:326/220;cursor:pointer;transition:opacity .7s ease,transform .7s ease;filter:drop-shadow(0 18px 22px rgba(60,50,20,.16)) drop-shadow(0 3px 4px rgba(60,50,20,.12))}
+.env:focus-visible{outline:2px solid #b08f52;outline-offset:8px}
+.env>*{position:absolute}
+.env svg{display:block;width:100%;height:100%}
+.back{inset:0;z-index:1}
+.card{left:5.5%;width:89%;top:5%;height:91%;z-index:3;background:#fbf7ec var(--grain);box-shadow:0 0 0 1px rgba(54,66,42,.08),0 -4px 14px rgba(60,50,20,.08);display:flex;flex-direction:column;align-items:center;padding-top:14px;transition:transform 1.2s cubic-bezier(.3,.6,.15,1)}
+.mini{text-align:center}
+.mini .script{font-size:30px}
+.mini p{margin:0;font-family:"Cormorant Garamond",serif;font-size:13px;letter-spacing:.2em;color:var(--soft)}
+.mini svg{width:96px;height:30px;margin:2px auto 0}
+.pocket{inset:0;z-index:4}
+.fw{left:0;top:0;width:100%;height:59%;z-index:5;perspective:900px}
+.flap{position:absolute;inset:0;transform-origin:50% 0;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.45,.05,.25,1)}
+.flap svg{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flap .fb{transform:rotateX(180deg)}
+.seal{z-index:7;left:50%;top:59%;width:74px;height:74px;margin:-50px 0 0 -37px}
+.seal svg{filter:drop-shadow(0 3px 3px rgba(30,30,10,.35))}
+.ov.go .seal{animation:drop .85s cubic-bezier(.55,0,.8,.4) forwards}
+@keyframes drop{0%{transform:none}18%{transform:translate(2px,-6px) rotate(-6deg) scale(1.04)}100%{transform:translate(18px,330px) rotate(38deg);opacity:0}}
+.ov.flip .flap{transform:rotateX(180deg)}
+.ov.under .fw{z-index:2}
+.ov.rise .card{transform:translateY(-58%)}
+.ov.fade .env{opacity:0}
+.fill{position:absolute;z-index:60;background:#fbf7ec var(--grain);display:flex;flex-direction:column;align-items:center;padding-top:14px;transition:all .95s cubic-bezier(.6,.05,.25,1);box-shadow:0 10px 40px rgba(60,50,20,.18)}
+.fill .mini{transition:opacity .5s}
+.fill.big{left:0!important;top:0!important;width:100%!important;height:100%!important;box-shadow:none;background-color:var(--paper)}
+.fill.big .mini{opacity:0}
+@media (prefers-reduced-motion:reduce){.rv,.card,.flap,.fill,.ov{transition:none!important}.ov .hint{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gfoil" x1="0" y1="0" x2="1" y2=".35">
+      <stop offset="0" stop-color="#8c6a2f"/><stop offset=".35" stop-color="#c7a660"/><stop offset=".5" stop-color="#ecdcab"/><stop offset=".66" stop-color="#b8954f"/><stop offset="1" stop-color="#8a682e"/>
+    </linearGradient>
+    <radialGradient id="wax" cx=".38" cy=".32" r=".8">
+      <stop offset="0" stop-color="#6d7a48"/><stop offset=".45" stop-color="#47552f"/><stop offset="1" stop-color="#28321a"/>
+    </radialGradient>
+    <linearGradient id="paperG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3ecdb"/><stop offset="1" stop-color="#e9dfc7"/></linearGradient>
+    <linearGradient id="sideG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ebe2cb"/><stop offset="1" stop-color="#f2ead8"/></linearGradient>
+    <pattern id="liner" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <rect width="26" height="26" fill="#3e4b2c"/>
+      <path d="M6 20C9 16 10 11 13 6C16 11 17 16 20 20C17 19 15 18 13 18C11 18 9 19 6 20Z M13 18L13 9" fill="none" stroke="#b8954f" stroke-width=".7" opacity=".75"/>
+    </pattern>
+  </defs>
+</svg>
+
+<div class="stage">
+  <!-- envelope -->
+  <div class="ov" id="ov">
+    <p class="top en">You are cordially invited</p>
+    <div class="env" id="env" role="button" tabindex="0" aria-label="봉투 열기">
+      <div class="back"><svg viewBox="0 0 326 220" preserveAspectRatio="none"><rect width="326" height="220" rx="3" fill="#d9ceb3"/><path d="M8 0H318L168 108Q163 112 158 108Z" fill="url(#liner)" opacity=".95"/></svg></div>
+      <div class="card" id="card"><div class="mini"><div class="script gold">Seho &amp; Yeeun</div><p>2027 · 03 · 06</p><svg class="art" data-art="tiny" viewBox="0 0 96 30"></svg></div></div>
+      <div class="pocket"><svg viewBox="0 0 326 220" preserveAspectRatio="none">
+        <path d="M0 0L150 104Q163 113 176 104L326 0V220H0Z" fill="url(#paperG)"/>
+        <path d="M0 0L146 112Q150 116 146 120L0 220Z" fill="url(#sideG)" opacity=".7"/>
+        <path d="M326 0L180 112Q176 116 180 120L326 220Z" fill="#ece3cd" opacity=".75"/>
+        <path d="M0 220L150 122Q163 114 176 122L326 220" fill="none" stroke="rgba(80,70,40,.18)" stroke-width="1"/>
+        <path d="M0 0L148 112M326 0L178 112" fill="none" stroke="rgba(80,70,40,.12)" stroke-width="1"/>
+        <g class="art" data-art="envspray" transform="translate(18 214)"></g>
+        <text x="300" y="204" text-anchor="end" font-family="Cormorant Garamond,serif" font-style="italic" font-size="12" fill="#7f846a">to you, with love</text>
+      </svg></div>
+      <div class="fw"><div class="flap" id="flap">
+        <svg class="ff" viewBox="0 0 326 130" preserveAspectRatio="none"><path d="M0 0H326L176 122Q163 131 150 122Z" fill="#f4eddd"/><path d="M0 0H326L176 122Q163 131 150 122Z" fill="none" stroke="rgba(80,70,40,.2)"/><path d="M0 0H326L176 122Q163 131 150 122Z" fill="url(#gfoil)" opacity=".06"/></svg>
+        <svg class="fb" viewBox="0 0 326 130" preserveAspectRatio="none"><path d="M0 130H326L176 8Q163 -1 150 8Z" fill="#e7dec7"/><path d="M10 130H316L171 16Q163 10 155 16Z" fill="url(#liner)"/></svg>
+      </div></div>
+      <div class="seal" id="seal"><svg viewBox="0 0 80 80">
+        <path d="M40 3C47 3 50 7 56 7C63 8 66 13 70 18C74 23 77 27 77 34C78 41 75 45 76 51C76 58 71 62 67 67C62 72 57 76 50 77C44 78 41 76 35 77C28 77 23 74 18 70C13 66 8 62 5 56C3 50 4 45 3 39C3 32 5 27 9 21C13 16 17 10 23 7C29 4 33 3 40 3Z" fill="url(#wax)"/>
+        <circle cx="40" cy="40" r="26" fill="none" stroke="rgba(15,20,8,.4)" stroke-width="2.2"/>
+        <circle cx="40" cy="40" r="25.2" fill="none" stroke="rgba(170,185,130,.35)" stroke-width=".8"/>
+        <circle cx="40" cy="40" r="21" fill="none" stroke="url(#gfoil)" stroke-width=".7" stroke-dasharray="1.4 2.2"/>
+        <text x="40" y="49" text-anchor="middle" font-family="Pinyon Script,cursive" font-size="25" fill="url(#gfoil)">S&amp;Y</text>
+        <path d="M20 16C26 11 33 9 40 9" fill="none" stroke="rgba(255,255,230,.28)" stroke-width="2.4" stroke-linecap="round"/>
+      </svg></div>
+    </div>
+    <p class="hint">봉투를 눌러 열어 주세요</p>
+  </div>
+
+  <!-- cover -->
+  <section class="cover" id="cover">
+    <p class="kick en rv" style="--d:.1s">We are getting married</p>
+    <svg class="art bq rv" style="--d:.25s" data-art="bouquet" viewBox="0 0 230 184"></svg>
+    <div class="script gold duo rv" style="--d:.5s">Seho &amp; Yeeun</div>
+    <h1 class="names rv" style="--d:.7s">이세호<i>·</i>서예은</h1>
+    <div class="rule rv" style="--d:.85s"></div>
+    <p class="when rv" style="--d:1s"><b>2027. 03. 06. SAT</b>토요일 오후 4시 30분<br>빌라드지디 안산 5층 그랜드볼룸홀</p>
+  </section>
+
+  <!-- greeting -->
+  <section>
+    <div class="hd rv"><p class="script gold">Invitation</p><h2>초대합니다</h2></div>
+    <div class="poem">
+      <p class="rv">봄이 오는 길목에서<br>서로의 계절이 되어 주기로 했습니다.</p>
+      <p class="rv">들꽃처럼 소박하게, 그러나 오래도록<br>곁을 지키며 함께 걸어가겠습니다.</p>
+      <p class="rv">귀한 걸음 하시어<br>저희의 첫걸음을 축복해 주세요.</p>
+    </div>
+    <p class="sign rv">이세호 <b>·</b> 서예은 드림</p>
+    <svg class="art div rv" data-art="divider" viewBox="0 0 170 36"></svg>
+  </section>
+
+  <!-- date -->
+  <section>
+    <div class="hd rv"><p class="script gold">The Day</p><h2>예식 일시</h2></div>
+    <p class="lead rv">2027년 3월 6일 토요일 오후 4시 30분<span>Saturday, March 6, 2027 · 4:30 PM</span></p>
+    <div class="cal rv">
+      <div class="mo"><b class="gold">03</b><span>3월</span></div>
+      <div class="grid" id="grid"></div>
+    </div>
+    <div class="dd rv" id="dd" aria-live="off">
+      <div><b id="cd-d">0</b><span>일</span></div><div><b id="cd-h">00</b><span>시간</span></div><div><b id="cd-m">00</b><span>분</span></div><div><b id="cd-s">00</b><span>초</span></div>
+    </div>
+    <p class="left rv" id="left">세호와 예은의 결혼식까지</p>
+  </section>
+
+  <!-- venue -->
+  <section>
+    <div class="hd rv"><p class="script gold">Location</p><h2>오시는 길</h2></div>
+    <p class="venue rv">빌라드지디 안산</p>
+    <p class="room rv">5층 그랜드볼룸홀</p>
+    <svg class="art house rv" data-art="house" viewBox="0 0 300 182"></svg>
+    <p class="addr rv"><span id="addr">경기 안산시 단원구 광덕4로 140</span><br><span class="sub">(고잔동 703) GD팰리스타워</span></p>
+    <div class="rv"><div class="maps"><a class="btn" href="https://map.naver.com/p/search/%EB%B9%8C%EB%9D%BC%EB%93%9C%EC%A7%80%EB%94%94%20%EC%95%88%EC%82%B0" target="_blank" rel="noopener">네이버 지도</a><a class="btn" href="https://map.kakao.com/?q=%EB%B9%8C%EB%9D%BC%EB%93%9C%EC%A7%80%EB%94%94%20%EC%95%88%EC%82%B0" target="_blank" rel="noopener">카카오맵</a></div><button class="btn" id="copy" type="button">주소 복사하기</button><span class="toast" id="toast" role="status"></span></div>
+  </section>
+
+  <footer>
+    <svg class="art div rv" data-art="divider2" viewBox="0 0 170 36"></svg>
+    <p class="script gold rv">Seho &amp; Yeeun</p>
+    <p class="rv">2027 · 03 · 06</p>
+  </footer>
+</div>
+
+<script>
+{
+/* ---------- hand-drawn botanical line art ---------- */
+let seed=7;
+const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const f=n=>n.toFixed(1);
+const qb=(a,b,c,t)=>[(1-t)*(1-t)*a[0]+2*(1-t)*t*b[0]+t*t*c[0],(1-t)*(1-t)*a[1]+2*(1-t)*t*b[1]+t*t*c[1]];
+const qt=(a,b,c,t)=>[2*(1-t)*(b[0]-a[0])+2*t*(c[0]-b[0]),2*(1-t)*(b[1]-a[1])+2*t*(c[1]-b[1])];
+const ang=v=>Math.atan2(v[0],-v[1])*180/Math.PI;
+function leaf(x,y,a,L){const w=L*(.34+rnd()*.08),c=(rnd()-.5)*L*.12;
+  return `<path class="lf" transform="translate(${f(x)} ${f(y)}) rotate(${f(a)})" d="M0 0C${f(w)} ${f(-L*.28)} ${f(w*.75+c)} ${f(-L*.78)} ${f(c)} ${f(-L)}C${f(-w*.7+c)} ${f(-L*.8)} ${f(-w)} ${f(-L*.3)} 0 0Z"/><path class="st" style="stroke-width:.6" transform="translate(${f(x)} ${f(y)}) rotate(${f(a)})" d="M0 ${f(-L*.12)}Q${f(c*.3)} ${f(-L*.5)} ${f(c*.8)} ${f(-L*.8)}"/>`}
+function bloom(x,y,r){let s=`<g transform="translate(${f(x)} ${f(y)}) rotate(${f(rnd()*72)})">`;
+  for(let i=0;i<5;i++){const k=1+(rnd()-.5)*.16;s+=`<path class="pt" transform="rotate(${i*72+(rnd()-.5)*8})" d="M0 0C${f(r*.62)} ${f(-r*.25)} ${f(r*.6*k)} ${f(-r*k)} 0 ${f(-r*1.02*k)}C${f(-r*.6*k)} ${f(-r*k)} ${f(-r*.62)} ${f(-r*.25)} 0 0Z"/>`}
+  return s+`<circle class="gd" r="${f(r*.26)}"/></g>`}
+function bud(x,y,a,r){return `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(a)})"><path class="pt" d="M0 0C${f(r*.8)} ${f(-r*.4)} ${f(r*.5)} ${f(-r*1.6)} 0 ${f(-r*2)}C${f(-r*.5)} ${f(-r*1.6)} ${f(-r*.8)} ${f(-r*.4)} 0 0Z"/><path class="st" d="M0 0Q${f(-r*.7)} ${f(-r*.3)} ${f(-r*.6)} ${f(-r*.9)}M0 0Q${f(r*.7)} ${f(-r*.3)} ${f(r*.6)} ${f(-r*.9)}"/><path class="gs" style="stroke-width:.7" d="M0 ${f(-r*.6)}L0 ${f(-r*1.6)}"/></g>`}
+function spike(p0,p1,p2,from,s){let o='';for(let t=from,i=0;t<=1.001;t+=.075,i++){const p=qb(p0,p1,p2,t),a=ang(qt(p0,p1,p2,t)),sz=(1.15-t*.5)*s;
+  o+=`<ellipse class="pt" cx="0" cy="${f(-sz*3)}" rx="${f(sz*1.5)}" ry="${f(sz*3)}" transform="translate(${f(p[0])} ${f(p[1])}) rotate(${f(a+(i%2?28:-28))})"/>`}return o}
+function bell(x,y,a,r){return `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(a)})"><path class="st" d="M0 0Q${f(r*1.4)} ${f(-r*.4)} ${f(r*1.6)} ${f(r*1.2)}"/><path class="pt" transform="translate(${f(r*1.6)} ${f(r*1.2)})" d="M${f(-r*.9)} ${f(r*1.6)}C${f(-r)} ${f(r*.4)} ${f(-r*.6)} 0 0 0C${f(r*.6)} 0 ${f(r)} ${f(r*.4)} ${f(r*.9)} ${f(r*1.6)}Q${f(r*.45)} ${f(r*1.25)} 0 ${f(r*1.7)}Q${f(-r*.45)} ${f(r*1.25)} ${f(-r*.9)} ${f(r*1.6)}Z"/></g>`}
+function sprig(o){const s=o.s||1,a=o.a*Math.PI/180,p0=[o.x,o.y],d=[Math.sin(a),-Math.cos(a)],n=[Math.cos(a),Math.sin(a)],L=o.len;
+  const p2=[p0[0]+d[0]*L,p0[1]+d[1]*L],p1=[p0[0]+d[0]*L*.5+n[0]*o.bend,p0[1]+d[1]*L*.5+n[1]*o.bend];
+  let back='',front='';back+=`<path class="st" d="M${f(p0[0])} ${f(p0[1])}Q${f(p1[0])} ${f(p1[1])} ${f(p2[0])} ${f(p2[1])}"/>`;
+  const nl=o.leaves||0;for(let i=0;i<nl;i++){const t=.18+(.62*i/Math.max(1,nl-1))+(rnd()-.5)*.05,p=qb(p0,p1,p2,t),ta=ang(qt(p0,p1,p2,t)),side=i%2?1:-1;
+    back+=leaf(p[0],p[1],ta+side*(38+rnd()*18),(11+rnd()*6)*s*(1.05-t*.35))}
+  const e=p2,ea=ang(qt(p0,p1,p2,1));
+  if(o.end==='bloom')front+=bloom(e[0],e[1],(7+rnd()*2)*s);
+  else if(o.end==='bud')front+=bud(e[0],e[1],ea,4*s);
+  else if(o.end==='spike')front+=spike(p0,p1,p2,.55,1.5*s);
+  else if(o.end==='bells'){for(const t of [.62,.78,.92]){const p=qb(p0,p1,p2,t);front+=bell(p[0],p[1],ang(qt(p0,p1,p2,t))+90*(t>.7?-1:1)*(o.bend>0?-1:1),2.6*s)}}
+  else if(o.end==='seed'){for(let i=0;i<7;i++){const aa=-70+i*23+ea,r=(6+rnd()*2)*s,q=[e[0]+Math.sin(aa*Math.PI/180)*r,e[1]-Math.cos(aa*Math.PI/180)*r];front+=`<path class="st" style="stroke-width:.6" d="M${f(e[0])} ${f(e[1])}L${f(q[0])} ${f(q[1])}"/><circle class="gd" cx="${f(q[0])}" cy="${f(q[1])}" r=".9"/>`}}
+  return back+front}
+const grass=(x,y,a,L,b)=>{const r=a*Math.PI/180,e=[x+Math.sin(r)*L,y-Math.cos(r)*L];return `<path class="st" style="stroke-width:.7" d="M${f(x)} ${f(y)}Q${f(x+Math.sin(r)*L*.5+b)} ${f(y-Math.cos(r)*L*.5)} ${f(e[0])} ${f(e[1])}"/>`};
+
+const art={
+  bouquet(){seed=11;const x=115,y=176;let s='';
+    s+=grass(x,y,-40,96,-8)+grass(x,y,34,104,9)+grass(x,y,-8,128,-6)+grass(x,y,52,70,6);
+    s+=sprig({x,y,a:-46,len:118,bend:-14,leaves:4,end:'bells',s:1.05});
+    s+=sprig({x,y,a:44,len:124,bend:16,leaves:4,end:'seed',s:1});
+    s+=sprig({x,y,a:-30,len:150,bend:-10,leaves:5,end:'spike',s:1});
+    s+=sprig({x,y,a:26,len:148,bend:12,leaves:4,end:'spike',s:.95});
+    s+=sprig({x,y,a:-12,len:132,bend:-18,leaves:3,end:'bloom',s:1.1});
+    s+=sprig({x,y,a:10,len:162,bend:10,leaves:4,end:'bud',s:1.1});
+    s+=sprig({x,y,a:30,len:100,bend:-8,leaves:2,end:'bloom',s:.9});
+    s+=sprig({x,y,a:-36,len:90,bend:10,leaves:2,end:'bud',s:.9});
+    s+=`<path class="gs" d="M106 168Q115 172 124 168M107 172Q115 176 123 172"/>`;
+    return s},
+  divider(){seed=23;let s='';s+=sprig({x:85,y:22,a:-84,len:72,bend:7,leaves:4,end:'bud',s:.8})+sprig({x:85,y:22,a:84,len:72,bend:-7,leaves:4,end:'bud',s:.8})+bloom(85,22,6.5);return s},
+  divider2(){seed=41;let s='';s+=sprig({x:85,y:24,a:-80,len:66,bend:8,leaves:3,end:'seed',s:.8})+sprig({x:85,y:24,a:80,len:66,bend:-8,leaves:3,end:'seed',s:.8})+bud(85,24,0,4);return s},
+  tiny(){seed=5;return sprig({x:48,y:16,a:-82,len:38,bend:4,leaves:3,end:'bud',s:.55})+sprig({x:48,y:16,a:82,len:38,bend:-4,leaves:3,end:'bud',s:.55})+bloom(48,16,4.2)},
+  envspray(){seed=3;let s=sprig({x:0,y:0,a:28,len:44,bend:6,leaves:3,end:'bloom',s:.6})+sprig({x:0,y:0,a:58,len:36,bend:-4,leaves:2,end:'bud',s:.55})+grass(0,0,12,40,3);return `<g style="opacity:.85">${s}</g>`},
+  house(){seed=31;let s='';
+    s+=`<path class="st" d="M14 160Q80 157 150 159T286 158"/>`;
+    s+=`<path class="lf" style="fill:rgba(251,247,236,.7)" d="M86 158V92L150 48L214 92V158Z"/>`;
+    s+=`<path class="st" d="M80 96L150 46L220 96M86 92V158M214 92V158M150 46V40M146 40H154"/><circle class="gd" cx="150" cy="37" r="2.4"/>`;
+    for(const xx of [102,118,182,198])s+=`<path class="st" style="stroke-width:.6" d="M${xx} ${f(92-(xx<150?xx-86:214-xx)*.69)}V158"/>`;
+    s+=`<path class="st" style="stroke-width:.6" d="M86 116H136M164 116H214M118 70L102 158M182 70L198 158"/>`;
+    s+=`<path class="st" style="stroke-width:.6" d="M134 92H166"/><circle class="pt" cx="150" cy="76" r="9"/><path class="st" style="stroke-width:.6" d="M150 67V85M141 76H159"/>`;
+    s+=`<path class="lf" d="M137 158V110Q150 94 163 110V158Z"/><path class="st" style="stroke-width:.6" d="M150 98V158"/><circle class="gd" cx="146" cy="134" r="1.3"/><circle class="gd" cx="154" cy="134" r="1.3"/>`;
+    s+=sprig({x:70,y:159,a:-14,len:70,bend:-8,leaves:4,end:'bloom',s:.85})+sprig({x:62,y:159,a:-38,len:52,bend:6,leaves:3,end:'bud',s:.8})+sprig({x:54,y:159,a:-62,len:40,bend:-4,leaves:2,end:'seed',s:.7})+grass(76,159,8,44,4);
+    s+=sprig({x:230,y:159,a:14,len:74,bend:8,leaves:4,end:'spike',s:.85})+sprig({x:238,y:159,a:40,len:52,bend:-6,leaves:3,end:'bloom',s:.8})+sprig({x:246,y:159,a:66,len:38,bend:4,leaves:2,end:'bud',s:.7})+grass(224,159,-10,40,-4);
+    s+=sprig({x:120,y:159,a:-20,len:22,bend:2,leaves:2,end:'bud',s:.55})+sprig({x:180,y:159,a:20,len:22,bend:-2,leaves:2,end:'bud',s:.55});
+    return s}
+};
+document.querySelectorAll('[data-art]').forEach(el=>{el.innerHTML=art[el.dataset.art]()});
+
+/* ---------- calendar ---------- */
+const g=document.getElementById('grid');let h='';
+['일','월','화','수','목','금','토'].forEach((w,i)=>h+=`<div class="w${i?'':' su'}">${w}</div>`);
+const first=new Date(2027,2,1).getDay();for(let i=0;i<first;i++)h+='<div></div>';
+for(let d=1;d<=31;d++){const wd=(first+d-1)%7;
+  h+=d===6?`<div class="on"><svg viewBox="0 0 46 46"><path d="M23 3.5C34 3 42.5 11 42.5 22.5S34.5 42.6 23 42.5 3.3 34.5 3.5 23 11.5 3.9 24.5 3.6" fill="#3e4b2c"/><path d="M25 1.8C36.5 2.4 44.6 11 44.2 23.4 43.8 35 35 44.4 22.4 44.1 10.8 43.8 1.9 35 2 23.5 2.1 12.5 10 3.4 21.5 2.6" fill="none" stroke="url(#gfoil)" stroke-width=".9" stroke-linecap="round"/></svg><span>6</span></div>`
+  :`<div${wd===0?' class="su"':''}>${d}</div>`}
+g.innerHTML=h;
+
+/* ---------- countdown (KST) ---------- */
+const T=Date.UTC(2027,2,6,7,30,0),$=id=>document.getElementById(id),p2=n=>String(n).padStart(2,'0');
+function tick(){const now=Date.now(),k=new Date(now+9*3600e3),dd=Math.round((Date.UTC(2027,2,6)-Date.UTC(k.getUTCFullYear(),k.getUTCMonth(),k.getUTCDate()))/864e5);
+  let r=Math.max(0,T-now);const D=Math.floor(r/864e5);r-=D*864e5;const H=Math.floor(r/36e5);r-=H*36e5;const M=Math.floor(r/6e4);const S=Math.floor((r-M*6e4)/1e3);
+  $('cd-d').textContent=D;$('cd-h').textContent=p2(H);$('cd-m').textContent=p2(M);$('cd-s').textContent=p2(S);
+  $('left').innerHTML=dd>0?`세호와 예은의 결혼식이 <em>${dd}일</em> 남았습니다`:dd===0?`오늘, 세호와 예은이 <em>결혼합니다</em>`:`세호와 예은이 함께한 지 <em>${-dd}일</em> 되었습니다`}
+tick();const timer=setInterval(tick,1000);
+
+/* ---------- scroll reveal ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* ---------- copy address ---------- */
+$('copy').addEventListener('click',async()=>{const t=$('addr').textContent,ts=$('toast');
+  try{await navigator.clipboard.writeText(t);ts.textContent='주소가 복사되었어요'}catch(e){const r=document.createRange();r.selectNodeContents($('addr'));const s=getSelection();s.removeAllRanges();s.addRange(r);ts.textContent='주소를 길게 눌러 복사해 주세요'}
+  ts.classList.add('on');setTimeout(()=>ts.classList.remove('on'),2200)});
+
+/* ---------- envelope ---------- */
+const ov=$('ov'),env=$('env'),card=$('card');let opened=false;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+async function openEnv(){if(opened)return;opened=true;
+  ov.classList.add('go');await wait(380);
+  ov.classList.add('flip');await wait(560);
+  ov.classList.add('under');await wait(520);
+  ov.classList.add('rise');await wait(1350);
+  const r=card.getBoundingClientRect(),o=ov.getBoundingClientRect(),fl=document.createElement('div');
+  fl.className='fill';fl.innerHTML=card.innerHTML;Object.assign(fl.style,{left:r.left-o.left+'px',top:r.top-o.top+'px',width:r.width+'px',height:r.height+'px'});
+  ov.appendChild(fl);card.style.visibility='hidden';fl.getBoundingClientRect();
+  ov.classList.add('fade');fl.classList.add('big');await wait(1000);
+  document.documentElement.classList.remove('lock');window.scrollTo(0,0);
+  document.querySelectorAll('.cover .rv').forEach(el=>el.classList.add('in'));
+  ov.classList.add('gone');await wait(950);ov.remove()}
+env.addEventListener('click',openEnv);
+env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnv()}});
+ov.addEventListener('click',e=>{if(e.target===ov)openEnv()});
+if(new URLSearchParams(location.search).get('open')==='1'||location.hash==='#open')setTimeout(openEnv,900);
+}
+</script>
+</body>
+</html>
