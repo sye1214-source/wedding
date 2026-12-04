@@ -822,86 +822,27 @@ env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDef
 ov.addEventListener('click',e=>{if(e.target===ov)openEnv(e)});
 if(new URLSearchParams(location.search).get('open')==='1'||location.hash==='#open')setTimeout(openEnv,900);
 
-/* ---------- music box (Web Audio) ---------- */
-{const btn=$('bgm');let ac=null,master=null,on=false,timer=null,next=0,step=0;
-  // original cozy storybook-film waltz (126 BPM, 3/4, F major), written fresh:
-  // piano melody with a faint music-box sparkle an octave up, oom-pah-pah waltz piano,
-  // soft strings that swell in the last section, round bass. 32 bars: A, A', B, C.
-  const BEAT=60/126,mtof=m=>440*Math.pow(2,(m-69)/12);
-  const MEL=[
-    // A
-    [[0,72,1],[1,77,1],[2,79,1]],[[0,81,2],[2,79,1]],[[0,77,1.5],[1.5,79,.5],[2,81,1]],[[0,84,3]],
-    [[0,82,1],[1,81,1],[2,79,1]],[[0,81,1.5],[1.5,79,.5],[2,77,1]],[[0,74,1],[1,77,1],[2,82,1]],[[0,79,3]],
-    // A'
-    [[0,72,1],[1,77,1],[2,79,1]],[[0,81,2],[2,84,1]],[[0,86,1.5],[1.5,84,.5],[2,81,1]],[[0,84,2],[2,81,1]],
-    [[0,82,1],[1,86,1],[2,84,1]],[[0,82,1],[1,81,1],[2,79,1]],[[0,77,3]],[[0,77,1],[1,79,1],[2,81,1]],
-    // B
-    [[0,82,2],[2,81,1]],[[0,79,1.5],[1.5,81,.5],[2,79,1]],[[0,76,2],[2,81,1]],[[0,77,3]],
-    [[0,79,1],[1,82,1],[2,86,1]],[[0,84,1.5],[1.5,82,.5],[2,79,1]],[[0,81,1],[1,84,1],[2,88,1]],[[0,89,2],[2,88,1]],
-    // C
-    [[0,86,2],[2,82,1]],[[0,84,1.5],[1.5,82,.5],[2,79,1]],[[0,81,1],[1,84,1],[2,88,1]],[[0,86,2],[2,84,1]],
-    [[0,82,1],[1,86,1],[2,84,1]],[[0,82,1.5],[1.5,81,.5],[2,79,1]],[[0,77,3]],[[0,72,3]]];
-  // [bass, chord tones]
-  const F=[41,[57,60,65]],AE=[40,[57,60,64]],DM=[38,[57,62,65]],FC=[48,[57,60,65]],BB=[46,[58,62,65]],FA=[45,[57,60,65]],
-        GM7=[43,[58,62,65]],C7=[48,[58,60,64]],C=[48,[55,60,64]],AM=[45,[57,60,64]],FM7=[41,[57,60,64]],CB=[46,[55,60,64]],AM7=[45,[55,60,64]],DM7=[38,[57,60,65]];
-  const CH=[F,AE,DM,FC,BB,FA,GM7,C7, F,AE,DM,FC,BB,C7,F,F, BB,C,AM,DM,GM7,C,FM7,FM7, BB,CB,AM7,DM7,GM7,C7,F,F];
-  const N=CH.length;
-  let noise=null;
-  function reverb(){const len=ac.sampleRate*3,b=ac.createBuffer(2,len,ac.sampleRate);
-    for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
-    const cv=ac.createConvolver();cv.buffer=b;return cv}
-  // soft flute-like lead: gentle attack, light vibrato, rounded tone
-  function flute(t,m,v,len){const f=mtof(m),o=ac.createOscillator(),o2=ac.createOscillator(),lp=ac.createBiquadFilter(),g=ac.createGain(),vib=ac.createOscillator(),vg=ac.createGain();
-    o.type='triangle';o.frequency.value=f;o2.type='sine';o2.frequency.value=f*2;const g2=ac.createGain();g2.gain.value=.12;
-    vib.frequency.value=5;vg.gain.setValueAtTime(0,t);vg.gain.linearRampToValueAtTime(f*.004,t+.35);vib.connect(vg);vg.connect(o.frequency);vg.connect(o2.frequency);
-    lp.type='lowpass';lp.frequency.value=2600;const end=t+Math.max(.35,len*.95);
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.07);g.gain.linearRampToValueAtTime(v*.8,t+Math.min(.5,len*.6));g.gain.setValueAtTime(v*.8,end-.08);g.gain.linearRampToValueAtTime(0,end+.12);
-    o.connect(lp);o2.connect(g2);g2.connect(lp);lp.connect(g);g.connect(master);[o,o2,vib].forEach(x=>{x.start(t);x.stop(end+.2)})}
-  // felt piano: round, no hard attack
-  function felt(t,m,v,dur){const f=mtof(m),lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1800;lp.connect(master);
-    [[1,1],[2,.2],[3,.05]].forEach(([k,a])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f*k;
-      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.018);g.gain.exponentialRampToValueAtTime(v*a*.4,t+.35);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-      o.connect(g);g.connect(lp);o.start(t);o.stop(t+dur+.05)})}
-  // warm strings
-  function strings(t,ms,len,v){const lp=ac.createBiquadFilter(),g=ac.createGain();lp.type='lowpass';lp.frequency.value=1200;lp.Q.value=.2;
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+len*.4);g.gain.linearRampToValueAtTime(v*.8,t+len);g.gain.linearRampToValueAtTime(0,t+len+.8);
-    lp.connect(g);g.connect(master);ms.forEach(m=>[-7,0,7].forEach(dt=>{const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=mtof(m);o.detune.value=dt;o.connect(lp);o.start(t);o.stop(t+len+.9)}))}
-  function bassTone(t,m,v,d){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=mtof(m);
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05)}
-  // clear but gentle piano for the melody
-  function pno(t,m,v,dur){const f=mtof(m),lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3400;lp.connect(master);
-    [[1,1],[2,.3],[3,.08],[4.01,.03]].forEach(([k,a])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f*k;
-      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.01);g.gain.exponentialRampToValueAtTime(v*a*.35,t+.4);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-      o.connect(g);g.connect(lp);o.start(t);o.stop(t+dur+.05)})}
-  // soft kick and brushed snare (rounded, never sharp)
-  function kick(t,v){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(45,t+.18);
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+.38);o.connect(g);g.connect(master);o.start(t);o.stop(t+.4)}
-  function brush(t,v){const n=ac.createBufferSource(),lp=ac.createBiquadFilter(),hp=ac.createBiquadFilter(),g=ac.createGain();n.buffer=noise;
-    lp.type='lowpass';lp.frequency.value=2600;hp.type='highpass';hp.frequency.value=500;
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.018);g.gain.exponentialRampToValueAtTime(.0001,t+.2);
-    n.connect(hp);hp.connect(lp);lp.connect(g);g.connect(master);n.start(t);n.stop(t+.22)}
-  // faint music-box sparkle
-  function tine(t,m,v){const f=mtof(m);[[1,1,1.4],[2,.08,.6],[3.9,.04,.25]].forEach(([k,a,d])=>{const o=ac.createOscillator(),g=ac.createGain();
-    o.type='sine';o.frequency.value=f*k;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);
-    o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05)})}
-  function bar(t,b){const [r,tn]=CH[b],sec=Math.floor(b/8),H=BEAT/2;
-    MEL[b].forEach(([bt,m,l])=>{pno(t+bt*BEAT,m,.12,Math.max(1.3,l*BEAT*1.8));tine(t+bt*BEAT,m+12,sec>=2?.04:.028)});
-    bassTone(t,r,.15,BEAT*1.6);
-    if(sec<2){[1,2].forEach(k=>tn.forEach((m,i)=>felt(t+k*BEAT+i*.008,m,.03,BEAT*.95)))}
-    else{[tn[0],tn[1],tn[2],tn[1]+12,tn[2],tn[1]].forEach((m,k)=>felt(t+k*H,m,k?.026:.034,1.2))}
-    strings(t,tn,3*BEAT,[.007,.01,.014,.019][sec])}
-  function sched(){while(next<ac.currentTime+.8){const b=step%N;bar(next,b);next+=3*BEAT*(b===N-1?1.12:1);step++}}
-  function start(delay=0){if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;ac=new C();
-      noise=ac.createBuffer(1,ac.sampleRate*.2,ac.sampleRate);const nd=noise.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
-      master=ac.createGain();const dry=ac.createGain(),wet=ac.createGain(),rv=reverb();dry.gain.value=.75;wet.gain.value=.38;
-      master.connect(dry);master.connect(rv);rv.connect(wet);dry.connect(ac.destination);wet.connect(ac.destination)}
-    ac.resume();clearInterval(timer);const t=ac.currentTime+delay;master.gain.cancelScheduledValues(ac.currentTime);master.gain.setValueAtTime(0,ac.currentTime);master.gain.setValueAtTime(0,t);master.gain.linearRampToValueAtTime(.55,t+1.2);
-    step=0;next=t+.15;sched();timer=setInterval(sched,150);return true}
-  function stop(){clearInterval(timer);const t=ac.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(0,t+.5);setTimeout(()=>{if(!on)ac.suspend()},600)}
+/* ---------- background music (music/bgm.mp3, loops) ---------- */
+{const btn=$('bgm'),au=new Audio('music/bgm.mp3');au.loop=true;au.preload='auto';au.playsInline=true;
+  let ac=null,gain=null,on=false,timer=null;
+  // route through Web Audio so the volume can fade in and out (iOS ignores audio.volume)
+  function graph(){if(ac)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+    ac=new C();gain=ac.createGain();gain.gain.value=0;ac.createMediaElementSource(au).connect(gain);gain.connect(ac.destination)}
+  function fadeTo(v,sec){if(!gain){au.volume=v;return}const t=ac.currentTime;gain.gain.cancelScheduledValues(t);gain.gain.setValueAtTime(gain.gain.value,t);gain.gain.linearRampToValueAtTime(v,t+sec)}
   const mark=()=>{btn.setAttribute('aria-pressed',on);btn.setAttribute('aria-label',on?'배경음악 끄기':'배경음악 켜기')};
-  btn.addEventListener('click',e=>{e.stopPropagation();if(!on){try{if(!start())return}catch(err){return}on=true}else{on=false;stop()}mark()});
-  // after the envelope chime finishes, the music starts on its own (never overlapping)
-  window.bgmAfterOpen=delay=>{try{if(start(delay)){on=true;mark()}}catch(err){}}}
+  // must be called from a tap; delay lets the envelope chime finish first
+  function start(delay=0){clearTimeout(timer);try{graph();ac&&ac.resume()}catch(e){}
+    if(delay>0){fadeTo(0,.05);au.pause();
+      // unlock playback during the tap, then rewind and start after the chime
+      au.play().then(()=>{au.pause();au.currentTime=0}).catch(()=>{});
+      timer=setTimeout(()=>{au.currentTime=0;au.play().then(()=>fadeTo(.9,2)).catch(()=>{on=false;mark()})},delay*1000)}
+    else au.play().then(()=>fadeTo(.9,1.2)).catch(()=>{on=false;mark()});
+    on=true;mark()}
+  function stop(){clearTimeout(timer);fadeTo(0,.5);setTimeout(()=>{if(!on)au.pause()},550);on=false;mark()}
+  btn.addEventListener('click',e=>{e.stopPropagation();on?stop():start()});
+  // pause when the page is hidden, resume when it comes back
+  document.addEventListener('visibilitychange',()=>{if(!on)return;if(document.hidden)au.pause();else au.play().catch(()=>{})});
+  window.bgmAfterOpen=delay=>start(delay)}
 
 /* ---------- RSVP sheet ---------- */
 {const bg=$('shbg'),f=$('rsvpForm'),thx=$('thx');let n=1,last=null;
