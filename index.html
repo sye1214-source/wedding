@@ -112,6 +112,7 @@ a.tel{color:var(--ink2);font-size:14px;text-decoration:none;border-bottom:1px so
 .way dt{font-weight:800;font-size:14px;color:var(--ink);padding-top:16px;border-top:1px solid var(--line)}
 .way dt:first-child{border-top:0;padding-top:0}
 .way dd{margin:4px 0 16px;color:var(--ink2)}
+.way .park{display:block;margin-top:12px;padding:12px 14px;background:rgba(255,253,246,.6);border:1px solid var(--line);border-radius:6px;font-size:14px;line-height:1.8;color:var(--ink2)}
 .acc-lead{margin:28px 0 0;font-size:min(15px,3.8vw);line-height:1.95;color:var(--ink2)}
 .accs{margin:36px auto 0;max-width:320px;text-align:left}
 .acc{border:1px solid var(--line);background:rgba(255,253,246,.45);margin-bottom:10px}
@@ -243,7 +244,7 @@ html.lock .cover .rv{opacity:0;transform:translateY(22px);transition:none}
 .bgm:focus-visible{outline:2px solid #94702e;outline-offset:3px}
 
 /* map */
-svg.map{display:block;width:100%;max-width:322px;height:auto;margin:40px auto 0;overflow:hidden;background:rgba(255,253,246,.5);border:1px solid var(--line)}
+svg.map{display:block;width:100%;max-width:322px;height:auto;margin:34px auto 0;overflow:hidden;background:rgba(255,253,246,.5);border:1px solid var(--line)}
 .map text{font-family:"Nanum Myeongjo",serif;fill:var(--ink)}
 .mapnote{margin:8px 0 0;font-size:13.5px;color:var(--soft)}
 
@@ -461,15 +462,13 @@ svg.map{display:block;width:100%;max-width:322px;height:auto;margin:40px auto 0;
     <div class="hd rv"><p class="script gold">Location</p><h2>오시는 길</h2></div>
     <p class="venue rv">빌라드지디 GD컨벤션 안산</p>
     <p class="room rv">5층 그랜드볼룸홀</p>
-    <svg class="art house rv" data-art="house" viewBox="0 0 300 182"></svg>
+    <svg class="art map rv" id="map" viewBox="0 0 320 236" role="img" aria-label="약도: 고잔역 2번 출구에서 역 앞 주차장을 지나 광덕4로를 따라 도보 약 10분, 600미터 거리에 빌라드지디 GD컨벤션 안산이 있어요"></svg>
     <p class="addr rv"><span id="addr">경기 안산시 단원구 광덕4로 140</span><br><span class="sub">(고잔동 703) GD팰리스타워</span><br><a class="tel" href="tel:031-487-8100">TEL. 031-487-8100</a></p>
     <div class="rv"><div class="maps"><a class="btn" href="https://map.naver.com/p/search/%EB%B9%8C%EB%9D%BC%EB%93%9C%EC%A7%80%EB%94%94%20%EC%95%88%EC%82%B0" target="_blank" rel="noopener">네이버 지도</a><a class="btn" href="https://map.kakao.com/?q=%EB%B9%8C%EB%9D%BC%EB%93%9C%EC%A7%80%EB%94%94%20%EC%95%88%EC%82%B0" target="_blank" rel="noopener">카카오맵</a></div><button class="btn" id="copy" type="button">주소 복사하기</button><span class="toast" id="toast" role="status"></span></div>
-    <svg class="art map rv" id="map" viewBox="0 0 320 236" role="img" aria-label="약도: 고잔역 2번 출구에서 역 앞 주차장을 지나 광덕4로를 따라 도보 약 10분, 600미터 거리에 빌라드지디 GD컨벤션 안산이 있어요"></svg>
-    <p class="mapnote rv">약도는 위치 이해를 돕기 위한 그림이에요.</p>
     <dl class="way rv">
       <dt>지하철</dt><dd>4호선·수인분당선 고잔역(고대안산병원)<br>2번 출구에서 광덕4로를 따라<br>도보 약 10분 (600m)</dd>
       <dt>버스</dt><dd>97번, 98번, 99-1번, 500번<br>고잔역 뒤 정류장 하차</dd>
-      <dt>자가용</dt><dd>내비게이션에 ‘고잔역 2번출구’ 또는<br>‘경기도 안산시 단원구 광덕4로 140’ 검색</dd>
+      <dt>자가용</dt><dd>내비게이션에<br>‘경기도 안산시 단원구 광덕4로 140’ 검색<span class="park">주차타워가 마련되어 있으나 자리가 협소하고, 처음 이용하시는 분들은 주차가 다소 어려우실 수 있어요. 번거로우시겠지만 가급적 대중교통을 이용해 주시면 감사하겠습니다.</span></dd>
     </dl>
   </section>
 
