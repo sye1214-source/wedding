@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이세호 ♥ 서예은 결혼합니다</title>
+<script>
+// GitHub Pages shows this page for unknown paths.
+// .../wedding/세호  ->  .../wedding/?to=세호  (the invitation then shows "To. 세호")
+(function(){
+  var base='/wedding/',p=location.pathname,name='';
+  if(p.indexOf(base)===0){name=p.slice(base.length).split('/')[0]}
+  try{name=decodeURIComponent(name)}catch(e){}
+  location.replace(base+(name?'?to='+encodeURIComponent(name):''));
+})();
+</script>
+</head>
+<body></body>
+</html>
