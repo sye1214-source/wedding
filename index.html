@@ -775,36 +775,35 @@ if(new URLSearchParams(location.search).get('open')==='1'||location.hash==='#ope
 
 /* ---------- music box (Web Audio) ---------- */
 {const btn=$('bgm');let ac=null,master=null,on=false,timer=null,next=0,step=0;
-  // original gentle waltz in a warm, storybook-film mood (104 BPM, 3/4): soft piano + string pad
-  const BEAT=60/104,mtof=m=>440*Math.pow(2,(m-69)/12);
+  // original music-box waltz in a nostalgic, storybook-film mood (92 BPM, 3/4)
+  const BEAT=60/92,mtof=m=>440*Math.pow(2,(m-69)/12);
   // melody per bar: [beat, midi, beats]
   const MEL=[
-    [[0,76,1],[1,77,1],[2,79,1]],[[0,84,2],[2,79,1]],[[0,79,1.5],[1.5,77,.5],[2,76,1]],[[0,72,3]],
-    [[0,74,1],[1,76,1],[2,77,1]],[[0,83,2],[2,79,1]],[[0,76,2],[2,74,1]],[[0,72,3]],
-    [[0,76,1],[1,77,1],[2,79,1]],[[0,86,2],[2,84,1]],[[0,83,1.5],[1.5,81,.5],[2,79,1]],[[0,81,2],[2,76,1]],
-    [[0,77,1],[1,81,1],[2,84,1]],[[0,84,1.5],[1.5,83,.5],[2,80,1]],[[0,79,2],[2,74,1]],[[0,72,3]]];
-  // [bass, chord tones]: Fmaj7 G Em7 Am | Dm7 G7 Cmaj7 C | Fmaj7 G Em7 A7 | Dm7 Fm6 C/G C
-  const CH=[[41,[57,60,64]],[43,[55,59,62]],[40,[55,59,62]],[45,[57,60,64]],[38,[57,60,65]],[43,[55,59,65]],[36,[55,59,64]],[36,[55,60,64]],
-            [41,[57,60,64]],[43,[55,59,62]],[40,[55,59,62]],[45,[55,61,64]],[38,[57,60,65]],[41,[56,60,62]],[43,[55,60,64]],[36,[55,60,64]]];
+    [[0,81,1],[1,84,1],[2,88,1]],[[0,86,1.5],[1.5,84,.5],[2,83,1]],[[0,83,1],[1,79,1],[2,76,1]],[[0,81,3]],
+    [[0,77,1],[1,81,1],[2,84,1]],[[0,86,1],[1,84,.5],[1.5,83,.5],[2,79,1]],[[0,83,1.5],[1.5,84,.5],[2,86,1]],[[0,88,3]],
+    [[0,89,1],[1,88,1],[2,84,1]],[[0,86,2],[2,79,1]],[[0,83,1],[1,84,1],[2,86,1]],[[0,88,1.5],[1.5,85,.5],[2,81,1]],
+    [[0,89,1],[1,88,1],[2,86,1]],[[0,84,1.5],[1.5,80,.5],[2,77,1]],[[0,79,1],[1,83,1],[2,86,1]],[[0,84,3]]];
+  // broken-chord accompaniment, six eighth notes per bar
+  // Fmaj7 G Em7 Am | Dm7 G C/E C | Fmaj7 G Em7 A7 | Dm7 Fm6 G7 C
+  const ARP=[[53,60,65,69,72,69],[55,62,67,71,74,71],[52,59,64,67,71,67],[57,64,69,72,76,72],
+             [50,57,62,65,69,65],[55,62,65,71,74,71],[52,60,64,67,71,67],[48,55,60,64,67,64],
+             [53,60,65,69,72,69],[55,62,67,71,74,71],[52,59,64,67,71,67],[57,64,67,73,76,73],
+             [50,57,62,65,69,65],[53,60,62,68,72,68],[55,62,65,71,74,71],[48,55,60,64,67,72]];
   let noise=null;
-  function reverb(){const len=ac.sampleRate*3.2,b=ac.createBuffer(2,len,ac.sampleRate);
-    for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.8)}
+  function reverb(){const len=ac.sampleRate*2.6,b=ac.createBuffer(2,len,ac.sampleRate);
+    for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
     const cv=ac.createConvolver();cv.buffer=b;return cv}
-  function piano(t,m,v,dur){const f=mtof(m);[[1,1],[2,.28],[3,.08],[4.01,.04]].forEach(([k,a])=>{const o=ac.createOscillator(),g=ac.createGain();
-    o.type='sine';o.frequency.value=f*k;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.008);
-    g.gain.exponentialRampToValueAtTime(v*a*.35,t+.35);g.gain.exponentialRampToValueAtTime(.0001,t+dur/k**.3);
-    o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.05)})}
-  function pad(t,ms,len){const lp=ac.createBiquadFilter(),g=ac.createGain();lp.type='lowpass';lp.frequency.value=1100;lp.Q.value=.3;
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.035,t+len*.4);g.gain.linearRampToValueAtTime(.025,t+len);g.gain.linearRampToValueAtTime(0,t+len+.6);
-    lp.connect(g);g.connect(master);ms.forEach(m=>[-6,6].forEach(dt=>{const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=mtof(m);o.detune.value=dt;o.connect(lp);o.start(t);o.stop(t+len+.7)}))}
-  function bar(t,b){const [r,tones]=CH[b];
-    MEL[b].forEach(([bt,m,l])=>piano(t+bt*BEAT,m,.2,Math.max(1.6,l*BEAT*1.6)));
-    piano(t,r,.13,2.6);piano(t+BEAT,tones[0],.06,1.4);tones.slice(1).forEach(m=>piano(t+BEAT*2,m,.045,1.4));
-    pad(t,tones,3*BEAT)}
-  function sched(){while(next<ac.currentTime+.8){bar(next,step%16);next+=3*BEAT;step++}}
+  // music-box tine: bright fundamental + metallic overtones, quick ping, long soft ring
+  function tine(t,m,v){t+=Math.random()*.008;const f=mtof(m)*Math.pow(2,(Math.random()-.5)*.004),ring=Math.max(1.1,2.6-(m-60)*.04);
+    [[1,1,ring],[2,.12,ring*.5],[3.9,.1,.35],[5.4,.07,.18],[8.1,.03,.08]].forEach(([k,a,d])=>{const o=ac.createOscillator(),g=ac.createGain();
+      o.type='sine';o.frequency.value=f*k;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+      o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05)})}
+  function bar(t,b){MEL[b].forEach(([bt,m])=>tine(t+bt*BEAT,m,.2));
+    ARP[b].forEach((m,k)=>tine(t+k*BEAT/2,m,k===0?.12:.075))}
+  function sched(){while(next<ac.currentTime+.8){bar(next,step%16);next+=3*BEAT*(step%16===15?1.12:1);step++}}
   function start(){if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;ac=new C();
       noise=ac.createBuffer(1,ac.sampleRate*.2,ac.sampleRate);const nd=noise.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
-      master=ac.createGain();const dry=ac.createGain(),wet=ac.createGain(),rv=reverb();dry.gain.value=.7;wet.gain.value=.42;
+      master=ac.createGain();const dry=ac.createGain(),wet=ac.createGain(),rv=reverb();dry.gain.value=.8;wet.gain.value=.32;
       master.connect(dry);master.connect(rv);rv.connect(wet);dry.connect(ac.destination);wet.connect(ac.destination)}
     ac.resume();master.gain.cancelScheduledValues(ac.currentTime);master.gain.setValueAtTime(0,ac.currentTime);master.gain.linearRampToValueAtTime(.55,ac.currentTime+1.2);
     step=0;next=ac.currentTime+.15;sched();timer=setInterval(sched,150);return true}
