@@ -464,10 +464,10 @@ svg.map{display:block;width:100%;max-width:322px;height:auto;margin:40px auto 0;
     <svg class="art house rv" data-art="house" viewBox="0 0 300 182"></svg>
     <p class="addr rv"><span id="addr">경기 안산시 단원구 광덕4로 140</span><br><span class="sub">(고잔동 703) GD팰리스타워</span><br><a class="tel" href="tel:031-487-8100">TEL. 031-487-8100</a></p>
     <div class="rv"><div class="maps"><a class="btn" href="https://map.naver.com/p/search/%EB%B9%8C%EB%9D%BC%EB%93%9C%EC%A7%80%EB%94%94%20%EC%95%88%EC%82%B0" target="_blank" rel="noopener">네이버 지도</a><a class="btn" href="https://map.kakao.com/?q=%EB%B9%8C%EB%9D%BC%EB%93%9C%EC%A7%80%EB%94%94%20%EC%95%88%EC%82%B0" target="_blank" rel="noopener">카카오맵</a></div><button class="btn" id="copy" type="button">주소 복사하기</button><span class="toast" id="toast" role="status"></span></div>
-    <svg class="art map rv" id="map" viewBox="0 0 320 268" role="img" aria-label="약도: 고잔역 2번 출구에서 광덕4로를 따라 도보 약 10분, 600미터 거리에 빌라드지디 GD컨벤션 안산이 있어요"></svg>
+    <svg class="art map rv" id="map" viewBox="0 0 320 268" role="img" aria-label="약도: 고잔역 2번 출구에서 역 앞 주차장을 지나 광덕4로를 따라 도보 약 10분, 600미터 거리에 빌라드지디 GD컨벤션 안산이 있어요"></svg>
     <p class="mapnote rv">약도는 위치 이해를 돕기 위한 그림이에요.</p>
     <dl class="way rv">
-      <dt>지하철</dt><dd>4호선 고잔역(고대안산병원) 2번 출구에서<br>왼쪽 대로변 따라 200미터 전방</dd>
+      <dt>지하철</dt><dd>4호선·수인분당선 고잔역(고대안산병원)<br>2번 출구에서 광덕4로를 따라<br>도보 약 10분 (600m)</dd>
       <dt>버스</dt><dd>97번, 98번, 99-1번, 500번<br>고잔역 뒤 정류장 하차</dd>
       <dt>자가용</dt><dd>내비게이션에 ‘고잔역 2번출구’ 또는<br>‘경기도 안산시 단원구 광덕4로 140’ 검색</dd>
     </dl>
@@ -685,7 +685,13 @@ lb.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches
   o+=`<rect x="128" y="25" width="40" height="13" rx="6.5" fill="#e7bf4f" stroke="${K}" stroke-width=".5"/>`+T(148,34.6,'수인분당',8,800,'middle','#2e280a')+`<rect x="172" y="25" width="32" height="13" rx="6.5" fill="#5aa9d6" stroke="${K}" stroke-width=".5"/>`+T(188,34.6,'4호선',8,800,'middle','#fff');
   // park strip
   o+=`<path d="M34 48H320V92H34Z" fill="#dce8c8"/><path d="M34 48H320M34 92H320" stroke="${K}" stroke-width=".5" opacity=".5"/>`;
-  [[48,72,7],[64,66,6],[176,70,7],[196,64,6],[214,74,6.5],[236,66,7],[290,72,6.5],[306,64,5.5]].forEach(([x,y,r])=>o+=tree(x,y,r));
+  [[176,70,7],[196,64,6],[214,74,6.5],[236,66,7],[290,72,6.5],[306,64,5.5]].forEach(([x,y,r])=>o+=tree(x,y,r));
+  // parking lot in front of the station
+  o+=`<path d="M36 50H136V92H36Z" fill="#e6e1d3" stroke="${K}" stroke-width=".6"/>`;
+  for(let x=44;x<=128;x+=12)o+=`<path d="M${x} 52V61M${x} 81V90" stroke="#fffaf0" stroke-width="1.2"/>`;
+  o+=`<path d="M38 71H134" stroke="#fffaf0" stroke-width="1" stroke-dasharray="5 4"/>`;
+  [[50,56],[74,56],[110,84],[62,84]].forEach(([x,y],i)=>o+=`<rect x="${x-4}" y="${y-3.5}" width="9" height="7" rx="2.5" fill="${['#c9d6b0','#f0d9a8','#b9d4e4','#e9c3bc'][i]}" stroke="${K}" stroke-width=".5"/>`);
+  o+=`<circle cx="124" cy="68" r="6.5" fill="#5aa9d6" stroke="#fffaf0" stroke-width="1"/>`+T(124,71.6,'P',9,800,'middle','#fff');
   // vertical roads
   o+=`<path d="M138 42H152V268H138Z" fill="#fbf7ec" stroke="${K}" stroke-width=".6"/><path d="M262 42H278V268H262Z" fill="#fbf7ec" stroke="${K}" stroke-width=".6"/>`;
   o+=T(270,73,'광덕대로',9,700,'middle','#5b6046',' transform="rotate(-90 270 70)"');
@@ -693,19 +699,29 @@ lb.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches
   o+=`<path d="M34 98H320V116H34Z" fill="#fbf7ec" stroke="${K}" stroke-width=".7"/><path d="M122 107H312" stroke="rgba(54,66,42,.25)" stroke-width="1" stroke-dasharray="6 6"/>`+T(40,110.5,'광덕4로',9.5,800,0,'#434e2e');
   // little houses
   o+=house(44,124,24,18,'#efe3cf')+house(74,128,22,16,'#e4ead6')+house(104,122,26,20,'#f1e6d4')+house(44,150,28,18,'#e4ead6')+house(80,154,24,16,'#efe3cf')+house(110,150,22,18,'#e9e0cc');
-  o+=house(286,126,26,20,'#efe3cf')+house(288,154,24,18,'#e4ead6')+house(156,124,22,16,'#e9e0cc');
+  o+=house(286,126,26,20,'#efe3cf')+house(288,154,24,18,'#e4ead6');
   o+=tree(52,190,6)+tree(122,186,5.5)+tree(298,190,6);
-  // venue
-  o+=`<path d="M184 124H244V170H184Z" fill="#fffaf0" stroke="${K}" stroke-width="1.1" stroke-linejoin="round"/><path d="M180 124L214 112L248 124Z" fill="#46532f" stroke="${K}" stroke-width="1" stroke-linejoin="round"/>`;
-  o+=`<path d="M207 170V156Q214 148 221 156V170Z" fill="#dce8c8" stroke="${K}" stroke-width=".8"/>`;
-  for(const x of [191,231])o+=`<rect x="${x-4}" y="134" width="9" height="11" rx="4.5" fill="#f3e2a8" stroke="${K}" stroke-width=".6"/>`;
-  o+=`<path d="M214 112V100" stroke="${K}" stroke-width=".9"/><path d="M214 100.5C214 100.5 216 98 218.5 99.2C221 100.4 220 103.6 214 106.6" fill="#e9a6a0" stroke="${K}" stroke-width=".7"/>`;
+  // venue (corner building, cute)
+  {const X=158,Y=124,W=74,H=50,cx=X+W/2;
+  o+=`<ellipse cx="${cx}" cy="${Y+H+1}" rx="${W/2+6}" ry="3.5" fill="rgba(54,66,42,.12)"/>`;
+  o+=`<rect x="${X}" y="${Y}" width="${W}" height="${H}" rx="7" fill="#fffaf0" stroke="${K}" stroke-width="1.1"/>`;
+  // scalloped awning
+  o+=`<path d="M${X-3} ${Y+2}Q${X-3} ${Y-12} ${cx} ${Y-16}Q${X+W+3} ${Y-12} ${X+W+3} ${Y+2}Z" fill="#46532f" stroke="${K}" stroke-width="1" stroke-linejoin="round"/>`;
+  let sc='';for(let k=0;k<7;k++){const x0=X-3+k*(W+6)/7,x1=x0+(W+6)/7;sc+=`<path d="M${x0} ${Y+2}Q${(x0+x1)/2} ${Y+9} ${x1} ${Y+2}Z" fill="${k%2?'#fffaf0':'#c9d6b0'}" stroke="${K}" stroke-width=".7" stroke-linejoin="round"/>`}o+=sc;
+  // round windows with cross
+  for(const x of [X+14,X+W-14])o+=`<circle cx="${x}" cy="${Y+22}" r="6.5" fill="#f3e2a8" stroke="${K}" stroke-width=".8"/><path d="M${x} ${Y+15.5}V${Y+28.5}M${x-6.5} ${Y+22}H${x+6.5}" stroke="${K}" stroke-width=".6"/>`;
+  // arched door + tiny heart sign
+  o+=`<path d="M${cx-8} ${Y+H}V${Y+H-15}Q${cx} ${Y+H-25} ${cx+8} ${Y+H-15}V${Y+H}Z" fill="#c9d6b0" stroke="${K}" stroke-width=".9"/><circle cx="${cx+4}" cy="${Y+H-9}" r=".9" fill="${K}"/>`;
+  o+=`<path d="M${cx} ${Y+H-28.5}C${cx} ${Y+H-28.5} ${cx-4.6} ${Y+H-31.6} ${cx-4.6} ${Y+H-34.4}C${cx-4.6} ${Y+H-36.2} ${cx-2.2} ${Y+H-37.4} ${cx} ${Y+H-35.2}C${cx+2.2} ${Y+H-37.4} ${cx+4.6} ${Y+H-36.2} ${cx+4.6} ${Y+H-34.4}C${cx+4.6} ${Y+H-31.6} ${cx} ${Y+H-28.5} ${cx} ${Y+H-28.5}Z" fill="#e9a6a0" stroke="${K}" stroke-width=".6"/>`;
+  // flower bushes
+  for(const [x,c] of [[X+3,'#f3c9c3'],[X+W-3,'#f3e2a8']])o+=`<circle cx="${x}" cy="${Y+H-3}" r="5.5" fill="#b9c99a" stroke="${K}" stroke-width=".7"/><circle cx="${x-2}" cy="${Y+H-5}" r="1.6" fill="${c}"/><circle cx="${x+2.2}" cy="${Y+H-2.5}" r="1.6" fill="${c}"/>`;
+  }
   // walking route: exit 2 → down → along 광덕4로 → venue
-  o+=`<path d="M110 54V104H200" fill="none" stroke="#c94f3b" stroke-width="2.6" stroke-dasharray="0.1 6" stroke-linecap="round"/><path d="M193 99.5L201 104L193 108.5" fill="none" stroke="#c94f3b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
-  o+=`<circle cx="110" cy="54" r="7.5" fill="#46532f" stroke="#fffaf0" stroke-width="1.2"/>`+T(110,57.8,'2',10,800,'middle','#fffaf0')+`<rect x="119" y="47" width="44" height="15" rx="7.5" fill="#fffaf0" stroke="${K}" stroke-width=".7"/>`+T(141,57.6,'2번 출구',9.5,800,'middle');
+  o+=`<path d="M85 54V104H182" fill="none" stroke="#c94f3b" stroke-width="2.6" stroke-dasharray="0.1 6" stroke-linecap="round"/><path d="M175 99.5L183 104L175 108.5" fill="none" stroke="#c94f3b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  o+=`<circle cx="85" cy="54" r="7.5" fill="#46532f" stroke="#fffaf0" stroke-width="1.2"/>`+T(85,57.8,'2',10,800,'middle','#fffaf0')+`<rect x="94" y="47" width="44" height="15" rx="7.5" fill="#fffaf0" stroke="${K}" stroke-width=".7"/>`+T(116,57.6,'2번 출구',9.5,800,'middle');
   // pin on venue
-  o+=`<path d="M214 122C214 122 201 108 201 99.5A13 13 0 0 1 227 99.5C227 108 214 122 214 122Z" fill="#c94f3b" stroke="#fffaf0" stroke-width="1.4"/><circle cx="214" cy="99.5" r="5" fill="#fffaf0"/><path d="M214 103.4C214 103.4 210.6 101 210.6 98.9C210.6 97.6 212.4 96.7 214 98.3C215.6 96.7 217.4 97.6 217.4 98.9C217.4 101 214 103.4 214 103.4Z" fill="#c94f3b"/>`;
-  o+=`<rect x="163" y="176" width="102" height="30" rx="6" fill="#fffaf0" stroke="${K}" stroke-width=".8"/>`+T(214,189,'빌라드지디 GD컨벤션',10.5,800,'middle')+T(214,201,'5층 그랜드볼룸홀',9.5,700,'middle','#434e2e');
+  o+=`<g transform="translate(-19 -6)"><path d="M214 122C214 122 201 108 201 99.5A13 13 0 0 1 227 99.5C227 108 214 122 214 122Z" fill="#c94f3b" stroke="#fffaf0" stroke-width="1.4"/><circle cx="214" cy="99.5" r="5" fill="#fffaf0"/><path d="M214 103.4C214 103.4 210.6 101 210.6 98.9C210.6 97.6 212.4 96.7 214 98.3C215.6 96.7 217.4 97.6 217.4 98.9C217.4 101 214 103.4 214 103.4Z" fill="#c94f3b"/></g>`;
+  o+=`<rect x="144" y="181" width="102" height="30" rx="6" fill="#fffaf0" stroke="${K}" stroke-width=".8"/>`+T(195,194,'빌라드지디 GD컨벤션',10.5,800,'middle')+T(195,206,'5층 그랜드볼룸홀',9.5,700,'middle','#434e2e');
   // big walking badge
   o+=`<rect x="22" y="220" width="276" height="38" rx="19" fill="#46532f"/>`;
   o+=`<g transform="translate(44 228)" fill="none" stroke="#f6efdc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="3" r="2.6" fill="#f6efdc" stroke="none"/><path d="M9 7L7 14L3 17M7 14L11 17L12 22M8 9L12 12L15 11M7.5 9L4 12"/></g>`;
