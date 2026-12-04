@@ -133,6 +133,16 @@ a.tel{color:var(--ink2);font-size:14px;text-decoration:none;border-bottom:1px so
 .note .script{font-size:30px;margin:0}
 .note p:last-child{margin:8px 0 0;font-size:15px;line-height:1.9;color:var(--ink2)}
 
+/* couple intro */
+.duo2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:40px -6px 0}
+.duo2 figure{margin:0}
+.duo2 button{appearance:none;border:0;padding:6px;margin:0;width:100%;background:transparent;cursor:zoom-in;display:block;position:relative}
+.duo2 button::before{content:"";position:absolute;inset:0;border:1px solid rgba(148,112,46,.55);border-radius:999px 999px 4px 4px;pointer-events:none}
+.duo2 img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:999px 999px 2px 2px;box-shadow:0 10px 22px rgba(60,50,20,.14)}
+.duo2 button:focus-visible{outline:2px solid #94702e;outline-offset:3px}
+.duo2 figcaption{margin:16px 0 0;font-size:18px;font-weight:800;letter-spacing:.08em}
+.duo2 figcaption span{display:block;font-size:13px;font-weight:400;color:var(--soft);letter-spacing:.2em;margin-bottom:2px}
+
 /* photos */
 .mainph{padding:0 34px 20px}
 .arch{position:relative;margin:0 auto;width:100%;max-width:300px;aspect-ratio:2/3;border-radius:999px 999px 4px 4px;overflow:hidden;box-shadow:0 14px 30px rgba(60,50,20,.16)}
@@ -379,7 +389,7 @@ svg.map{display:block;width:100%;max-width:322px;height:auto;margin:40px auto 0;
 
   <!-- main photo -->
   <section class="mainph">
-    <div class="archwrap rv"><div class="arch"><img src="images/11.jpg" alt="세호와 예은" loading="lazy" decoding="async"></div></div>
+    <div class="archwrap rv"><div class="arch"><img src="images/01.jpg" alt="세호와 예은" decoding="async"></div></div>
   </section>
 
   <!-- greeting -->
@@ -399,6 +409,15 @@ svg.map{display:block;width:100%;max-width:322px;height:auto;margin:40px auto 0;
       <div><p class="who"><span>신부</span>서예은</p><p class="num">010-8920-4995</p><div class="ic"><a href="tel:010-8920-4995" aria-label="신부에게 전화하기">전화</a><a href="sms:010-8920-4995" aria-label="신부에게 문자하기">문자</a></div></div>
     </div>
     <svg class="art div rv" data-art="divider" viewBox="0 0 170 36"></svg>
+  </section>
+
+  <!-- couple -->
+  <section>
+    <div class="hd rv"><p class="script gold">Groom &amp; Bride</p><h2>신랑, 신부를 소개합니다</h2></div>
+    <div class="duo2">
+      <figure class="rv"><button type="button" data-i="3" aria-label="신랑 사진 크게 보기"><img src="images/thumb/04.jpg" alt="신랑 이세호" loading="lazy" decoding="async"></button><figcaption><span>신랑</span>이세호</figcaption></figure>
+      <figure class="rv" style="--d:.15s"><button type="button" data-i="2" aria-label="신부 사진 크게 보기"><img src="images/thumb/03.jpg" alt="신부 서예은" loading="lazy" decoding="async"></button><figcaption><span>신부</span>서예은</figcaption></figure>
+    </div>
   </section>
 
   <!-- date -->
@@ -617,6 +636,7 @@ function show(i){cur=(i+N)%N;lbimg.src=`images/${pad(cur+1)}.jpg`;lbimg.alt=`사
 function openLb(i){lastFocus=document.activeElement;show(i);lb.classList.add('on');lb.setAttribute('aria-hidden','false');document.documentElement.style.overflow='hidden';$('lbx').focus()}
 function closeLb(){lb.classList.remove('on');lb.setAttribute('aria-hidden','true');document.documentElement.style.overflow='';lastFocus&&lastFocus.focus()}
 gal.addEventListener('click',e=>{const b=e.target.closest('button');if(b)openLb(+b.dataset.i)});
+document.querySelector('.duo2').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)openLb(+b.dataset.i)});
 $('lbx').addEventListener('click',closeLb);$('lbp').addEventListener('click',()=>show(cur-1));$('lbn').addEventListener('click',()=>show(cur+1));
 lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
 document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')closeLb();else if(e.key==='ArrowLeft')show(cur-1);else if(e.key==='ArrowRight')show(cur+1)});
