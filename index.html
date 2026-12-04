@@ -669,7 +669,11 @@ lb.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches
 /* ---------- map (cute, after naver map layout) ---------- */
 {seed=53;const m=$('map');let o='';const K='var(--ink)';
   const T=(x,y,t,sz,w,a,fill,extra)=>`<text x="${x}" y="${y}" font-size="${sz}"${w?` font-weight="${w}"`:''}${a?` text-anchor="${a}"`:''}${fill?` style="fill:${fill}"`:''}${extra||''}>${t}</text>`;
-  const tree=(x,y,r)=>`<path d="M${x} ${y}V${y+r*.9}" stroke="#7a6a4a" stroke-width="1.2" stroke-linecap="round"/><circle cx="${x}" cy="${y-r*.25}" r="${r}" fill="#cbd5b2" stroke="${K}" stroke-width=".8"/><path d="M${x-r*.45} ${y-r*.5}Q${x-r*.2} ${y-r*.85} ${x+r*.15} ${y-r*.75}" fill="none" stroke="#e3ecd0" stroke-width="1" stroke-linecap="round"/>`;
+  const tree=(x,y,r)=>{const c=[[x-r*.55,y,r*.68],[x+r*.55,y,r*.68],[x,y-r*.5,r*.74],[x,y+r*.12,r*.6]];
+    return `<path d="M${x} ${y+r*.3}V${y+r*1.05}" stroke="#8a7656" stroke-width="1.6" stroke-linecap="round"/>`
+      +c.map(([a,b,q])=>`<circle cx="${a}" cy="${b}" r="${q}" fill="none" stroke="${K}" stroke-width="1.5"/>`).join('')
+      +c.map(([a,b,q])=>`<circle cx="${a}" cy="${b}" r="${q}" fill="#cbd5b2"/>`).join('')
+      +`<path d="M${x-r*.5} ${y-r*.55}Q${x-r*.25} ${y-r*.95} ${x+r*.15} ${y-r*.9}" fill="none" stroke="#eef2e2" stroke-width="1.1" stroke-linecap="round"/><circle cx="${x+r*.35}" cy="${y+r*.05}" r="${r*.12}" fill="#f1e6c8"/><circle cx="${x-r*.3}" cy="${y+r*.2}" r="${r*.1}" fill="#f1e6c8"/>`};
   const house=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2.5" fill="${c}" stroke="${K}" stroke-width=".7"/><rect x="${x+w*.22}" y="${y+h*.3}" width="${w*.18}" height="${h*.22}" rx="1" fill="#fffaf0" stroke="${K}" stroke-width=".5"/><rect x="${x+w*.6}" y="${y+h*.3}" width="${w*.18}" height="${h*.22}" rx="1" fill="#fffaf0" stroke="${K}" stroke-width=".5"/>`;
   // ground
   o+=`<rect width="320" height="268" fill="#f7f1e2"/>`;
@@ -685,7 +689,7 @@ lb.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches
   o+=`<rect x="128" y="25" width="40" height="13" rx="6.5" fill="#e6d6a6" stroke="${K}" stroke-width=".5"/>`+T(148,34.6,'수인분당',8,800,'middle','#3a3417')+`<rect x="172" y="25" width="32" height="13" rx="6.5" fill="#c4d6dd" stroke="${K}" stroke-width=".5"/>`+T(188,34.6,'4호선',8,800,'middle','#25343a');
   // park strip
   o+=`<path d="M34 48H320V92H34Z" fill="#e5eadb"/><path d="M34 48H320M34 92H320" stroke="${K}" stroke-width=".5" opacity=".5"/>`;
-  [[176,70,7],[196,64,6],[214,74,6.5],[236,66,7],[258,72,6.5],[278,64,5.5]].forEach(([x,y,r])=>o+=tree(x,y,r));
+  [[154,70,7],[205,66,6.5],[226,74,6],[248,66,7],[270,73,6.5],[286,63,5.5]].forEach(([x,y,r])=>o+=tree(x,y,r));
   // parking lot in front of the station
   o+=`<path d="M36 50H136V92H36Z" fill="#e6e1d3" stroke="${K}" stroke-width=".6"/>`;
   for(let x=44;x<=128;x+=12)o+=`<path d="M${x} 52V61M${x} 81V90" stroke="#fffaf0" stroke-width="1.2"/>`;
@@ -693,24 +697,24 @@ lb.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches
   [[50,56],[74,56],[110,84],[62,84]].forEach(([x,y],i)=>o+=`<rect x="${x-4}" y="${y-3.5}" width="9" height="7" rx="2.5" fill="${['#d6dcc6','#e6dcc4','#d8dbd2','#e2d8c6'][i]}" stroke="${K}" stroke-width=".5"/>`);
   o+=`<circle cx="124" cy="68" r="6.5" fill="#6d7656" stroke="#fffaf0" stroke-width="1"/>`+T(124,71.6,'P',9,800,'middle','#fff');
   // vertical roads
-  o+=`<path d="M138 42H152V268H138Z" fill="#fbf7ec" stroke="${K}" stroke-width=".6"/><path d="M296 42H310V268H296Z" fill="#fbf7ec" stroke="${K}" stroke-width=".6"/>`;
+  o+=`<path d="M176 42H190V268H176Z" fill="#fbf7ec" stroke="${K}" stroke-width=".6"/><path d="M296 42H310V268H296Z" fill="#fbf7ec" stroke="${K}" stroke-width=".6"/>`;
   o+=T(303,73,'광덕대로',9,700,'middle','#5b6046',' transform="rotate(-90 303 70)"');
   // 광덕4로 (main walk road)
   o+=`<path d="M34 98H320V116H34Z" fill="#fbf7ec" stroke="${K}" stroke-width=".7"/><path d="M122 107H312" stroke="rgba(54,66,42,.25)" stroke-width="1" stroke-dasharray="6 6"/>`+T(40,110.5,'광덕4로',9.5,800,0,'#434e2e');
   // little houses (below the walking label)
-  o+=house(44,154,24,18,'#eee7d8')+house(74,158,22,16,'#e9ebe0')+house(104,154,26,20,'#eee7d8')+house(44,184,28,18,'#e9ebe0')+house(80,188,24,16,'#eee7d8')+house(110,184,22,18,'#e9ebe0');
-  o+=tree(56,220,6)+tree(124,220,5.5)+tree(166,196,5.5);
+  o+=house(44,164,24,18,'#eee7d8')+house(76,166,24,16,'#e9ebe0')+house(108,162,26,20,'#eee7d8')+house(140,166,24,16,'#e9ebe0')+house(52,192,28,18,'#e9ebe0')+house(90,194,24,16,'#eee7d8')+house(124,192,26,18,'#e9ebe0');
+  o+=tree(160,204,6.5)+tree(44,222,6)+tree(110,224,5.5);
   // venue: same line drawing as the venue section, small, at the far end of the walk
-  o+=`<g transform="translate(198 112.8) scale(.36)">${art.house()}</g>`;
+  o+=`<g transform="translate(180 112.8) scale(.36)">${art.house()}</g>`;
   // walking route: exit 2 → down → along 광덕4로 → venue
-  o+=`<path d="M85 54V104H236" fill="none" stroke="#8a6a2a" stroke-width="2.6" stroke-dasharray="0.1 6" stroke-linecap="round"/><path d="M229 99.5L237 104L229 108.5" fill="none" stroke="#8a6a2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  o+=`<path d="M85 54V104H222" fill="none" stroke="#8a6a2a" stroke-width="2.6" stroke-dasharray="0.1 6" stroke-linecap="round"/><path d="M215 99.5L223 104L215 108.5" fill="none" stroke="#8a6a2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
   o+=`<circle cx="85" cy="54" r="7.5" fill="#46532f" stroke="#fffaf0" stroke-width="1.2"/>`+T(85,57.8,'2',10,800,'middle','#fffaf0')+`<rect x="94" y="47" width="44" height="15" rx="7.5" fill="#fffaf0" stroke="${K}" stroke-width=".7"/>`+T(116,57.6,'2번 출구',9.5,800,'middle');
   // walking label right under the arrow
-  o+=`<rect x="40" y="121" width="186" height="25" rx="12.5" fill="#46532f"/>`;
-  o+=`<g transform="translate(48 124.5) scale(.78)" fill="none" stroke="#f6efdc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="3" r="2.6" fill="#f6efdc" stroke="none"/><path d="M9 7L7 14L3 17M7 14L11 17L12 22M8 9L12 12L15 11M7.5 9L4 12"/></g>`;
-  o+=T(140.5,137.6,'2번 출구에서 도보 10분 · 600m',11,800,'middle','#fbf3dc');
+  o+=`<rect x="40" y="120" width="130" height="36" rx="12" fill="#46532f"/>`;
+  o+=`<g transform="translate(49 128) scale(.84)" fill="none" stroke="#f6efdc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="3" r="2.6" fill="#f6efdc" stroke="none"/><path d="M9 7L7 14L3 17M7 14L11 17L12 22M8 9L12 12L15 11M7.5 9L4 12"/></g>`;
+  o+=T(114,134.5,'2번 출구에서',11,800,'middle','#fbf3dc')+T(114,149,'도보 10분 · 600m',12,800,'middle','#fbf3dc');
   // pin on venue
-  o+=`<g transform="translate(252 108) scale(.8) translate(-214 -122)"><path d="M214 122C214 122 201 108 201 99.5A13 13 0 0 1 227 99.5C227 108 214 122 214 122Z" fill="#46532f" stroke="#fffaf0" stroke-width="1.4"/><circle cx="214" cy="99.5" r="5" fill="#fffaf0"/><path d="M214 103.4C214 103.4 210.6 101 210.6 98.9C210.6 97.6 212.4 96.7 214 98.3C215.6 96.7 217.4 97.6 217.4 98.9C217.4 101 214 103.4 214 103.4Z" fill="#a8844a"/></g>`;
+  o+=`<g transform="translate(234 108) scale(.8) translate(-214 -122)"><path d="M214 122C214 122 201 108 201 99.5A13 13 0 0 1 227 99.5C227 108 214 122 214 122Z" fill="#46532f" stroke="#fffaf0" stroke-width="1.4"/><circle cx="214" cy="99.5" r="5" fill="#fffaf0"/><path d="M214 103.4C214 103.4 210.6 101 210.6 98.9C210.6 97.6 212.4 96.7 214 98.3C215.6 96.7 217.4 97.6 217.4 98.9C217.4 101 214 103.4 214 103.4Z" fill="#a8844a"/></g>`;
   o+=`<rect x="192" y="180" width="102" height="30" rx="6" fill="#fffaf0" stroke="${K}" stroke-width=".8"/>`+T(243,193,'빌라드지디 GD컨벤션',10.5,800,'middle')+T(243,205,'5층 그랜드볼룸홀',9.5,700,'middle','#434e2e');
   m.innerHTML=o}
 
