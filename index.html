@@ -65,7 +65,7 @@ section{padding:104px 34px;text-align:center;position:relative}
 .lead span{display:block;font-weight:400;font-size:14.5px;color:var(--soft)}
 .cal{margin:38px auto 0;max-width:300px;padding:26px 0 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .cal .mo{display:flex;align-items:baseline;justify-content:center;gap:12px;margin-bottom:16px}
-.cal .mo b{font-variant-numeric:lining-nums;font-family:"Cormorant Garamond",serif;font-weight:400;font-size:40px;line-height:1}
+.cal .mo b{color:#7d5c22;font-variant-numeric:lining-nums;font-family:"Cormorant Garamond",serif;font-weight:400;font-size:40px;line-height:1}
 .cal .mo span{font-size:18px}
 .grid{font-variant-numeric:lining-nums;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:6px;font-family:"Cormorant Garamond",serif;font-size:18px}
 .grid .w{font-family:"Noto Serif KR",serif;font-size:13.5px;font-weight:700;color:var(--soft);padding-bottom:6px}
@@ -321,11 +321,7 @@ svg.map{display:block;width:100%;max-width:322px;height:auto;margin:34px auto 0;
     <filter id="cotton" x="0" y="0" width="100%" height="100%">
       <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="4" result="a"/>
       <feColorMatrix in="a" result="sp" values="0 0 0 0 .95  0 0 0 0 .93  0 0 0 0 .84  .9 0 0 0 -.52"/>
-      <feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="3" seed="11" result="b"/>
-      <feColorMatrix in="b" result="st" values="0 0 0 0 .1  0 0 0 0 .11  0 0 0 0 .05  .55 0 0 0 -.24"/>
-      <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="23" result="c"/>
-      <feColorMatrix in="c" result="lt" values="0 0 0 0 .86  0 0 0 0 .84  0 0 0 0 .7  .45 0 0 0 -.25"/>
-      <feMerge><feMergeNode in="st"/><feMergeNode in="lt"/><feMergeNode in="sp"/></feMerge>
+      <feMerge><feMergeNode in="sp"/></feMerge>
     </filter>
     <pattern id="fibers" width="160" height="160" patternUnits="userSpaceOnUse"><path d="M9.3 81.2Q10.3 79.9 15.6 82.7M67.9 132.3Q70.3 136.2 71.3 135.7M92.3 63.5Q95.8 62.2 95.7 63.0M23.1 18.8Q19.8 23.7 19.7 27.7M108.9 68.4Q107.1 70.9 105.9 75.5M127.1 111.8Q127.4 117.5 127.4 119.4M116.7 46.1Q118.3 47.1 120.6 45.6M24.3 78.2Q29.7 79.6 32.4 80.3M134.4 151.1Q128.1 152.8 126.2 152.5M103.5 158.9Q104.1 157.4 105.8 154.1M3.6 73.9Q2.4 76.9 5.5 77.3M20.7 39.6Q14.7 42.5 13.0 45.9M57.4 141.5Q57.8 139.6 61.5 140.4M37.3 77.6Q32.7 75.8 33.0 74.9M59.1 90.6Q63.2 90.0 67.2 88.1M108.2 8.6Q113.8 7.4 115.7 3.2M33.4 26.0Q30.0 25.7 31.6 28.9M16.2 58.2Q21.7 57.2 26.1 59.8M40.4 55.6Q40.8 59.5 37.7 58.6M74.6 77.4Q75.4 77.2 77.8 79.4M86.9 4.3Q83.4 4.4 76.2 2.4M41.8 58.7Q44.2 64.0 46.3 66.6M52.7 35.7Q56.6 32.2 56.8 25.6M130.9 118.4Q130.7 119.6 132.0 125.4M149.9 158.1Q151.4 155.9 155.6 156.4M31.5 32.7Q29.5 29.0 24.2 25.5M104.5 127.9Q110.1 131.5 111.6 132.2M120.0 76.5Q121.2 82.2 124.1 84.9M20.3 24.2Q22.5 23.2 28.1 18.9M156.8 105.2Q152.8 105.7 152.5 111.1M155.3 103.9Q149.8 104.9 145.0 102.2M132.2 33.8Q130.9 36.9 132.1 39.1M93.3 144.7Q88.8 147.3 84.3 149.6M83.8 3.0Q79.2 5.3 79.6 4.6M27.6 75.8Q26.1 72.2 26.4 68.4M88.9 125.5Q90.6 126.7 94.8 130.1M98.0 80.9Q93.5 80.7 89.5 80.2M76.5 150.6Q77.1 144.7 73.3 141.1M89.5 150.9Q88.7 148.9 91.7 147.5M11.6 38.5Q16.8 42.3 19.1 42.2M35.1 152.4Q34.8 156.1 29.6 156.5M25.8 69.0Q21.5 67.9 20.1 68.5M115.5 3.1Q110.1 1.2 109.4 0.9M99.8 82.0Q106.3 86.5 109.8 86.2M67.6 145.8Q66.9 145.6 69.7 141.2M91.3 112.1Q93.7 112.6 94.2 113.9M11.6 150.1Q6.4 148.4 5.3 143.1M10.7 138.0Q8.2 141.0 5.2 139.7M8.1 32.3Q8.3 33.7 6.0 37.3M80.0 28.5Q77.9 27.3 78.2 31.0M117.3 88.2Q120.7 89.4 119.8 94.5M131.0 69.1Q125.7 69.3 121.4 69.5M64.8 55.6Q64.5 57.5 68.6 57.0M40.9 26.1Q46.9 29.4 49.3 31.0M45.1 38.8Q42.5 41.7 43.3 45.2M42.1 153.9Q44.5 155.6 49.4 152.6M32.2 80.8Q32.7 80.3 37.3 80.9M6.7 3.6Q6.3 6.0 5.0 8.2M120.1 105.2Q118.5 99.4 118.0 95.4M157.6 23.9Q154.6 21.6 156.2 15.9M80.7 133.6Q82.7 131.0 83.9 124.5M109.3 110.9Q107.6 111.8 109.7 114.2M16.8 133.7Q13.7 133.2 9.3 130.8M78.3 0.5Q79.6 -3.6 80.9 -8.1M116.7 32.8Q116.3 26.9 116.0 22.1M76.6 109.4Q77.8 103.3 77.5 101.5M23.6 40.6Q23.8 35.5 23.4 35.2M9.7 43.0Q8.6 38.2 5.7 35.5M156.5 149.8Q161.4 152.5 163.1 150.5M71.9 43.0Q71.8 48.5 74.6 53.2M22.7 83.9Q26.2 83.3 26.6 82.7M141.9 112.5Q142.4 115.2 143.1 122.6M50.6 134.4Q56.8 132.6 59.6 134.5M148.2 114.1Q149.8 112.0 152.6 111.0M159.8 94.3Q156.6 94.5 155.7 99.2M16.3 133.5Q13.9 137.5 13.9 143.8M100.9 146.1Q105.5 142.5 107.8 143.5M117.2 72.1Q116.2 65.8 117.3 64.0M148.3 20.4Q144.4 22.1 142.6 21.4M156.2 41.6Q155.0 38.9 153.2 37.1M145.0 159.4Q141.5 158.0 141.1 160.7M54.7 14.6Q55.2 19.0 55.1 19.6M119.9 66.0Q116.2 67.1 113.8 69.8M9.9 44.4Q11.9 44.6 13.9 43.6M152.6 135.8Q151.4 135.7 154.8 133.5M143.3 75.7Q141.5 77.1 140.7 74.2M132.1 136.9Q132.6 134.7 137.0 136.0M83.6 109.1Q88.4 108.9 91.8 106.0M103.3 48.6Q105.7 51.4 106.8 52.2M17.9 11.3Q13.6 9.3 10.4 10.1M96.2 1.7Q97.4 5.6 94.0 8.0M141.4 76.0Q143.9 79.5 141.9 81.0M106.8 148.0Q106.2 149.2 107.3 151.3M109.2 31.7Q110.5 26.0 111.8 23.2M155.2 49.9Q154.8 49.0 157.2 45.5M47.2 152.3Q43.6 152.0 42.7 152.4M22.7 8.3Q27.6 11.3 28.4 10.6M117.2 159.6Q118.2 160.6 122.4 157.3M119.4 5.1Q117.2 1.7 116.3 -0.1M27.1 0.5Q28.8 1.4 26.0 6.2M7.9 75.8Q2.7 78.8 0.7 83.2M143.5 4.8Q140.8 5.1 135.5 9.9M5.6 10.0Q9.0 10.8 10.0 7.6M54.3 43.6Q56.9 43.6 61.9 41.5M150.9 3.9Q153.5 9.5 151.6 10.6M61.8 40.2Q60.8 40.1 55.6 43.1M128.4 118.2Q131.0 113.2 132.5 109.9M51.1 57.9Q50.0 57.4 51.9 54.3M141.4 158.1Q139.2 159.9 141.0 161.7M113.6 71.5Q114.5 75.5 114.2 77.8M119.7 135.5Q120.4 132.8 117.6 132.1M90.7 59.7Q89.3 56.1 90.4 55.1M81.2 37.0Q85.1 31.2 84.1 29.3M76.0 131.1Q76.4 125.7 81.5 122.4M19.1 30.3Q25.0 29.0 26.6 29.0M138.6 71.9Q140.5 74.5 138.0 81.1M40.8 95.9Q37.0 93.2 38.1 92.1M108.5 29.6Q109.1 32.0 106.8 33.9M10.1 16.2Q7.9 16.4 4.3 20.7M26.2 111.3Q23.0 114.9 21.7 114.1" fill="none" stroke="#efe7cf" stroke-width=".32" stroke-linecap="round" opacity=".33"/><path d="M51.8 24.1Q50.9 22.0 49.7 21.2M102.2 59.6Q98.4 57.6 98.9 58.5M140.1 50.2Q139.2 46.3 137.5 42.9M87.9 141.3Q88.9 136.4 92.1 132.4M62.8 63.8Q63.8 64.1 69.2 68.7M132.6 25.8Q138.0 24.8 143.1 27.4M4.5 44.7Q6.5 48.7 4.0 53.2M155.5 63.3Q152.3 64.8 146.9 69.5M41.5 67.0Q44.3 70.6 48.5 74.6M123.6 81.2Q121.4 79.2 115.2 77.8M24.7 114.6Q25.5 115.2 22.5 111.1M16.8 42.5Q20.1 41.8 25.7 44.8M42.9 20.7Q38.5 18.6 38.0 19.9M110.0 157.2Q108.4 161.9 104.7 165.3M49.5 57.1Q52.4 57.1 55.6 57.1M142.7 100.4Q140.4 95.8 141.7 90.9M105.5 10.6Q103.2 6.9 105.1 5.6M82.6 74.3Q82.7 73.3 78.8 75.2M0.6 78.7Q-3.8 78.7 -4.6 80.3M81.8 30.4Q79.9 35.7 74.3 38.0M26.8 25.9Q28.1 29.4 29.5 35.8M138.1 34.6Q137.2 36.8 137.4 39.5M73.2 88.2Q76.3 91.5 82.1 90.5M49.2 3.5Q44.6 2.3 40.8 3.6M106.4 151.8Q106.9 156.6 110.2 156.7M154.3 33.2Q152.9 36.6 148.3 40.7M50.6 44.1Q57.2 44.9 59.7 44.3M39.6 10.4Q42.3 13.5 46.8 11.9M24.5 141.5Q21.5 142.6 19.6 138.8M95.4 99.2Q94.2 100.6 96.6 105.0" fill="none" stroke="#1c2410" stroke-width=".35" stroke-linecap="round" opacity=".28"/></pattern>
     <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.2"/></filter>
@@ -438,7 +434,7 @@ svg.map{display:block;width:100%;max-width:322px;height:auto;margin:34px auto 0;
     <div class="hd rv"><p class="script gold">The Day</p><h2>예식 일시</h2></div>
     <p class="lead rv">2027년 3월 6일 토요일 오후 4시 30분<span>Saturday, March 6, 2027 · 4:30 PM</span></p>
     <div class="cal rv">
-      <div class="mo"><b class="gold">03</b></div>
+      <div class="mo"><b>03</b></div>
       <div class="grid" id="grid"></div>
     </div>
     <div class="dd rv" id="dd" aria-live="off">
@@ -740,20 +736,20 @@ function petals(){if(reduce)return;const box=document.createElement('div');box.c
     h+=`<span class="petal" style="--x:${(2+rnd()*92).toFixed(1)}%;--t:${(20+rnd()*9).toFixed(1)}s;--dl:${(rnd()*9).toFixed(2)}s;--s:${(3.2+rnd()*2).toFixed(1)}s;--r:${(8+rnd()*7).toFixed(1)}s;--w:${w}px"><i><svg viewBox="0 0 20 26"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><path d="${leaf?LEAF:PET}" fill="url(#${id})" stroke="rgba(110,105,70,.2)" stroke-width=".45"/>${leaf?'<path d="M10 24C10 18 10 10 10 3" fill="none" stroke="rgba(90,95,60,.28)" stroke-width=".5"/>':''}</svg></i></span>`}
   box.innerHTML=h;document.body.appendChild(box);setTimeout(()=>box.remove(),40000)}
 
-/* ---------- open sound: paper swish + little chime ---------- */
-function openSound(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ac=new C();ac.resume();const t0=ac.currentTime+.03,out=ac.createGain();out.gain.value=.5;out.connect(ac.destination);
-  // soft paper swish
-  const len=ac.sampleRate*.5,b=ac.createBuffer(1,len,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
-  const n=ac.createBufferSource(),bp=ac.createBiquadFilter(),g=ac.createGain();n.buffer=b;bp.type='bandpass';bp.Q.value=.8;
-  bp.frequency.setValueAtTime(900,t0);bp.frequency.exponentialRampToValueAtTime(3200,t0+.35);
-  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.16,t0+.08);g.gain.exponentialRampToValueAtTime(.001,t0+.45);
-  n.connect(bp);bp.connect(g);g.connect(out);n.start(t0);n.stop(t0+.5);
-  // cute rising chime
-  [[84,.32],[88,.42],[91,.52],[96,.66]].forEach(([m,dt],k)=>{const f=440*Math.pow(2,(m-69)/12);[[1,1],[2.76,.12]].forEach(([r,a])=>{
-    const o=ac.createOscillator(),e=ac.createGain(),t=t0+dt;o.type='sine';o.frequency.value=f*r;
-    e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(.13*a*(k===3?1.2:1),t+.008);e.gain.exponentialRampToValueAtTime(.0001,t+(k===3?1.4:.7));
-    o.connect(e);e.connect(out);o.start(t);o.stop(t+1.5)})});
-  setTimeout(()=>ac.close(),2600)}catch(e){}}
+/* ---------- open sound: soft air + round bubbly notes ---------- */
+function openSound(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ac=new C();ac.resume();const t0=ac.currentTime+.03,out=ac.createGain();out.gain.value=.55;
+  const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2400;out.connect(lp);lp.connect(ac.destination);
+  const dl=ac.createDelay(),fb=ac.createGain(),wet=ac.createGain();dl.delayTime.value=.19;fb.gain.value=.32;wet.gain.value=.35;out.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(lp);
+  // gentle breath of air
+  const len=ac.sampleRate*.7,b=ac.createBuffer(1,len,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
+  const n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();n.buffer=b;f.type='lowpass';f.frequency.setValueAtTime(300,t0);f.frequency.linearRampToValueAtTime(900,t0+.3);f.frequency.linearRampToValueAtTime(400,t0+.65);
+  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.12,t0+.22);g.gain.linearRampToValueAtTime(0,t0+.68);n.connect(f);f.connect(g);g.connect(out);n.start(t0);n.stop(t0+.7);
+  // round "bloop" notes, gliding softly up into pitch
+  [[67,.28],[72,.46],[76,.62],[79,.78],[84,.98]].forEach(([m,dt],k)=>{const fr=440*Math.pow(2,(m-69)/12),t=t0+dt,o=ac.createOscillator(),e=ac.createGain();
+    o.type='sine';o.frequency.setValueAtTime(fr*.82,t);o.frequency.exponentialRampToValueAtTime(fr,t+.07);
+    e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(.14,t+.03);e.gain.exponentialRampToValueAtTime(.0001,t+(k===4?1.3:.55));
+    o.connect(e);e.connect(out);o.start(t);o.stop(t+1.4)});
+  setTimeout(()=>ac.close(),3500)}catch(e){}}
 
 /* ---------- open envelope ---------- */
 async function openEnv(){if(opened)return;opened=true;openSound();
@@ -778,41 +774,36 @@ if(new URLSearchParams(location.search).get('open')==='1'||location.hash==='#ope
 
 /* ---------- music box (Web Audio) ---------- */
 {const btn=$('bgm');let ac=null,master=null,on=false,timer=null,next=0,step=0;
-  // original bright, bouncy pop tune (128 BPM): glockenspiel melody, ukulele strum, bass, finger snaps
-  const E=60/128/2,mtof=m=>440*Math.pow(2,(m-69)/12);
-  // melody per bar: [eighth, midi, length in eighths]
+  // original gentle waltz in a warm, storybook-film mood (80 BPM, 3/4): soft piano + string pad
+  const BEAT=60/80,mtof=m=>440*Math.pow(2,(m-69)/12);
+  // melody per bar: [beat, midi, beats]
   const MEL=[
-    [[0,72,1],[1,76,1],[2,79,1],[3,76,1],[4,81,1.5],[5.5,79,.5],[6,76,1],[7,79,1]],
-    [[0,77,1],[1,76,1],[2,74,1.5],[3.5,72,.5],[4,74,1],[5,76,1],[6,72,2]],
-    [[0,77,1],[1,81,1],[2,84,1.5],[3.5,81,.5],[4,79,1],[5,77,1],[6,76,1],[7,77,1]],
-    [[0,79,1.5],[1.5,79,.5],[2,77,1],[3,76,1],[4,74,3]],
-    [[0,72,1],[1,76,1],[2,79,1],[3,76,1],[4,84,1.5],[5.5,83,.5],[6,81,1],[7,79,1]],
-    [[0,81,1],[1,79,1],[2,76,1],[3,79,1],[4,81,2],[6,84,2]],
-    [[0,82,.5],[.5,81,.5],[1,79,1],[2,77,1],[3,76,1],[4,74,1],[5,77,1],[6,76,1],[7,74,1]],
-    [[0,72,2],[2,76,.5],[2.5,79,.5],[3,84,2],[6,79,.5],[6.5,76,.5],[7,74,1]]];
-  const CH=[[60,64,67],[57,60,64],[53,57,60,65],[55,59,62,67],[60,64,67],[57,60,64],[53,57,60,65],[55,59,62,67]];
-  const BASS=[48,45,41,43,48,45,41,43],STRUM=[0,2,3,5,6,7];
+    [[0,76,1],[1,77,1],[2,79,1]],[[0,84,2],[2,79,1]],[[0,79,1.5],[1.5,77,.5],[2,76,1]],[[0,72,3]],
+    [[0,74,1],[1,76,1],[2,77,1]],[[0,83,2],[2,79,1]],[[0,76,2],[2,74,1]],[[0,72,3]],
+    [[0,76,1],[1,77,1],[2,79,1]],[[0,86,2],[2,84,1]],[[0,83,1.5],[1.5,81,.5],[2,79,1]],[[0,81,2],[2,76,1]],
+    [[0,77,1],[1,81,1],[2,84,1]],[[0,84,1.5],[1.5,83,.5],[2,80,1]],[[0,79,2],[2,74,1]],[[0,72,3]]];
+  // [bass, chord tones]: Fmaj7 G Em7 Am | Dm7 G7 Cmaj7 C | Fmaj7 G Em7 A7 | Dm7 Fm6 C/G C
+  const CH=[[41,[57,60,64]],[43,[55,59,62]],[40,[55,59,62]],[45,[57,60,64]],[38,[57,60,65]],[43,[55,59,65]],[36,[55,59,64]],[36,[55,60,64]],
+            [41,[57,60,64]],[43,[55,59,62]],[40,[55,59,62]],[45,[55,61,64]],[38,[57,60,65]],[41,[56,60,62]],[43,[55,60,64]],[36,[55,60,64]]];
   let noise=null;
-  function reverb(){const len=ac.sampleRate*1.6,b=ac.createBuffer(2,len,ac.sampleRate);
-    for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.5)}
+  function reverb(){const len=ac.sampleRate*3.2,b=ac.createBuffer(2,len,ac.sampleRate);
+    for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.8)}
     const cv=ac.createConvolver();cv.buffer=b;return cv}
-  function env(g,t,v,a,dec){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+dec)}
-  function glock(t,m,v){const f=mtof(m);[[1,1,1.1],[2.76,.2,.35],[5.4,.06,.15]].forEach(([k,a,d])=>{const o=ac.createOscillator(),g=ac.createGain();
-    o.type='sine';o.frequency.value=f*k;env(g,t,v*a,.004,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05)})}
-  function pluck(t,m,v){const o=ac.createOscillator(),lp=ac.createBiquadFilter(),g=ac.createGain();o.type='triangle';o.frequency.value=mtof(m);
-    lp.type='lowpass';lp.frequency.setValueAtTime(3200,t);lp.frequency.exponentialRampToValueAtTime(700,t+.25);env(g,t,v,.003,t+.32);
-    o.connect(lp);lp.connect(g);g.connect(master);o.start(t);o.stop(t+.36)}
-  function bass(t,m,v,d){const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=mtof(m);env(g,t,v,.01,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05)}
-  function snap(t,v,f,d){const n=ac.createBufferSource(),bp=ac.createBiquadFilter(),g=ac.createGain();n.buffer=noise;bp.type='bandpass';bp.frequency.value=f;bp.Q.value=1.4;
-    env(g,t,v,.002,t+d);n.connect(bp);bp.connect(g);g.connect(master);n.start(t);n.stop(t+d+.02)}
-  function bar(t,b){MEL[b].forEach(([e,m])=>glock(t+e*E,m,.2));
-    STRUM.forEach((e,k)=>{const up=k%2===1;CH[b].forEach((m,i)=>pluck(t+e*E+(up?(CH[b].length-1-i):i)*.012,m,up?.035:.05))});
-    bass(t,BASS[b],.2,E*1.6);bass(t+3*E,BASS[b],.12,E*.8);bass(t+4*E,BASS[b]+7,.16,E*1.6);bass(t+6*E,BASS[b]+12,.12,E*1.4);
-    [2,6].forEach(e=>snap(t+e*E,.32,2400,.09));for(let e=1;e<8;e+=2)snap(t+e*E,.05,7000,.04)}
-  function sched(){while(next<ac.currentTime+.6){bar(next,step%8);next+=8*E;step++}}
+  function piano(t,m,v,dur){const f=mtof(m);[[1,1],[2,.28],[3,.08],[4.01,.04]].forEach(([k,a])=>{const o=ac.createOscillator(),g=ac.createGain();
+    o.type='sine';o.frequency.value=f*k;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.008);
+    g.gain.exponentialRampToValueAtTime(v*a*.35,t+.35);g.gain.exponentialRampToValueAtTime(.0001,t+dur/k**.3);
+    o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.05)})}
+  function pad(t,ms,len){const lp=ac.createBiquadFilter(),g=ac.createGain();lp.type='lowpass';lp.frequency.value=1100;lp.Q.value=.3;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.035,t+len*.4);g.gain.linearRampToValueAtTime(.025,t+len);g.gain.linearRampToValueAtTime(0,t+len+.6);
+    lp.connect(g);g.connect(master);ms.forEach(m=>[-6,6].forEach(dt=>{const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=mtof(m);o.detune.value=dt;o.connect(lp);o.start(t);o.stop(t+len+.7)}))}
+  function bar(t,b){const [r,tones]=CH[b];
+    MEL[b].forEach(([bt,m,l])=>piano(t+bt*BEAT,m,.2,Math.max(1.6,l*BEAT*1.6)));
+    piano(t,r,.13,2.6);piano(t+BEAT,tones[0],.06,1.4);tones.slice(1).forEach(m=>piano(t+BEAT*2,m,.045,1.4));
+    pad(t,tones,3*BEAT)}
+  function sched(){while(next<ac.currentTime+.8){bar(next,step%16);next+=3*BEAT;step++}}
   function start(){if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;ac=new C();
       noise=ac.createBuffer(1,ac.sampleRate*.2,ac.sampleRate);const nd=noise.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
-      master=ac.createGain();const dry=ac.createGain(),wet=ac.createGain(),rv=reverb();dry.gain.value=.85;wet.gain.value=.18;
+      master=ac.createGain();const dry=ac.createGain(),wet=ac.createGain(),rv=reverb();dry.gain.value=.7;wet.gain.value=.42;
       master.connect(dry);master.connect(rv);rv.connect(wet);dry.connect(ac.destination);wet.connect(ac.destination)}
     ac.resume();master.gain.cancelScheduledValues(ac.currentTime);master.gain.setValueAtTime(0,ac.currentTime);master.gain.linearRampToValueAtTime(.55,ac.currentTime+1.2);
     step=0;next=ac.currentTime+.15;sched();timer=setInterval(sched,150);return true}
