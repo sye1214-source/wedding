@@ -9,9 +9,9 @@
 <meta property="og:title" content="이세호 ♥ 서예은 결혼합니다">
 <meta property="og:description" content="2027.03.06(토) 오후 4시 30분&#10;빌라드지디 안산 5층 그랜드볼룸홀">
 <meta property="og:url" content="https://sye1214-source.github.io/wedding/">
-<meta property="og:image" content="https://sye1214-source.github.io/wedding/images/og-photo.jpg">
+<meta property="og:image" content="https://sye1214-source.github.io/wedding/images/og-card.jpg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="1555">
+<meta property="og:image:height" content="1479">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -922,7 +922,7 @@ if(new URLSearchParams(location.search).get('open')==='1'||location.hash==='#ope
   $('shareKakao').addEventListener('click',async()=>{
     const home=url(),base=home.replace(/[^/]*$/,'');
     if(kakao){try{kakao.Share.sendDefault({objectType:'feed',
-      content:{title:TITLE,description:DESC,imageUrl:base+'images/og-photo.jpg',imageWidth:1200,imageHeight:1555,link:{mobileWebUrl:home,webUrl:home}},
+      content:{title:TITLE,description:DESC,imageUrl:base+'images/og-card.jpg',imageWidth:1200,imageHeight:1479,link:{mobileWebUrl:home,webUrl:home}},
       buttons:[{title:'모바일 청첩장 보기',link:{mobileWebUrl:home,webUrl:home}}]});return}catch(e){}}
     if(navigator.share){try{await navigator.share({title:TITLE,text:DESC,url:home});return}catch(e){if(e&&e.name==='AbortError')return}}
     say(await copy()?'링크를 복사했어요. 카카오톡 대화창에 붙여 넣어 주세요':'링크 복사가 지원되지 않는 환경이에요')})}
