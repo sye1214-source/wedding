@@ -84,6 +84,46 @@ footer{padding:40px 34px 72px;text-align:center}
 footer .script{font-size:34px;margin:18px 0 0}
 footer p{margin:2px 0 0;font-family:"Cormorant Garamond",serif;font-size:16px;letter-spacing:.12em;color:var(--soft)}
 
+/* family, contact, way, accounts */
+.fam{margin:40px auto 0;max-width:300px;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fam p{margin:0;font-size:16px;line-height:2.2}
+.fam span{font-weight:700;letter-spacing:.04em}
+.fam i{font-style:normal;font-size:14px;color:var(--soft);margin:0 .5em 0 .15em}
+.fam b{font-size:18px;font-weight:800}
+.ctc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:28px auto 40px;max-width:320px}
+.ctc>div{padding:16px 6px 14px;border:1px solid var(--line);background:rgba(255,253,246,.45)}
+.ctc .who{margin:0;font-size:16px;font-weight:700}
+.ctc .who span{display:block;font-size:12px;font-weight:400;color:var(--soft);letter-spacing:.2em}
+.ctc .num{margin:2px 0 10px;font-family:"Cormorant Garamond",serif;font-size:16px;letter-spacing:.04em;font-variant-numeric:lining-nums;white-space:nowrap}
+.ic{display:flex;justify-content:center;gap:6px}
+.ic a{min-width:52px;min-height:36px;display:inline-grid;place-items:center;font-size:13px;color:var(--ink);text-decoration:none;border:1px solid rgba(54,66,42,.4);border-radius:999px;transition:background .25s,color .25s}
+.ic a:hover,.ic a:focus-visible{background:var(--olive);color:var(--paper);outline:none}
+a.tel{color:var(--ink2);font-size:14px;text-decoration:none;border-bottom:1px solid var(--line)}
+.way{margin:44px auto 0;max-width:320px;text-align:left;font-size:14.5px;line-height:1.8}
+.way dt{font-weight:800;font-size:14px;color:var(--ink);padding-top:16px;border-top:1px solid var(--line)}
+.way dt:first-child{border-top:0;padding-top:0}
+.way dd{margin:4px 0 16px;color:var(--ink2)}
+.acc-lead{margin:28px 0 0;font-size:15px;color:var(--ink2)}
+.accs{margin:36px auto 0;max-width:320px;text-align:left}
+.acc{border:1px solid var(--line);background:rgba(255,253,246,.45);margin-bottom:10px}
+.acc summary{list-style:none;cursor:pointer;min-height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-weight:700;font-size:15px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"";width:8px;height:8px;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);transform:rotate(45deg) translateY(-3px);transition:transform .3s}
+.acc[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+.acc summary:focus-visible{outline:2px solid #b08f52;outline-offset:-2px}
+.acc ul{list-style:none;margin:0;padding:0 18px 6px}
+.acc li{display:flex;align-items:center;gap:10px;padding:13px 0;border-top:1px solid var(--line)}
+.acc li div{flex:1}
+.acc .nm{margin:0;font-size:14px;font-weight:700}
+.acc .nm span{font-weight:400;font-size:12px;color:var(--soft);margin-left:4px}
+.acc .no{margin:0;font-size:14px;color:var(--ink2);font-variant-numeric:lining-nums;white-space:nowrap}
+.acc button{appearance:none;font:inherit;font-size:12.5px;color:var(--ink);background:transparent;border:1px solid rgba(54,66,42,.4);border-radius:999px;min-height:34px;padding:0 13px;cursor:pointer;flex:none}
+.acc button:hover{background:var(--olive);color:var(--paper)}
+.acc button.ok{background:var(--olive);color:var(--paper)}
+.note{margin:44px auto 0;max-width:300px;padding:24px 0 4px;border-top:1px solid var(--line)}
+.note .script{font-size:30px;margin:0}
+.note p:last-child{margin:8px 0 0;font-size:15px;line-height:1.9;color:var(--ink2)}
+
 /* photos */
 .mainph{padding:0 34px 20px}
 .arch{position:relative;margin:0 auto;width:100%;max-width:300px;aspect-ratio:2/3;border-radius:999px 999px 4px 4px;overflow:hidden;box-shadow:0 14px 30px rgba(60,50,20,.16)}
@@ -207,7 +247,7 @@ html.lock .cover .rv{opacity:0;transform:translateY(22px);transition:none}
     <div class="script gold duo rv" style="--d:.5s">Seho &amp; Yeeun</div>
     <h1 class="names rv" style="--d:.7s">이세호<i>·</i>서예은</h1>
     <div class="rule rv" style="--d:.85s"></div>
-    <p class="when rv" style="--d:1s"><b>2027. 03. 06. SAT</b>토요일 오후 4시 30분<br>빌라드지디 안산 5층 그랜드볼룸홀</p>
+    <p class="when rv" style="--d:1s"><b>2027. 03. 06. SAT</b>토요일 오후 4시 30분<br>빌라드지디 GD컨벤션 안산<br>5층 그랜드볼룸홀</p>
   </section>
 
 
@@ -220,11 +260,18 @@ html.lock .cover .rv{opacity:0;transform:translateY(22px);transition:none}
   <section>
     <div class="hd rv"><p class="script gold">Invitation</p><h2>초대합니다</h2></div>
     <div class="poem">
-      <p class="rv">봄이 오는 길목에서<br>서로의 계절이 되어 주기로 했습니다.</p>
-      <p class="rv">들꽃처럼 소박하게, 그러나 오래도록<br>곁을 지키며 함께 걸어가겠습니다.</p>
-      <p class="rv">귀한 걸음 하시어<br>저희의 첫걸음을 축복해 주세요.</p>
+      <p class="rv">믿음으로 함께하고 사랑으로 하나되는<br>저희 약속의 자리에<br>소중한 분들을 모시고자 합니다.</p>
+      <p class="rv">서로를 아끼고 감사하며<br>아름답게 살아가겠습니다.</p>
+      <p class="rv">귀한 걸음으로 저희의 앞날을<br>함께 축복해 주시면<br>더 없는 기쁨으로 간직하겠습니다.</p>
     </div>
-    <p class="sign rv">이세호 <b>·</b> 서예은 드림</p>
+    <div class="fam rv">
+      <p><span>이정열 · 정은영</span><i>의 장남</i><b>세호</b></p>
+      <p><span>서언범 · 이경란</span><i>의 차녀</i><b>예은</b></p>
+    </div>
+    <div class="ctc rv">
+      <div><p class="who"><span>신랑</span>이세호</p><p class="num">010-9543-6719</p><div class="ic"><a href="tel:010-9543-6719" aria-label="신랑에게 전화하기">전화</a><a href="sms:010-9543-6719" aria-label="신랑에게 문자하기">문자</a></div></div>
+      <div><p class="who"><span>신부</span>서예은</p><p class="num">010-8920-4995</p><div class="ic"><a href="tel:010-8920-4995" aria-label="신부에게 전화하기">전화</a><a href="sms:010-8920-4995" aria-label="신부에게 문자하기">문자</a></div></div>
+    </div>
     <svg class="art div rv" data-art="divider" viewBox="0 0 170 36"></svg>
   </section>
 
@@ -252,11 +299,26 @@ html.lock .cover .rv{opacity:0;transform:translateY(22px);transition:none}
   <!-- venue -->
   <section>
     <div class="hd rv"><p class="script gold">Location</p><h2>오시는 길</h2></div>
-    <p class="venue rv">빌라드지디 안산</p>
+    <p class="venue rv">빌라드지디 GD컨벤션 안산</p>
     <p class="room rv">5층 그랜드볼룸홀</p>
     <svg class="art house rv" data-art="house" viewBox="0 0 300 182"></svg>
-    <p class="addr rv"><span id="addr">경기 안산시 단원구 광덕4로 140</span><br><span class="sub">(고잔동 703) GD팰리스타워</span></p>
+    <p class="addr rv"><span id="addr">경기 안산시 단원구 광덕4로 140</span><br><span class="sub">(고잔동 703) GD팰리스타워</span><br><a class="tel" href="tel:031-487-8100">TEL. 031-487-8100</a></p>
     <div class="rv"><div class="maps"><a class="btn" href="https://map.naver.com/p/search/%EB%B9%8C%EB%9D%BC%EB%93%9C%EC%A7%80%EB%94%94%20%EC%95%88%EC%82%B0" target="_blank" rel="noopener">네이버 지도</a><a class="btn" href="https://map.kakao.com/?q=%EB%B9%8C%EB%9D%BC%EB%93%9C%EC%A7%80%EB%94%94%20%EC%95%88%EC%82%B0" target="_blank" rel="noopener">카카오맵</a></div><button class="btn" id="copy" type="button">주소 복사하기</button><span class="toast" id="toast" role="status"></span></div>
+    <dl class="way rv">
+      <dt>지하철</dt><dd>4호선 고잔역(고대안산병원) 2번 출구에서<br>왼쪽 대로변 따라 200미터 전방</dd>
+      <dt>버스</dt><dd>97번, 98번, 99-1번, 500번<br>고잔역 뒤 정류장 하차</dd>
+      <dt>자가용</dt><dd>내비게이션에 ‘고잔역 2번출구’ 또는<br>‘경기도 안산시 단원구 광덕4로 140’ 검색</dd>
+    </dl>
+  </section>
+
+  <!-- accounts -->
+  <section>
+    <div class="hd rv"><p class="script gold">With Heart</p><h2>마음 전하실 곳</h2></div>
+    <div class="accs" id="accs"></div>
+    <div class="note rv">
+      <p class="script gold">Notice</p>
+      <p>축하화환은 정중히 사양합니다.<br>마음만 감사히 받겠습니다.</p>
+    </div>
   </section>
 
   <footer>
@@ -358,6 +420,16 @@ tick();const timer=setInterval(tick,1000);
 /* ---------- scroll reveal ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* ---------- accounts ---------- */
+const ACC=[['신랑측',[['이세호','신랑','신한은행','110-478-692490'],['이정열','혼주','하나은행','133-890426-22007'],['정은영','혼주','우리은행','1002-433-727283']]],
+  ['신부측',[['서예은','신부','농협은행','352-0346-0350-03'],['서언범','혼주','신한은행','100-035-561687'],['이경란','혼주','농협은행','302-1184-9488-11']]]];
+$('accs').innerHTML=ACC.map(([side,rows])=>`<details class="acc rv"><summary>${side} 계좌번호</summary><ul>${rows.map(([n,r,b,no])=>`<li><div><p class="nm">${n}<span>${r}</span></p><p class="no">${b} ${no}</p></div><button type="button" data-c="${b} ${no}">복사</button></li>`).join('')}</ul></details>`).join('');
+$('accs').querySelectorAll('.rv').forEach(el=>io.observe(el));
+$('accs').addEventListener('click',async e=>{const b=e.target.closest('button[data-c]');if(!b)return;
+  try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='복사됨';b.classList.add('ok')}
+  catch(err){const r=document.createRange();r.selectNodeContents(b.previousElementSibling.querySelector('.no'));const sl=getSelection();sl.removeAllRanges();sl.addRange(r);b.textContent='길게 눌러 복사'}
+  setTimeout(()=>{b.textContent='복사';b.classList.remove('ok')},2000)});
 
 /* ---------- copy address ---------- */
 $('copy').addEventListener('click',async()=>{const t=$('addr').textContent,ts=$('toast');
