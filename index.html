@@ -106,7 +106,7 @@ footer p{margin:2px 0 0;font-family:"Cormorant Garamond",serif;font-weight:500;f
 .fam b{font-size:18px;font-weight:800}
 .ctc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:28px auto 40px;max-width:320px}
 .ctc>div{padding:10px 10px 14px;border:1px solid var(--line);background:rgba(255,253,246,.5)}
-.ctc .ph{appearance:none;display:block;width:100%;padding:5px;margin:0 0 12px;border:0;background:transparent;position:relative;cursor:zoom-in}
+.ctc .ph{display:block;width:100%;padding:5px;margin:0 0 12px;position:relative}
 .ctc .ph::before{content:"";position:absolute;inset:0;border:1px solid rgba(148,112,46,.5);border-radius:999px 999px 4px 4px;pointer-events:none}
 .ctc .ph img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:999px 999px 2px 2px;box-shadow:0 8px 18px rgba(60,50,20,.12)}
 .ctc .ph:focus-visible{outline:2px solid #94702e;outline-offset:3px}
@@ -175,13 +175,32 @@ a.tel{color:var(--ink2);font-size:14px;text-decoration:none;border-bottom:1px so
 .strip.ol .sfoot b,.strip.ol .sfoot span{color:#f2ead6}
 .lb{position:fixed;top:0;bottom:0;left:max(0px,calc(50% - 195px));width:min(390px,100%);z-index:80;background-color:#f6f0e2;background-image:var(--grain);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .35s;touch-action:pan-y}
 .lb.on{opacity:1;pointer-events:auto}
-.lb img{max-width:calc(100% - 28px);max-height:76vh;object-fit:contain;display:block;user-select:none;-webkit-user-drag:none;border:6px solid #fffdf7;border-radius:4px;box-shadow:0 14px 34px rgba(60,50,20,.18)}
-.lb .ct{margin:16px 0 0;font-family:"Cormorant Garamond",serif;font-size:16px;letter-spacing:.16em;color:var(--ink2);font-variant-numeric:lining-nums}
+.lb .ct{margin:26px 0 0;font-family:"Cormorant Garamond",serif;font-size:16px;letter-spacing:.16em;color:var(--ink2);font-variant-numeric:lining-nums}
 .lb button{appearance:none;position:absolute;border:0;background:transparent;color:var(--ink);font:inherit;cursor:pointer;width:48px;height:48px;display:grid;place-items:center}
 .lb button:focus-visible{outline:2px solid #b08f52}
 .lb .x{top:10px;right:8px;font-size:28px;line-height:1}
 .lb .pv,.lb .nx{top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;background:rgba(255,253,247,.88);box-shadow:0 4px 12px rgba(60,50,20,.14);font-size:28px;line-height:1}
 .lb .pv{left:8px}.lb .nx{right:8px}
+.lb{touch-action:none;-webkit-user-select:none;user-select:none}
+.pstack{position:relative;width:min(292px,76vw);aspect-ratio:292/362}
+.pol{position:absolute;inset:0;margin:0;transform:translate(var(--tx,0),var(--ty,0)) rotate(var(--r,0deg)) scale(var(--s,1));transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s;will-change:transform}
+.pol .pin{width:100%;height:100%;padding:12px 12px 0;background:#fffdf8;border-radius:3px;box-shadow:0 1px 1px rgba(60,50,20,.08),0 14px 30px rgba(60,50,20,.18);display:flex;flex-direction:column;transform-origin:50% 0}
+.pol .pin div{flex:1;overflow:hidden;background:var(--paper2)}
+.pol img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block;pointer-events:none;-webkit-user-drag:none;filter:saturate(.95) brightness(1.02)}
+.pol figcaption{height:64px;display:flex;align-items:center;justify-content:center;gap:10px;font-family:"Pinyon Script",cursive;font-size:22px;color:var(--ink2)}
+.pol figcaption span{font-family:"Cormorant Garamond",serif;font-size:13px;letter-spacing:.16em}
+.pol.d0{--tx:0px;--ty:0px;--s:1;z-index:3;cursor:grab}
+.pol.d1{--tx:10px;--ty:8px;--s:.97;z-index:2}
+.pol.d2{--tx:-8px;--ty:14px;--s:.94;z-index:1}
+.pol.d1 .pin,.pol.d2 .pin{box-shadow:0 8px 18px rgba(60,50,20,.12)}
+.pol.outL{--tx:-150%;--ty:-24px;--r:-22deg!important;opacity:0}
+.pol.outR{--tx:150%;--ty:-24px;--r:22deg!important;opacity:0}
+.pol.enter{opacity:0}
+.pol.drag{transition:none}
+.pol.wob .pin{animation:wob 1.5s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(0)}20%{transform:rotate(-4deg) translateX(-6px)}45%{transform:rotate(3deg) translateX(5px)}65%{transform:rotate(-1.5deg)}80%{transform:rotate(1deg)}}
+.phint{margin:8px 0 0;font-size:13.5px;color:var(--soft);letter-spacing:.04em;transition:opacity .4s}
+.phint.off{opacity:0}
 
 /* reveal */
 .rv{opacity:0;transform:translateY(22px);transition:opacity 1.3s ease,transform 1.3s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
@@ -298,7 +317,7 @@ svg.map{display:block;width:100%;max-width:322px;height:auto;margin:34px auto 0;
 .btn.kk{background:#fee500;border-color:#fee500;color:#191600}
 .btn.kk:hover{background:#f2d900;color:#191600}
 .btn.kk svg{width:18px;height:18px}
-@media (prefers-reduced-motion:reduce){.rv,.card,.flap,.fill,.fill .fc,.ov,.sheet{transition:none!important}.ov .hint,.bgm::after,.script.gold{animation:none!important}.petals{display:none}}
+@media (prefers-reduced-motion:reduce){.pol.wob .pin{animation:none!important}.rv,.card,.flap,.fill,.fill .fc,.ov,.sheet{transition:none!important}.ov .hint,.bgm::after,.script.gold{animation:none!important}.petals{display:none}}
 </style>
 </head>
 <body>
@@ -421,8 +440,8 @@ svg.map{display:block;width:100%;max-width:322px;height:auto;margin:34px auto 0;
       <p><span>서언범 · 이경란</span><i>의 차녀</i><b>예은</b></p>
     </div>
     <div class="ctc rv">
-      <div><button class="ph" type="button" data-i="3" aria-label="신랑 사진 크게 보기"><img src="images/thumb/04.jpg" alt="신랑 이세호" loading="lazy" decoding="async"></button><p class="who"><span>신랑</span>이세호</p><p class="num">010-9543-6719</p><div class="ic"><a href="tel:010-9543-6719" aria-label="신랑에게 전화하기">전화</a><a href="sms:010-9543-6719" aria-label="신랑에게 문자하기">문자</a></div></div>
-      <div><button class="ph" type="button" data-i="2" aria-label="신부 사진 크게 보기"><img src="images/thumb/03.jpg" alt="신부 서예은" loading="lazy" decoding="async"></button><p class="who"><span>신부</span>서예은</p><p class="num">010-8920-4995</p><div class="ic"><a href="tel:010-8920-4995" aria-label="신부에게 전화하기">전화</a><a href="sms:010-8920-4995" aria-label="신부에게 문자하기">문자</a></div></div>
+      <div><div class="ph"><img src="images/thumb/04.jpg" alt="신랑 이세호" loading="lazy" decoding="async"></div><p class="who"><span>신랑</span>이세호</p><p class="num">010-9543-6719</p><div class="ic"><a href="tel:010-9543-6719" aria-label="신랑에게 전화하기">전화</a><a href="sms:010-9543-6719" aria-label="신랑에게 문자하기">문자</a></div></div>
+      <div><div class="ph"><img src="images/thumb/03.jpg" alt="신부 서예은" loading="lazy" decoding="async"></div><p class="who"><span>신부</span>서예은</p><p class="num">010-8920-4995</p><div class="ic"><a href="tel:010-8920-4995" aria-label="신부에게 전화하기">전화</a><a href="sms:010-8920-4995" aria-label="신부에게 문자하기">문자</a></div></div>
     </div>
     <svg class="art div rv" data-art="divider" viewBox="0 0 170 36"></svg>
   </section>
@@ -524,9 +543,10 @@ svg.map{display:block;width:100%;max-width:322px;height:auto;margin:34px auto 0;
     </div>
   </div>
 
-  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기" aria-hidden="true">
-    <img id="lbimg" alt="">
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="사진 넘겨 보기" aria-hidden="true">
+    <div class="pstack" id="pstack" aria-live="polite"></div>
     <p class="ct" id="lbct"></p>
+    <p class="phint" id="phint">옆으로 넘겨 보세요</p>
     <button class="x" id="lbx" type="button" aria-label="닫기">&times;</button>
     <button class="pv" id="lbp" type="button" aria-label="이전 사진">&lsaquo;</button>
     <button class="nx" id="lbn" type="button" aria-label="다음 사진">&rsaquo;</button>
@@ -636,27 +656,52 @@ $('copy').addEventListener('click',async()=>{const t=$('addr').textContent,ts=$(
   ts.classList.add('on');setTimeout(()=>ts.classList.remove('on'),2200)});
 
 /* ---------- gallery ---------- */
-const N=17,pad=n=>String(n).padStart(2,'0'),gal=$('gal');
-{const DECO={6:`<p class="script gold">Our</p><p class="script gold">Moments</p>`,13:`<p>2027 · 03 · 06</p><p>SAT</p>`,19:`<svg class="art" data-art="divider" viewBox="0 0 170 36"></svg><p>Seho &amp; Yeeun</p>`};
-  const FR=['ol','','bl','ol',''],RT=[-1.6,1.3,-.9,1.7,-1.2];let k=0;const strips=[];
-  for(let t=0;t<5;t++){let h='';for(let c=0;c<4;c++){const slot=t*4+c;
+// 14 photos (the main photo 01 and the two solo portraits 03, 04 are used elsewhere)
+const P=[2,5,6,7,8,9,10,11,12,13,14,15,16,17],N=P.length,pad=n=>String(n).padStart(2,'0'),gal=$('gal');
+{const DECO={5:`<p class="script gold">Our</p><p class="script gold">Moments</p>`,10:`<p>2027 · 03 · 06</p><p>SAT</p>`};
+  const FR=['ol','','bl','ol'],RT=[-1.6,1.3,-.9,1.7];let k=0;const strips=[];
+  for(let t=0;t<4;t++){let h='';for(let c=0;c<4;c++){const slot=t*4+c;
       if(DECO[slot])h+=`<div class="cut deco" aria-hidden="true">${DECO[slot]}</div>`;
-      else{const i=k++;h+=`<button class="cut" type="button" data-i="${i}" aria-label="사진 ${i+1} 크게 보기"><img src="images/thumb/${pad(i+1)}.jpg" alt="" loading="lazy" decoding="async"></button>`}}
+      else{const i=k++;h+=`<button class="cut" type="button" data-i="${i}" aria-label="사진 ${i+1} 넘겨 보기"><img src="images/thumb/${pad(P[i])}.jpg" alt="" loading="lazy" decoding="async"></button>`}}
     strips.push(`<div class="strip ${FR[t]}" style="--rt:${RT[t]}deg;--tp:${t%2?4:-3}deg">${h}<div class="sfoot"><b>Seho &amp; Yeeun</b><span>2027.03.06</span></div></div>`)}
-  gal.innerHTML=`<div class="gcol">${strips[0]+strips[2]+strips[4]}</div><div class="gcol">${strips[1]+strips[3]}</div>`;
-  gal.querySelectorAll('[data-art]').forEach(el=>{el.innerHTML=art[el.dataset.art]()})}
-const lb=$('lb'),lbimg=$('lbimg');let cur=0,lastFocus=null;
-function show(i){cur=(i+N)%N;lbimg.src=`images/${pad(cur+1)}.jpg`;lbimg.alt=`사진 ${cur+1}`;$('lbct').textContent=`${cur+1} / ${N}`;
-  new Image().src=`images/${pad((cur+1)%N+1)}.jpg`}
-function openLb(i){lastFocus=document.activeElement;show(i);lb.classList.add('on');lb.setAttribute('aria-hidden','false');document.documentElement.style.overflow='hidden';$('lbx').focus()}
+  gal.innerHTML=`<div class="gcol">${strips[0]+strips[2]}</div><div class="gcol">${strips[1]+strips[3]}</div>`}
+
+/* ---------- polaroid viewer: one photo at a time, swipe to flip through (no zoom) ---------- */
+const lb=$('lb'),ps=$('pstack'),hint=$('phint');let cur=0,lastFocus=null,busy=false,touched=false;
+const ROT=[-2.5,2,-1.2,2.8,-2,1.4,-3,1.8];
+const mod=i=>(i%N+N)%N;
+function polCard(i,cls){const f=document.createElement('figure');f.className='pol '+cls;f.style.setProperty('--r',ROT[i%ROT.length]+'deg');
+  f.innerHTML=`<div class="pin"><div><img src="images/${pad(P[i])}.jpg" alt="사진 ${i+1}" decoding="async" draggable="false"></div><figcaption>Seho &amp; Yeeun<span>${pad(i+1)}</span></figcaption></div>`;return f}
+function count(){$('lbct').textContent=`${cur+1} / ${N}`;new Image().src=`images/${pad(P[mod(cur+3)])}.jpg`}
+function render(){ps.innerHTML='';for(let d=2;d>=0;d--)ps.appendChild(polCard(mod(cur+d),'d'+d));count();
+  if(!touched)ps.lastChild.classList.add('wob')}
+const front=()=>ps.querySelector('.pol.d0');
+function interacted(){if(touched)return;touched=true;hint.classList.add('off');ps.querySelectorAll('.wob').forEach(c=>c.classList.remove('wob'))}
+function next(){if(busy)return;busy=true;interacted();const f=front();f.classList.remove('drag');f.style.transform='';f.classList.replace('d0','outL');
+  const c1=ps.querySelector('.d1'),c2=ps.querySelector('.d2');c1&&c1.classList.replace('d1','d0');c2&&c2.classList.replace('d2','d1');
+  cur=mod(cur+1);const n=polCard(mod(cur+2),'d2 enter');ps.insertBefore(n,ps.firstChild);n.getBoundingClientRect();n.classList.remove('enter');count();
+  setTimeout(()=>{f.remove();busy=false},420)}
+function prev(){if(busy)return;busy=true;interacted();const f=front();if(f){f.classList.remove('drag');f.style.transform=''}
+  const c2=ps.querySelector('.d2');ps.querySelectorAll('.d1').forEach(c=>c.classList.replace('d1','d2'));f&&f.classList.replace('d0','d1');
+  cur=mod(cur-1);const n=polCard(cur,'outL');ps.appendChild(n);n.getBoundingClientRect();n.classList.replace('outL','d0');count();
+  if(c2){c2.classList.add('enter');setTimeout(()=>c2.remove(),400)}setTimeout(()=>{busy=false},420)}
+function openLb(i){lastFocus=document.activeElement;cur=mod(i);touched=false;hint.classList.remove('off');render();
+  lb.classList.add('on');lb.setAttribute('aria-hidden','false');document.documentElement.style.overflow='hidden';$('lbx').focus()}
 function closeLb(){lb.classList.remove('on');lb.setAttribute('aria-hidden','true');document.documentElement.style.overflow='';lastFocus&&lastFocus.focus()}
-gal.addEventListener('click',e=>{const b=e.target.closest('button');if(b)openLb(+b.dataset.i)});
-document.querySelector('.ctc').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)openLb(+b.dataset.i)});
-$('lbx').addEventListener('click',closeLb);$('lbp').addEventListener('click',()=>show(cur-1));$('lbn').addEventListener('click',()=>show(cur+1));
+gal.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)openLb(+b.dataset.i)});
+$('lbx').addEventListener('click',closeLb);$('lbp').addEventListener('click',prev);$('lbn').addEventListener('click',next);
 lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
-document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')closeLb();else if(e.key==='ArrowLeft')show(cur-1);else if(e.key==='ArrowRight')show(cur+1)});
-let sx=null;lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
-lb.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>45)show(cur+(dx<0?1:-1));sx=null});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')closeLb();else if(e.key==='ArrowLeft')prev();else if(e.key==='ArrowRight')next()});
+// drag the top polaroid; let go past the edge to flip to the next (left) or previous (right) photo
+{let sx=null,dx=0,f=null;
+  ps.addEventListener('pointerdown',e=>{f=front();if(!f||busy)return;sx=e.clientX;dx=0;f.classList.add('drag');interacted();ps.setPointerCapture(e.pointerId)});
+  ps.addEventListener('pointermove',e=>{if(sx===null||!f)return;dx=e.clientX-sx;f.style.transform=`translate(${dx}px,${Math.abs(dx)*-.08}px) rotate(calc(var(--r) + ${dx*.06}deg))`});
+  const end=()=>{if(sx===null||!f)return;sx=null;if(dx<-60)next();else if(dx>60)prev();else{f.classList.remove('drag');f.style.transform=''}f=null};
+  ps.addEventListener('pointerup',end);ps.addEventListener('pointercancel',end)}
+// no pinch or double-tap zoom inside the viewer
+['gesturestart','gesturechange'].forEach(t=>lb.addEventListener(t,e=>e.preventDefault()));
+lb.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+lb.addEventListener('dblclick',e=>e.preventDefault());
 
 /* ---------- map (cute, after naver map layout) ---------- */
 {seed=53;const m=$('map');let o='';const K='var(--ink)';
