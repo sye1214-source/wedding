@@ -914,7 +914,7 @@ if(new URLSearchParams(location.search).get('open')==='1'||location.hash==='#ope
 /* ---------- RSVP sheet ---------- */
 {const bg=$('shbg'),f=$('rsvpForm'),thx=$('thx');let n=1,last=null;
   // Paste the Google Apps Script web-app URL here (see rsvp-google-sheet.md). Empty = send by text message instead.
-  const SHEET_URL='https://script.google.com/macros/s/AKfycbxod_g6pOnmdX7BFa638hzS_vAs1gv86r46QeKNxAxEHzZFyXHBs1Ep-HB0THsm7aIh/exec';
+  const SHEET_URL='https://script.google.com/macros/s/AKfycbwf-G0ZSyj0SKuV5L3TLshXfScVBL53ksF87l_ribb5-vSqyVB2-GSwZJFzNd_ye7oP/exec';
   const TEL={'신랑측':'010-9543-6719','신부측':'010-8920-4995'},WHO={'신랑측':'신랑 이세호','신부측':'신부 서예은'};
   const setN=v=>{n=Math.max(1,Math.min(10,v));$('cnt').textContent=n+'명';$('cMinus').disabled=n<=1;$('cPlus').disabled=n>=10};setN(1);
   $('cMinus').addEventListener('click',()=>setN(n-1));$('cPlus').addEventListener('click',()=>setN(n+1));
