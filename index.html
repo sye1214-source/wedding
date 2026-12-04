@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&text=S%26Y&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&text=S&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Noto+Serif+KR:wght@400;500;600;700;800&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 조용하고 다정한 초대. 여백이 말하게.
@@ -36,6 +36,7 @@ body{background:#ddd5c0;color:var(--ink);font:16px/1.9 "Noto Serif KR","AppleMyu
 .script{font-family:"Pinyon Script",cursive;font-weight:400;line-height:1.1}
 /* a clearer capital S and ampersand in "Seho & Yeeun" */
 .S{font-family:"Great Vibes","Pinyon Script",cursive;font-size:.92em;font-weight:400}
+.amp{font-family:"Cormorant Garamond",serif;font-style:normal;font-weight:400;font-size:.82em;margin:0 .06em}
 .en{font-family:"Cormorant Garamond",serif;font-style:italic}
 svg.art{display:block;margin:0 auto;overflow:visible}
 .art .st{fill:none;stroke:var(--ink);stroke-width:.9;stroke-linecap:round;stroke-linejoin:round}
@@ -237,7 +238,7 @@ html.lock .cover .rv{opacity:0;transform:translateY(22px);transition:none}
 .flap svg{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .flap .fb{transform:rotateX(180deg)}
 .seal{z-index:7;left:50%;top:58%;width:84px;height:84px;margin:-54px 0 0 -42px}
-.seal svg{filter:drop-shadow(0 3px 2px rgba(20,22,8,.35)) drop-shadow(0 1px 0 rgba(20,22,8,.2))}
+.seal svg{overflow:visible;filter:drop-shadow(0 7px 6px rgba(20,22,8,.34)) drop-shadow(0 2px 1.5px rgba(20,22,8,.3))}
 .ov.go .seal{animation:drop .9s cubic-bezier(.5,0,.75,.35) forwards}
 @keyframes drop{0%{transform:none}14%{transform:translate(0,-7px) rotate(-5deg) scale(1.06)}26%{transform:translate(2px,-5px) rotate(-8deg) scale(1.04)}100%{transform:translate(26px,360px) rotate(40deg);opacity:0}}
 .ov.flip .flap{transform:rotateX(180deg)}
@@ -406,11 +407,24 @@ svg.map{display:block;width:100%;max-width:322px;height:auto;margin:34px auto 0;
       <div class="seal" id="seal"><svg viewBox="0 0 80 80">
         <path d="M40 2.5C47 2.6 50.5 6.6 56.5 7C63.5 8 66.5 12.8 70.4 18C74.6 23.2 77.2 27.4 77.3 34C77.9 41 75.2 45.3 76 51.2C76.2 58.3 71.4 62.4 67.2 67.2C62.4 72.4 57.3 76.2 50.2 77.3C44.2 78.2 41 76.3 35 77.2C28 77.4 23 74.3 18 70.2C13 66.2 8 62.3 5.2 56.2C2.8 50.2 4 45.2 3 39C2.8 32 5 27 8.8 21C13 15.6 17 10 23 7C29 4 33 2.4 40 2.5Z" fill="url(#wax)"/>
         <path d="M40 2.5C47 2.6 50.5 6.6 56.5 7C63.5 8 66.5 12.8 70.4 18C74.6 23.2 77.2 27.4 77.3 34" fill="none" stroke="rgba(255,255,250,.6)" stroke-width="1.2" stroke-linecap="round"/>
-        <circle cx="40" cy="40" r="26.5" fill="none" stroke="rgba(150,125,70,.45)" stroke-width="2.4"/>
-        <circle cx="40" cy="40" r="25.3" fill="none" stroke="rgba(255,252,240,.8)" stroke-width=".8"/>
-        <circle cx="40" cy="40" r="21.5" fill="none" stroke="url(#gfoil)" stroke-width=".8" stroke-dasharray="1.4 2.2"/>
-        <text x="38.6" y="47" text-anchor="middle" font-family="Great Vibes,cursive" font-size="21" letter-spacing="-.3" fill="url(#gfoil)">S&amp;Y</text>
-        <path d="M19 17C25 12 32 9.5 39 9.5" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2.2" stroke-linecap="round"/>
+        <defs>
+          <radialGradient id="sealDip" cx=".5" cy=".5" r=".5"><stop offset=".62" stop-color="rgba(120,96,50,0)"/><stop offset=".9" stop-color="rgba(120,96,50,.16)"/><stop offset="1" stop-color="rgba(120,96,50,.32)"/></radialGradient>
+          <radialGradient id="sealRim" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="rgba(255,255,255,0)"/><stop offset=".7" stop-color="rgba(120,96,50,0)"/><stop offset="1" stop-color="rgba(110,86,40,.35)"/></radialGradient>
+        </defs>
+        <!-- outer rim shading for a rounded, raised wax edge -->
+        <circle cx="40" cy="40" r="37" fill="url(#sealRim)"/>
+        <!-- pressed-in centre: soft inner shadow, light lip on the lower right -->
+        <circle cx="40" cy="40" r="26.5" fill="url(#sealDip)"/>
+        <path d="M21.5 33A19.5 19.5 0 0 1 58.5 33" fill="none" stroke="rgba(110,86,40,.35)" stroke-width="2.2" stroke-linecap="round" transform="rotate(-25 40 40)"/>
+        <path d="M21.5 47A19.5 19.5 0 0 0 58.5 47" fill="none" stroke="rgba(255,253,244,.85)" stroke-width="1.6" stroke-linecap="round" transform="rotate(-25 40 40)"/>
+        <circle cx="40" cy="40" r="26.5" fill="none" stroke="rgba(150,125,70,.35)" stroke-width="1.2"/>
+        <circle cx="40" cy="40" r="21.5" fill="none" stroke="url(#gfoil)" stroke-width=".7" stroke-dasharray="1.4 2.2" opacity=".8"/>
+        <!-- engraved initials: light edge below, foil on top -->
+        <text x="40" y="47.6" text-anchor="middle" fill="rgba(255,253,244,.9)"><tspan font-family="Great Vibes,cursive" font-size="21">S</tspan><tspan font-family="Cormorant Garamond,serif" font-style="italic" font-size="13" dx="-.6">&amp;</tspan><tspan font-family="Cormorant Garamond,serif" font-style="italic" font-size="16.5" dx=".3">Y</tspan></text>
+        <text x="40" y="46.8" text-anchor="middle" fill="url(#gfoil)"><tspan font-family="Great Vibes,cursive" font-size="21">S</tspan><tspan font-family="Cormorant Garamond,serif" font-style="italic" font-size="13" dx="-.6">&amp;</tspan><tspan font-family="Cormorant Garamond,serif" font-style="italic" font-size="16.5" dx=".3">Y</tspan></text>
+        <!-- glossy highlight -->
+        <path d="M19 17C25 12 32 9.5 39 9.5" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2.4" stroke-linecap="round"/>
+        <ellipse cx="25" cy="22" rx="3.2" ry="1.6" fill="rgba(255,255,255,.55)" transform="rotate(-35 25 22)"/>
       </svg></div>
     </div>
     <p class="hint">봉투를 눌러 열어 주세요</p>
@@ -424,7 +438,7 @@ svg.map{display:block;width:100%;max-width:322px;height:auto;margin:34px auto 0;
   <section class="cover" id="cover">
     <p class="kick en rv" style="--d:.1s">We are getting married</p>
     <svg class="art bq rv" style="--d:.25s" data-art="bouquet" viewBox="0 0 230 184"></svg>
-    <div class="script gold duo rv" style="--d:.5s"><span class="S">S</span>eho <span class="S amp">&amp;</span> Yeeun</div>
+    <div class="script gold duo rv" style="--d:.5s"><span class="S">S</span>eho <span class="amp">&amp;</span> Yeeun</div>
     <h1 class="names rv" style="--d:.7s">이세호<i>·</i>서예은</h1>
     <div class="rule rv" style="--d:.85s"></div>
     <p class="when rv" style="--d:1s"><b>2027. 03. 06. SAT</b>토요일 오후 4시 30분<br>빌라드지디 GD컨벤션 안산<br>5층 그랜드볼룸홀</p>
@@ -515,7 +529,7 @@ svg.map{display:block;width:100%;max-width:322px;height:auto;margin:34px auto 0;
       <span class="toast" id="toast2" role="status"></span>
     </div>
     <svg class="art div rv" data-art="divider2" viewBox="0 0 170 36"></svg>
-    <p class="script gold rv"><span class="S">S</span>eho <span class="S amp">&amp;</span> Yeeun</p>
+    <p class="script gold rv"><span class="S">S</span>eho <span class="amp">&amp;</span> Yeeun</p>
     <p class="rv">2027 · 03 · 06</p>
   </footer>
 
@@ -672,7 +686,7 @@ const P=[2,5,6,7,8,9,10,11,12,13,14,15,16,17],N=P.length,pad=n=>String(n).padSta
   for(let t=0;t<4;t++){let h='';for(let c=0;c<4;c++){const slot=t*4+c;
       if(DECO[slot])h+=`<div class="cut deco" aria-hidden="true">${DECO[slot]}</div>`;
       else{const i=k++;h+=`<button class="cut" type="button" data-i="${i}" aria-label="사진 ${i+1} 넘겨 보기"><img src="images/thumb/${pad(P[i])}.jpg" alt="" loading="lazy" decoding="async"></button>`}}
-    strips.push(`<div class="strip ${FR[t]}" style="--rt:${RT[t]}deg;--tp:${t%2?4:-3}deg">${h}<div class="sfoot"><b><span class="S">S</span>eho <span class="S amp">&amp;</span> Yeeun</b><span>2027.03.06</span></div></div>`)}
+    strips.push(`<div class="strip ${FR[t]}" style="--rt:${RT[t]}deg;--tp:${t%2?4:-3}deg">${h}<div class="sfoot"><b><span class="S">S</span>eho <span class="amp">&amp;</span> Yeeun</b><span>2027.03.06</span></div></div>`)}
   gal.innerHTML=`<div class="gcol">${strips[0]+strips[2]}</div><div class="gcol">${strips[1]+strips[3]}</div>`}
 
 /* ---------- polaroid viewer: one photo at a time, swipe to flip through (no zoom) ---------- */
@@ -680,7 +694,7 @@ const lb=$('lb'),ps=$('pstack'),hint=$('phint');let cur=0,lastFocus=null,busy=fa
 const ROT=[-2.5,2,-1.2,2.8,-2,1.4,-3,1.8];
 const mod=i=>(i%N+N)%N;
 function polCard(i,cls){const f=document.createElement('figure');f.className='pol '+cls;f.style.setProperty('--r',ROT[i%ROT.length]+'deg');
-  f.innerHTML=`<div class="pin"><div><img src="images/${pad(P[i])}.jpg" alt="사진 ${i+1}" decoding="async" draggable="false"></div><figcaption><span class="S">S</span>eho <span class="S amp">&amp;</span> Yeeun<span>${pad(i+1)}</span></figcaption></div>`;return f}
+  f.innerHTML=`<div class="pin"><div><img src="images/${pad(P[i])}.jpg" alt="사진 ${i+1}" decoding="async" draggable="false"></div><figcaption><span class="S">S</span>eho <span class="amp">&amp;</span> Yeeun<span>${pad(i+1)}</span></figcaption></div>`;return f}
 function count(){$('lbct').textContent=`${cur+1} / ${N}`;new Image().src=`images/${pad(P[mod(cur+3)])}.jpg`}
 function render(){ps.innerHTML='';for(let d=2;d>=0;d--)ps.appendChild(polCard(mod(cur+d),'d'+d));count();
   if(!touched)ps.lastChild.classList.add('wob')}
