@@ -773,27 +773,27 @@ if(new URLSearchParams(location.search).get('open')==='1'||location.hash==='#ope
 
 /* ---------- music box (Web Audio) ---------- */
 {const btn=$('bgm');let ac=null,master=null,on=false,timer=null,next=0,step=0;
-  // original bright, classic-animation-style waltz (3/4, D major), written fresh:
-  // sweeping flute melody with wide leaps and chromatic lifts, harp-like arpeggios, warm strings, round bass.
-  // 32 bars in four different sections; major and bright throughout, no sharp or metallic sounds.
-  const BEAT=60/138,mtof=m=>440*Math.pow(2,(m-69)/12);
+  // original calm, warm storybook-film style piece (88 BPM, 4/4, F major), written fresh:
+  // a simple piano melody over flowing piano arpeggios and soft strings that grow section by section.
+  // 32 bars in four different sections, so it rarely feels repetitive.
+  const BEAT=60/88,mtof=m=>440*Math.pow(2,(m-69)/12);
   const MEL=[
     // A
-    [[0,69,1],[1,74,2]],[[0,78,1.5],[1.5,79,.5],[2,82,1]],[[0,83,3]],[[0,83,1],[1,80,1],[2,76,1]],
-    [[0,81,2],[2,76,1]],[[0,79,1],[1,78,1],[2,76,1]],[[0,78,2],[2,74,1]],[[0,76,3]],
+    [[0,72,1],[1,77,1],[2,79,1],[3,81,1]],[[0,79,2],[2,76,1],[3,72,1]],[[0,74,1],[1,77,1],[2,81,1.5],[3.5,79,.5]],[[0,77,3],[3,74,1]],
+    [[0,74,1],[1,77,1],[2,82,1.5],[3.5,81,.5]],[[0,79,2],[2,76,1],[3,79,1]],[[0,81,1.5],[1.5,79,.5],[2,77,1],[3,72,1]],[[0,74,1],[1,77,1],[2,76,2]],
     // B
-    [[0,71,1],[1,74,1],[2,79,1]],[[0,85,2],[2,81,1]],[[0,81,1.5],[1.5,78,.5],[2,76,1]],[[0,75,2],[2,78,1]],
-    [[0,80,1],[1,83,1],[2,86,1]],[[0,88,2],[2,86,1]],[[0,85,1.5],[1.5,83,.5],[2,81,1]],[[0,79,2],[2,81,1]],
+    [[0,81,1],[1,82,1],[2,84,2]],[[0,84,1],[1,82,1],[2,81,1],[3,79,1]],[[0,81,1.5],[1.5,79,.5],[2,76,2]],[[0,77,1],[1,79,1],[2,81,1],[3,84,1]],
+    [[0,86,2],[2,84,1],[3,82,1]],[[0,81,1],[1,79,1],[2,76,1],[3,79,1]],[[0,77,3],[3,79,1]],[[0,81,1],[1,84,1],[2,87,1],[3,86,1]],
     // C
-    [[0,86,2],[2,81,1]],[[0,84,1.5],[1.5,81,.5],[2,78,1]],[[0,79,1],[1,83,1],[2,86,1]],[[0,88,2],[2,86,1]],
-    [[0,86,1],[1,81,1],[2,78,1]],[[0,87,2],[2,83,1]],[[0,86,1],[1,83,1],[2,80,1]],[[0,81,2],[2,79,1]],
+    [[0,86,1.5],[1.5,84,.5],[2,81,2]],[[0,79,1],[1,81,1],[2,84,2]],[[0,88,1.5],[1.5,86,.5],[2,84,1],[3,81,1]],[[0,86,3],[3,84,1]],
+    [[0,82,1],[1,84,1],[2,86,1],[3,89,1]],[[0,88,2],[2,84,2]],[[0,86,1],[1,84,1],[2,82,1],[3,79,1]],[[0,77,1],[1,79,1],[2,76,2]],
     // D
-    [[0,78,1],[1,81,1],[2,86,1]],[[0,90,2],[2,86,1]],[[0,91,2],[2,86,1]],[[0,87,2],[2,90,1]],
-    [[0,91,1.5],[1.5,88,.5],[2,86,1]],[[0,85,1],[1,88,1],[2,85,1]],[[0,86,3]],[[0,74,2]]];
+    [[0,81,1],[1,84,1],[2,89,2]],[[0,88,1.5],[1.5,86,.5],[2,84,2]],[[0,86,1],[1,84,1],[2,81,1],[3,84,1]],[[0,84,2],[2,81,1],[3,79,1]],
+    [[0,77,1],[1,81,1],[2,86,1.5],[3.5,84,.5]],[[0,84,2],[2,79,2]],[[0,81,1.5],[1.5,79,.5],[2,77,2]],[[0,77,2]]];
   // [bass, chord tones]
-  const D=[50,[62,66,69]],DX=[50,[62,66,70]],G=[43,[59,62,67]],E7=[52,[56,62,64]],A=[45,[61,64,69]],A7=[45,[61,64,67]],
-        AG=[43,[61,64,69]],FM=[42,[57,61,64]],B7=[47,[57,63,66]],D7=[50,[60,66,69]],C9=[48,[58,62,64]],DA=[45,[62,66,69]],EM=[52,[59,62,67]];
-  const CH=[D,DX,G,E7,A,A7,D,A7, G,AG,FM,B7,E7,E7,A,A7, D,D7,G,C9,DA,B7,E7,A7, D,DX,G,B7,EM,A7,D,D];
+  const FA9=[41,[60,65,67,69]],CE=[40,[55,60,64,67]],DM7=[38,[57,60,65,69]],BB=[46,[58,62,65,69]],GM7=[43,[58,62,65,67]],
+        C=[48,[55,60,64,67]],F=[41,[57,60,65,69]],CS=[48,[55,60,65,67]],AM7=[45,[55,60,64,69]],F7=[41,[57,60,63,65]],DM=[38,[57,62,65,69]],FC=[48,[57,60,65,69]];
+  const CH=[FA9,CE,DM7,BB,GM7,C,F,CS, BB,C,AM7,DM7,GM7,CE,F,F7, BB,C,AM7,DM,BB,C,GM7,CS, F,CE,DM7,FC,BB,C,F,F];
   const N=CH.length;
   let noise=null;
   function reverb(){const len=ac.sampleRate*3,b=ac.createBuffer(2,len,ac.sampleRate);
@@ -817,13 +817,19 @@ if(new URLSearchParams(location.search).get('open')==='1'||location.hash==='#ope
     lp.connect(g);g.connect(master);ms.forEach(m=>[-7,0,7].forEach(dt=>{const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=mtof(m);o.detune.value=dt;o.connect(lp);o.start(t);o.stop(t+len+.9)}))}
   function bassTone(t,m,v,d){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=mtof(m);
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05)}
+  // clear but gentle piano for the melody
+  function pno(t,m,v,dur){const f=mtof(m),lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3400;lp.connect(master);
+    [[1,1],[2,.3],[3,.08],[4.01,.03]].forEach(([k,a])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f*k;
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.01);g.gain.exponentialRampToValueAtTime(v*a*.35,t+.4);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+      o.connect(g);g.connect(lp);o.start(t);o.stop(t+dur+.05)})}
   function bar(t,b){const [r,tn]=CH[b],sec=Math.floor(b/8),H=BEAT/2;
-    MEL[b].forEach(([bt,m,l])=>{flute(t+bt*BEAT,m,.07,l*BEAT);felt(t+bt*BEAT,m,.04,Math.max(1,l*BEAT*1.5))});
-    // waltz: round bass on 1, harp-like rising arpeggio across the bar
-    bassTone(t,r,.15,3*BEAT*1.1);
-    [tn[0],tn[1],tn[2],tn[0]+12,tn[1]+12,tn[2]+12].forEach((m,k)=>felt(t+k*H,m-12,.03,1.3));
-    strings(t,tn,3*BEAT,sec>=2?.017:.012)}
-  function sched(){while(next<ac.currentTime+.8){const b=step%N;bar(next,b);next+=3*BEAT*(b===N-1?1.1:1);step++}}
+    MEL[b].forEach(([bt,m,l])=>pno(t+bt*BEAT,m,.13,Math.max(1.6,l*BEAT*1.8)));
+    // flowing arpeggio in eighth notes
+    [0,1,2,3,2,1,2,3].forEach((k,x)=>felt(t+x*H,tn[k],x===0?.045:.033,1.5));
+    bassTone(t,r,.15,4*BEAT*.9);
+    // strings grow through the sections
+    strings(t,tn.slice(0,3),4*BEAT,[.008,.013,.019,.015][sec])}
+  function sched(){while(next<ac.currentTime+.8){const b=step%N;bar(next,b);next+=4*BEAT*(b===N-1?1.08:1);step++}}
   function start(delay=0){if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;ac=new C();
       noise=ac.createBuffer(1,ac.sampleRate*.2,ac.sampleRate);const nd=noise.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
       master=ac.createGain();const dry=ac.createGain(),wet=ac.createGain(),rv=reverb();dry.gain.value=.75;wet.gain.value=.38;
