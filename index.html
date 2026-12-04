@@ -278,29 +278,30 @@ svg.map{display:block;width:100%;max-width:322px;height:auto;margin:34px auto 0;
 .btn.solid:hover{background:#2f3a21}
 .shbg{position:fixed;top:0;bottom:0;left:max(0px,calc(50% - 195px));width:min(390px,100%);z-index:90;background:rgba(24,28,16,.45);opacity:0;pointer-events:none;transition:opacity .35s}
 .shbg.on{opacity:1;pointer-events:auto}
-.sheet{position:absolute;left:0;right:0;bottom:0;max-height:92%;overflow:auto;background:var(--paper) var(--grain);border-radius:20px 20px 0 0;padding:12px 24px calc(26px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1);box-shadow:0 -10px 40px rgba(24,28,16,.2)}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:92%;overflow:auto;background:var(--paper) var(--grain);border-radius:30px 30px 0 0;padding:12px 24px calc(26px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1);box-shadow:0 -10px 40px rgba(24,28,16,.2)}
 .shbg.on .sheet{transform:none}
-.grab{width:40px;height:4px;border-radius:2px;background:rgba(54,66,42,.25);margin:0 auto 14px}
+.grab{width:44px;height:5px;border-radius:3px;background:rgba(54,66,42,.25);margin:0 auto 14px}
 .sheet h3{margin:0;text-align:center;font-size:18px;letter-spacing:.12em}
 .sheet .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:transparent;font-size:26px;color:var(--ink2);cursor:pointer}
 .sheet .x:focus-visible{outline:2px solid #94702e}
 .fl{border:0;margin:20px 0 0;padding:0}
-.fl legend,.fl>label{display:block;font-size:14px;font-weight:700;margin:0 0 8px;padding:0}
-.seg{display:flex;gap:6px}
+.fl legend,.fl>label{display:block;font-size:14px;font-weight:700;margin:0 0 9px 4px;padding:0}
+.seg{display:flex;gap:8px}
 .seg label{flex:1;position:relative}
 .seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.seg span{display:grid;place-items:center;min-height:44px;border:1px solid rgba(54,66,42,.35);font-size:14.5px;background:rgba(255,253,246,.6);transition:background .2s,color .2s}
-.seg input:checked+span{background:var(--olive);color:#f6efdc;border-color:var(--olive)}
-.seg input:focus-visible+span{outline:2px solid #94702e;outline-offset:2px}
-.inp{width:100%;min-height:46px;border:1px solid rgba(54,66,42,.35);background:rgba(255,253,246,.8);font:16px "Noto Serif KR",serif;color:var(--ink);padding:0 14px;border-radius:0}
-.inp:focus{outline:2px solid #94702e;outline-offset:1px}
-.step{display:flex;align-items:center;justify-content:center;gap:0;border:1px solid rgba(54,66,42,.35);width:max-content;background:rgba(255,253,246,.6)}
-.step button{width:48px;height:44px;border:0;background:transparent;font-size:20px;color:var(--ink);cursor:pointer}
+.seg span{display:grid;place-items:center;min-height:46px;border:1px solid rgba(54,66,42,.2);border-radius:999px;font-size:14.5px;background:rgba(255,253,246,.85);box-shadow:0 2px 6px rgba(60,50,20,.05);transition:background .25s,color .25s,border-color .25s,box-shadow .25s}
+.seg input:checked+span{background:#5d6b45;color:#fbf6e8;border-color:#5d6b45;box-shadow:0 4px 12px rgba(62,75,44,.22)}
+.seg input:focus-visible+span{outline:none;box-shadow:0 0 0 3px rgba(176,143,82,.35)}
+.inp{width:100%;min-height:48px;border:1px solid rgba(54,66,42,.2);background:rgba(255,253,246,.9);font:16px "Noto Serif KR",serif;color:var(--ink);padding:0 18px;border-radius:16px;box-shadow:inset 0 1px 3px rgba(60,50,20,.05);transition:border-color .25s,box-shadow .25s}
+.inp:focus{outline:none;border-color:rgba(148,112,46,.6);box-shadow:0 0 0 3px rgba(176,143,82,.22)}
+.step{display:flex;align-items:center;justify-content:center;gap:0;border:1px solid rgba(54,66,42,.2);border-radius:999px;width:max-content;background:rgba(255,253,246,.85);box-shadow:0 2px 6px rgba(60,50,20,.05);overflow:hidden}
+.step button{width:52px;height:46px;border:0;background:transparent;font-size:20px;color:var(--ink);cursor:pointer;border-radius:999px}
 .step button:disabled{opacity:.3;cursor:default}
-.step button:focus-visible{outline:2px solid #94702e}
+.step button:focus-visible{outline:none;box-shadow:inset 0 0 0 2px rgba(176,143,82,.5)}
 .step output{min-width:64px;text-align:center;font-size:16px;font-variant-numeric:lining-nums}
 .err{min-height:20px;margin:6px 0 0;font-size:13px;color:#8a3b22}
-.send{width:100%;margin-top:14px!important}
+.send{width:100%;min-height:50px;margin-top:14px!important;box-shadow:0 6px 16px rgba(62,75,44,.22)}
+.send:disabled{opacity:.6;cursor:default}
 .hide{display:none!important}
 .thx{text-align:center;padding:18px 0 6px}
 .thx svg{width:120px;height:66px;margin:0 auto}
@@ -911,6 +912,8 @@ if(new URLSearchParams(location.search).get('open')==='1'||location.hash==='#ope
 
 /* ---------- RSVP sheet ---------- */
 {const bg=$('shbg'),f=$('rsvpForm'),thx=$('thx');let n=1,last=null;
+  // Paste the Google Apps Script web-app URL here (see rsvp-google-sheet.md). Empty = send by text message instead.
+  const SHEET_URL='';
   const TEL={'신랑측':'010-9543-6719','신부측':'010-8920-4995'},WHO={'신랑측':'신랑 이세호','신부측':'신부 서예은'};
   const setN=v=>{n=Math.max(1,Math.min(10,v));$('cnt').textContent=n+'명';$('cMinus').disabled=n<=1;$('cPlus').disabled=n>=10};setN(1);
   $('cMinus').addEventListener('click',()=>setN(n-1));$('cPlus').addEventListener('click',()=>setN(n+1));
@@ -932,12 +935,18 @@ if(new URLSearchParams(location.search).get('open')==='1'||location.hash==='#ope
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&bg.classList.contains('on'))close()});
   f.addEventListener('submit',e=>{e.preventDefault();const name=f.elements.gname.value.trim();
     if(!name){$('rErr').textContent='성함을 입력해 주세요.';f.elements.gname.focus();return}
-    const side=f.side.value,att=f.att.value;
-    const body=`[참석 여부] ${side} · ${name} · `+(att==='참석'?`참석 · ${n}명 · ${f.meal.value}`:'참석이 어려워요');
-    const ios=/iP(hone|ad|od)/.test(navigator.userAgent);
-    try{location.href=`sms:${TEL[side]}${ios?'&':'?'}body=${encodeURIComponent(body)}`}catch(err){}
-    $('thxMsg').textContent=`${name}님, 마음 전해 주셔서 감사합니다. 열린 문자 창에서 전송을 누르시면 ${WHO[side]}에게 전달돼요.`;
-    f.classList.add('hide');thx.classList.remove('hide');thx.focus()})}
+    const side=f.side.value,att=f.att.value,meal=f.meal.value;
+    const done=msg=>{$('thxMsg').textContent=msg;f.classList.add('hide');thx.classList.remove('hide');thx.focus()};
+    const bySms=()=>{const body=`[참석 여부] ${side} · ${name} · `+(att==='참석'?`참석 · ${n}명 · ${meal}`:'참석이 어려워요');
+      const ios=/iP(hone|ad|od)/.test(navigator.userAgent);
+      try{location.href=`sms:${TEL[side]}${ios?'&':'?'}body=${encodeURIComponent(body)}`}catch(err){}
+      done(`${name}님, 마음 전해 주셔서 감사합니다. 열린 문자 창에서 전송을 누르시면 ${WHO[side]}에게 전달돼요.`)};
+    if(!SHEET_URL){bySms();return}
+    const btn=f.querySelector('.send');btn.disabled=true;btn.textContent='전달하는 중…';
+    fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({side,name,att,count:att==='참석'?n:'',meal:att==='참석'?meal:''})})
+      .then(()=>done(`${name}님, 소중한 마음 전해 주셔서 감사합니다. ${WHO[side]}에게 잘 전달되었어요.`))
+      .catch(()=>bySms())
+      .finally(()=>{btn.disabled=false;btn.textContent='전달하기'})})}
 
 /* ---------- share ---------- */
 {const url=()=>location.href.split('#')[0].replace(/[?&]open=1/,'').replace(/\?$/,'');
