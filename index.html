@@ -415,7 +415,13 @@ svg.map{display:block;width:100%;max-width:322px;height:auto;margin:34px auto 0;
             <feFlood flood-color="#adbccc" result="base"/>
             <feBlend in="d" in2="base" mode="multiply" result="tint"/>
             <feComposite in="tint" in2="base" operator="arithmetic" k2=".72" k3=".38" result="soft"/>
-            <feComposite in="soft" in2="sp" operator="arithmetic" k2="1" k3=".45" result="lit"/>
+            <feComposite in="soft" in2="sp" operator="arithmetic" k2="1" k3=".45" result="lit0"/>
+            <!-- silver sheen, only in soft patches -->
+            <feTurbulence type="fractalNoise" baseFrequency=".055" numOctaves="2" seed="5" result="n"/>
+            <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  3 0 0 0 -1.25" result="patch"/>
+            <feSpecularLighting in="hb" surfaceScale="3.2" specularConstant="1" specularExponent="7" lighting-color="#eef1f4" result="sil"><feDistantLight azimuth="225" elevation="38"/></feSpecularLighting>
+            <feComposite in="sil" in2="patch" operator="in" result="silp"/>
+            <feComposite in="lit0" in2="silp" operator="arithmetic" k2="1" k3=".55" result="lit"/>
             <feComposite in="lit" in2="SourceAlpha" operator="in"/>
           </filter>
         </defs>
