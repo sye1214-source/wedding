@@ -239,12 +239,12 @@ html.lock .cover .rv{opacity:0;transform:translateY(22px);transition:none}
 .card::before,.fill::before{content:"";position:absolute;inset:6px;border:1px solid rgba(148,112,46,.6);pointer-events:none;z-index:1}
 .fc{position:absolute;left:50%;top:50%;display:flex;flex-direction:column;align-items:center;text-align:center;transform-origin:50% 50%}
 .fc .rv{opacity:1!important;transform:none!important;transition:none!important}
-.pocket{inset:0;z-index:4;border-radius:3px;-webkit-backdrop-filter:blur(2.2px);backdrop-filter:blur(2.2px)}
-.fw{left:0;top:0;width:100%;height:45.5%;z-index:5;perspective:1000px}
+.pocket{inset:0;z-index:4;-webkit-backdrop-filter:blur(1.6px);backdrop-filter:blur(1.6px);clip-path:polygon(0 0,50% 52.7%,100% 0,100% 100%,0 100%)}
+.fw{left:0;top:0;width:100%;height:58%;z-index:5;perspective:1000px}
 .flap{position:absolute;inset:0;transform-origin:50% 0;transform-style:preserve-3d;transition:transform 1.05s cubic-bezier(.45,.05,.25,1)}
 .flap svg{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .flap .fb{transform:rotateX(180deg)}
-.seal{z-index:7;left:50%;top:44.5%;width:84px;height:84px;margin:-42px 0 0 -42px}
+.seal{z-index:7;left:50%;top:58%;width:84px;height:84px;margin:-54px 0 0 -42px}
 .seal svg{overflow:visible;filter:drop-shadow(0 7px 6px rgba(20,22,8,.34)) drop-shadow(0 2px 1.5px rgba(20,22,8,.3))}
 .ov.go .seal{animation:drop .9s cubic-bezier(.5,0,.75,.35) forwards}
 @keyframes drop{0%{transform:none}14%{transform:translate(0,-7px) rotate(-5deg) scale(1.06)}26%{transform:translate(2px,-5px) rotate(-8deg) scale(1.04)}100%{transform:translate(26px,360px) rotate(40deg);opacity:0}}
@@ -352,8 +352,8 @@ svg.map{display:block;width:100%;max-width:322px;height:auto;margin:34px auto 0;
     <linearGradient id="olBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf8" stop-opacity=".4"/><stop offset="1" stop-color="#fffdf8" stop-opacity=".32"/></linearGradient>
     <linearGradient id="olSideL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fffdf9" stop-opacity=".66"/><stop offset=".85" stop-color="#fffdf9" stop-opacity=".6"/><stop offset="1" stop-color="#f8f4ec" stop-opacity=".56"/></linearGradient>
     <linearGradient id="olSideR" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fffdf9" stop-opacity=".6"/><stop offset=".85" stop-color="#fbf8f1" stop-opacity=".55"/><stop offset="1" stop-color="#f4efe5" stop-opacity=".52"/></linearGradient>
-    <linearGradient id="olBottom" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fdfdfb" stop-opacity=".62"/><stop offset=".8" stop-color="#fdfdfb" stop-opacity=".58"/><stop offset="1" stop-color="#ffffff" stop-opacity=".56"/></linearGradient>
-    <linearGradient id="olFlap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffefb" stop-opacity=".8"/><stop offset=".75" stop-color="#fffefb" stop-opacity=".84"/><stop offset="1" stop-color="#fdfbf6" stop-opacity=".86"/></linearGradient>
+    <linearGradient id="olBottom" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fffefb" stop-opacity=".74"/><stop offset=".8" stop-color="#fffefb" stop-opacity=".68"/><stop offset="1" stop-color="#ffffff" stop-opacity=".66"/></linearGradient>
+    <linearGradient id="olFlap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffefb" stop-opacity=".6"/><stop offset=".75" stop-color="#fffdf8" stop-opacity=".66"/><stop offset="1" stop-color="#fbf8f1" stop-opacity=".7"/></linearGradient>
     <filter id="cotton" x="0" y="0" width="100%" height="100%">
       <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="4" result="a"/>
       <feColorMatrix in="a" result="sp" values="0 0 0 0 .95  0 0 0 0 .93  0 0 0 0 .84  .9 0 0 0 -.52"/>
@@ -381,26 +381,30 @@ svg.map{display:block;width:100%;max-width:322px;height:auto;margin:34px auto 0;
       <div class="card" id="card" aria-hidden="true"></div>
       <div class="pocket"><svg viewBox="0 0 326 220" preserveAspectRatio="none">
         <defs>
-          <clipPath id="cPocket"><rect width="326" height="220" rx="3"/></clipPath>
+          <clipPath id="cPocket"><path d="M0 0L163 116L326 0V220H0Z"/></clipPath>
           <linearGradient id="linerShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(40,40,20,.18)"/><stop offset="1" stop-color="rgba(40,40,20,0)"/></linearGradient>
         </defs>
-        <rect width="326" height="220" rx="3" fill="url(#olBottom)"/>
+        <path d="M0 0L158 112Q163 116 168 112L326 0V220H0Z" fill="url(#olSideL)"/>
+        <path d="M326 0L168 112Q163 116 158 112L163 220H326Z" fill="url(#olSideR)"/>
         <g clip-path="url(#cPocket)">
-          <path d="M9 0V220M317 0V220" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/>
-          <rect width="326" height="220" filter="url(#cotton)" opacity=".3"/>
-          <rect width="326" height="220" fill="url(#fibers)"/>
+          <path d="M-6 226L150 121Q163 112 176 121L332 226Z" fill="rgba(110,100,72,.16)" filter="url(#soft)" transform="translate(0 -3)"/>
+          <path d="M0 220L150 124Q163 116 176 124L326 220Z" fill="url(#olBottom)"/>
+          <path d="M0 220L150 124Q163 116 176 124L326 220" fill="none" stroke="rgba(255,255,255,.85)" stroke-width=".9"/>
+          <rect width="326" height="220" filter="url(#cotton)" opacity=".35"/>
+          <rect width="326" height="220" fill="url(#fibers)" />
         </g>
       </svg></div>
       <div class="fw"><div class="flap" id="flap">
-        <svg class="ff" viewBox="0 0 326 100" preserveAspectRatio="none">
-          <defs><clipPath id="cFlap"><path d="M0 0H326L174 94Q163 100 152 94Z"/></clipPath></defs>
-          <path d="M0 0H326L174 94Q163 100 152 94Z" fill="url(#olFlap)"/>
-          <rect width="326" height="100" filter="url(#cotton)" clip-path="url(#cFlap)" opacity=".3"/>
-          <rect width="326" height="100" fill="url(#fibers)" clip-path="url(#cFlap)"/>
-          <path d="M1 .6L152 93.4Q163 99.4 174 93.4L325 .6" fill="none" stroke="rgba(255,255,255,.9)" stroke-width=".9"/>
+        <svg class="ff" viewBox="0 0 326 128" preserveAspectRatio="none">
+          <defs><clipPath id="cFlap"><path d="M0 0H326L172 121Q163 128 154 121Z"/></clipPath></defs>
+          <path d="M0 0H326L172 121Q163 128 154 121Z" fill="url(#olFlap)"/>
+          <rect width="326" height="128" filter="url(#cotton)" clip-path="url(#cFlap)" opacity=".35"/>
+          <rect width="326" height="128" fill="url(#fibers)" clip-path="url(#cFlap)"/>
+          <path d="M2 1L154 120Q163 126 172 120L324 1" fill="none" stroke="rgba(255,255,255,.85)" stroke-width=".9"/>
         </svg>
-        <svg class="fb" viewBox="0 0 326 100" preserveAspectRatio="none">
-          <path d="M0 100H326L174 6Q163 0 152 6Z" fill="#fffdf8" fill-opacity=".6"/>
+        <svg class="fb" viewBox="0 0 326 128" preserveAspectRatio="none">
+          <defs><clipPath id="cFlapB"><path d="M0 128H326L172 7Q163 0 154 7Z"/></clipPath></defs>
+          <path d="M0 128H326L172 7Q163 0 154 7Z" fill="#fffdf8" fill-opacity=".5"/>
         </svg>
       </div></div>
       <div class="seal" id="seal"><svg viewBox="0 0 80 80">
