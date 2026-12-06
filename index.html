@@ -200,7 +200,8 @@ a.tel{color:var(--ink2);font-size:14px;text-decoration:none;border-bottom:1px so
 .pol .pin div{flex:1;overflow:hidden;background:var(--paper2)}
 .pol img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block;pointer-events:none;-webkit-user-drag:none;filter:saturate(.95) brightness(1.02)}
 .pol figcaption{height:64px;display:flex;align-items:center;justify-content:center;gap:10px;font-family:"Pinyon Script",cursive;font-size:22px;color:var(--ink2)}
-.pol figcaption span{font-family:"Cormorant Garamond",serif;font-size:13px;letter-spacing:.16em}
+.pol figcaption i{font-style:normal}
+.pol figcaption>span{font-family:"Cormorant Garamond",serif;font-size:13px;letter-spacing:.16em}
 .pol.d0{--tx:0px;--ty:0px;--s:1;z-index:3;cursor:grab}
 .pol.d1{--tx:10px;--ty:8px;--s:.97;z-index:2}
 .pol.d2{--tx:-8px;--ty:14px;--s:.94;z-index:1}
@@ -698,7 +699,7 @@ const lb=$('lb'),ps=$('pstack'),hint=$('phint');let cur=0,lastFocus=null,busy=fa
 const ROT=[-2.5,2,-1.2,2.8,-2,1.4,-3,1.8];
 const mod=i=>(i%N+N)%N;
 function polCard(i,cls){const f=document.createElement('figure');f.className='pol '+cls;f.style.setProperty('--r',ROT[i%ROT.length]+'deg');
-  f.innerHTML=`<div class="pin"><div><img src="images/${pad(P[i])}.jpg" alt="사진 ${i+1}" decoding="async" draggable="false"></div><figcaption><span class="S">S</span>eho <span class="amp">&amp;</span> Yeeun<span>${pad(i+1)}</span></figcaption></div>`;return f}
+  f.innerHTML=`<div class="pin"><div><img src="images/${pad(P[i])}.jpg" alt="사진 ${i+1}" decoding="async" draggable="false"></div><figcaption><i><span class="S">S</span>eho <span class="amp">&amp;</span> Yeeun</i><span>${pad(i+1)}</span></figcaption></div>`;return f}
 function count(){$('lbct').textContent=`${cur+1} / ${N}`;new Image().src=`images/${pad(P[mod(cur+3)])}.jpg`}
 function render(){ps.innerHTML='';for(let d=2;d>=0;d--)ps.appendChild(polCard(mod(cur+d),'d'+d));count();
   if(!touched)ps.lastChild.classList.add('wob')}
