@@ -411,11 +411,11 @@ svg.map{display:block;width:100%;max-width:322px;height:auto;margin:34px auto 0;
             <feColorMatrix in="SourceGraphic" type="luminanceToAlpha" result="h"/>
             <feGaussianBlur in="h" stdDeviation=".65" result="hb"/>
             <feDiffuseLighting in="hb" surfaceScale="3.2" diffuseConstant="1" lighting-color="#ffffff" result="d"><feDistantLight azimuth="225" elevation="56"/></feDiffuseLighting>
-            <feSpecularLighting in="hb" surfaceScale="3.2" specularConstant=".32" specularExponent="16" lighting-color="#ffffff" result="sp"><feDistantLight azimuth="225" elevation="56"/></feSpecularLighting>
-            <feFlood flood-color="#cdd9e6" result="base"/>
+            <feSpecularLighting in="hb" surfaceScale="3.2" specularConstant=".2" specularExponent="14" lighting-color="#ffffff" result="sp"><feDistantLight azimuth="225" elevation="56"/></feSpecularLighting>
+            <feFlood flood-color="#adbccc" result="base"/>
             <feBlend in="d" in2="base" mode="multiply" result="tint"/>
             <feComposite in="tint" in2="base" operator="arithmetic" k2=".72" k3=".38" result="soft"/>
-            <feComposite in="soft" in2="sp" operator="arithmetic" k2="1" k3=".8" result="lit"/>
+            <feComposite in="soft" in2="sp" operator="arithmetic" k2="1" k3=".45" result="lit"/>
             <feComposite in="lit" in2="SourceAlpha" operator="in"/>
           </filter>
         </defs>
