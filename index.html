@@ -34,6 +34,7 @@ body{background:#ddd5c0;color:var(--ink);font:16px/1.9 "Noto Serif KR","AppleMyu
 .gold{background:linear-gradient(100deg,#5a4518 0%,#7d6a3e 22%,#8f8c80 38%,#b9b7ad 47%,#8a877c 55%,#7a6538 72%,#5a4518 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .script.gold{background-size:220% 100%;background-position:100% 0;animation:sheen 7s ease-in-out infinite alternate}
 @keyframes sheen{to{background-position:0 0}}
+html.lock .script.gold,.card .script.gold,.fill .script.gold{animation:none}
 .script{font-family:"Pinyon Script",cursive;font-weight:400;line-height:1.1}
 /* a clearer capital S and ampersand in "Seho & Yeeun" */
 .S{font-family:"Great Vibes","Pinyon Script",cursive;font-size:.92em;font-weight:400}
@@ -230,21 +231,26 @@ html.lock .cover .rv{opacity:0;transform:translateY(22px);transition:none}
 .ov .hint{font-size:14px;color:var(--ink2);margin:44px 0 0;letter-spacing:.06em;animation:breathe 2.6s ease-in-out infinite;transition:opacity .5s}
 .ov.go .top,.ov.go .hint{opacity:0;animation:none}
 @keyframes breathe{50%{opacity:.35}}
-.env{position:relative;width:calc(min(390px,100vw) - 24px);aspect-ratio:326/220;cursor:pointer;transition:opacity .5s ease;filter:drop-shadow(0 22px 26px rgba(40,38,18,.28)) drop-shadow(0 4px 5px rgba(40,38,18,.22))}
+.env{position:relative;width:calc(min(390px,100vw) - 24px);aspect-ratio:326/220;cursor:pointer;transition:opacity .5s ease;will-change:opacity}
+.env .shd{inset:0;z-index:0;border-radius:3px;box-shadow:0 22px 30px -4px rgba(40,38,18,.26),0 4px 6px rgba(40,38,18,.18)}
 .env:focus-visible{outline:2px solid #94702e;outline-offset:8px}
 .env>*{position:absolute}
 .env svg{display:block;width:100%;height:100%}
 .back{inset:0;z-index:1}
-.card{left:5%;width:90%;top:4.5%;height:91%;z-index:3;background:#fbf7ec var(--grain);box-shadow:0 0 0 1px rgba(54,66,42,.1),0 -6px 18px rgba(30,30,10,.18);overflow:hidden;transition:transform 1.25s cubic-bezier(.3,.6,.15,1)}
+.card{left:5%;width:90%;top:4.5%;height:91%;z-index:3;background:#fbf7ec var(--grain);box-shadow:0 0 0 1px rgba(54,66,42,.1),0 -6px 18px rgba(30,30,10,.18);overflow:hidden;will-change:transform;transition:transform 1.25s cubic-bezier(.3,.6,.15,1)}
 .card::before,.fill::before{content:"";position:absolute;inset:6px;border:1px solid rgba(148,112,46,.6);pointer-events:none;z-index:1}
 .fc{position:absolute;left:50%;top:50%;display:flex;flex-direction:column;align-items:center;text-align:center;transform-origin:50% 50%}
 .fc .rv{opacity:1!important;transform:none!important;transition:none!important}
-.pocket{inset:0;z-index:4;border-radius:3px;-webkit-backdrop-filter:blur(2.2px);backdrop-filter:blur(2.2px)}
+.pocket{inset:0;z-index:4;border-radius:3px}
+/* frosted look while the envelope is closed; it fades out as the seal drops, before anything moves behind it */
+.frost{inset:0;z-index:4;border-radius:3px;-webkit-backdrop-filter:blur(2.2px);backdrop-filter:blur(2.2px);transition:opacity .4s ease}
+.ov.go .frost{opacity:0}
+.ov.rise .frost{display:none}
 .fw{left:0;top:0;width:100%;height:45.5%;z-index:5;perspective:1000px}
-.flap{position:absolute;inset:0;transform-origin:50% 0;transform-style:preserve-3d;transition:transform 1.05s cubic-bezier(.45,.05,.25,1)}
+.flap{position:absolute;inset:0;transform-origin:50% 0;transform-style:preserve-3d;will-change:transform;transition:transform 1.05s cubic-bezier(.45,.05,.25,1)}
 .flap svg{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .flap .fb{transform:rotateX(180deg)}
-.seal{z-index:7;left:50%;top:44.5%;width:84px;height:84px;margin:-42px 0 0 -42px}
+.seal{z-index:7;left:50%;top:44.5%;width:84px;height:84px;margin:-42px 0 0 -42px;will-change:transform,opacity}
 .seal svg{overflow:visible;filter:drop-shadow(0 7px 6px rgba(20,22,8,.34)) drop-shadow(0 2px 1.5px rgba(20,22,8,.3))}
 .ov.go .seal{animation:drop .9s cubic-bezier(.5,0,.75,.35) forwards}
 @keyframes drop{0%{transform:none}14%{transform:translate(0,-7px) rotate(-5deg) scale(1.06)}26%{transform:translate(2px,-5px) rotate(-8deg) scale(1.04)}100%{transform:translate(26px,360px) rotate(40deg);opacity:0}}
@@ -252,13 +258,16 @@ html.lock .cover .rv{opacity:0;transform:translateY(22px);transition:none}
 .ov.under .fw{z-index:2}
 .ov.rise .card{transform:translateY(-74%)}
 .ov.fade .env{opacity:0}
-.fill{position:absolute;z-index:60;background:#fbf7ec var(--grain);overflow:hidden;transition:left .95s cubic-bezier(.6,.05,.25,1),top .95s cubic-bezier(.6,.05,.25,1),width .95s cubic-bezier(.6,.05,.25,1),height .95s cubic-bezier(.6,.05,.25,1),box-shadow .95s,background-color .95s;box-shadow:0 12px 40px rgba(40,38,18,.25)}
-.fill::before{transition:inset .95s cubic-bezier(.6,.05,.25,1),border-color .95s}
-.fill::after{content:"";position:absolute;inset:10px;border:1px solid rgba(54,66,42,.0);pointer-events:none;transition:inset .95s cubic-bezier(.6,.05,.25,1),border-color .95s}
+.fill{position:absolute;inset:0;z-index:60;pointer-events:none;opacity:.001}
+.fill.show{opacity:1}
+.fbg{position:absolute;inset:0;transform-origin:0 0;background:var(--paper) var(--grain);transition:transform .95s cubic-bezier(.6,.05,.25,1)}
+.fbg b{position:absolute;inset:0;background:#fbf7ec;opacity:.65;transition:opacity .95s}
+.fbg i{position:absolute;inset:16px;border:1px solid rgba(176,143,82,.55)}
+.fbg i+i{inset:21px;border-color:rgba(54,66,42,.16);opacity:0;transition:opacity .95s}
 .fill .fc{transition:transform .95s cubic-bezier(.6,.05,.25,1)}
-.fill.big{left:0!important;top:0!important;width:100%!important;height:100%!important;box-shadow:none;background-color:var(--paper)}
-.fill.big::before{inset:16px;border-color:rgba(176,143,82,.55)}
-.fill.big::after{inset:21px;border-color:rgba(54,66,42,.16)}
+.fill.big .fbg{transform:none!important}
+.fill.big .fbg b{opacity:0}
+.fill.big .fbg i+i{opacity:1}
 
 /* petals */
 .petals{position:fixed;top:0;bottom:0;left:max(0px,calc(50% - 195px));width:min(390px,100%);z-index:70;pointer-events:none;overflow:hidden}
@@ -334,7 +343,7 @@ svg.map{display:block;width:100%;max-width:322px;height:auto;margin:34px auto 0;
 .btn.kk{background:#fee500;border-color:#fee500;color:#191600}
 .btn.kk:hover{background:#f2d900;color:#191600}
 .btn.kk svg{width:18px;height:18px}
-@media (prefers-reduced-motion:reduce){.pol.wob .pin{animation:none!important}.rv,.card,.flap,.fill,.fill .fc,.ov,.sheet{transition:none!important}.ov .hint,.bgm::after,.script.gold{animation:none!important}.petals{display:none}}
+@media (prefers-reduced-motion:reduce){.pol.wob .pin{animation:none!important}.rv,.card,.flap,.fbg,.fbg b,.fbg i,.fill .fc,.ov,.sheet{transition:none!important}.ov .hint,.bgm::after,.script.gold{animation:none!important}.petals{display:none}}
 </style>
 </head>
 <body>
@@ -372,6 +381,7 @@ svg.map{display:block;width:100%;max-width:322px;height:auto;margin:34px auto 0;
   <div class="ov" id="ov">
     <p class="top en">You are cordially invited</p>
     <div class="env" id="env" role="button" tabindex="0" aria-label="봉투 열기">
+      <div class="shd" aria-hidden="true"></div>
       <div class="back"><svg viewBox="0 0 326 220" preserveAspectRatio="none">
         <defs><clipPath id="cBack"><rect width="326" height="220" rx="3"/></clipPath><clipPath id="cLin"><path d="M9 6H317V150H9Z"/></clipPath></defs>
         <rect width="326" height="220" rx="3" fill="url(#olBack)"/>
@@ -379,6 +389,7 @@ svg.map{display:block;width:100%;max-width:322px;height:auto;margin:34px auto 0;
           <rect width="326" height="220" fill="url(#fibers)" clip-path="url(#cBack)"/>
       </svg></div>
       <div class="card" id="card" aria-hidden="true"></div>
+      <div class="frost" aria-hidden="true"></div>
       <div class="pocket"><svg viewBox="0 0 326 220" preserveAspectRatio="none">
         <defs>
           <clipPath id="cPocket"><rect width="326" height="220" rx="3"/></clipPath>
@@ -819,15 +830,22 @@ function petals(){if(reduce)return;const box=document.createElement('div');box.c
   const PET='M10 25C5.5 22 2.5 16 3 10C3.4 5.5 6.4 3 8.6 4.2L10 6.4L11.4 4.2C13.6 3 16.6 5.5 17 10C17.5 16 14.5 22 10 25Z';
   const LEAF='M10 25.5C5 20 3.2 13 6 7C7.4 4 9 2.2 10 .8C11 2.2 12.6 4 14 7C16.8 13 15 20 10 25.5Z';
   let h='';
-  for(let i=0;i<24;i++){const leaf=i%2===1,c=leaf?cols[[1,2,4][i%3]]:cols[[0,3,0,4][i%4]],id='pg'+i,w=(leaf?10+rnd()*8:11+rnd()*9).toFixed(0);
+  const nP=(navigator.hardwareConcurrency||4)<=4||(navigator.deviceMemory||8)<=3?14:24;
+  for(let i=0;i<nP;i++){const leaf=i%2===1,c=leaf?cols[[1,2,4][i%3]]:cols[[0,3,0,4][i%4]],id='pg'+i,w=(leaf?10+rnd()*8:11+rnd()*9).toFixed(0);
     h+=`<span class="petal" style="--x:${(2+rnd()*92).toFixed(1)}%;--t:${(20+rnd()*9).toFixed(1)}s;--dl:${(rnd()*9).toFixed(2)}s;--s:${(3.2+rnd()*2).toFixed(1)}s;--r:${(8+rnd()*7).toFixed(1)}s;--w:${w}px"><i><svg viewBox="0 0 20 26"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><path d="${leaf?LEAF:PET}" fill="url(#${id})" stroke="rgba(110,105,70,.2)" stroke-width=".45"/>${leaf?'<path d="M10 24C10 18 10 10 10 3" fill="none" stroke="rgba(90,95,60,.28)" stroke-width=".5"/>':''}</svg></i></span>`}
   box.innerHTML=h;document.body.appendChild(box);setTimeout(()=>box.remove(),40000)}
 
 /* ---------- open sound: soft piano harp arpeggio + string swell, same timbre as the music ---------- */
-function openSound(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ac=new C();ac.resume();const t0=ac.currentTime+.04,out=ac.createGain();out.gain.value=.6;
-  const len=ac.sampleRate*2.8,rb=ac.createBuffer(2,len,ac.sampleRate);for(let c=0;c<2;c++){const d=rb.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.8)}
+// the reverb (the slow part) is built while the page is idle; the tap only resumes the context and schedules notes
+let SND=null;
+function prepSound(){if(SND)return SND;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;const ac=new C(),out=ac.createGain();out.gain.value=.6;
+  const len=Math.round(ac.sampleRate*2.8),rb=ac.createBuffer(2,len,ac.sampleRate);
+  for(let c=0;c<2;c++){const d=rb.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.8)}
   const cv=ac.createConvolver(),dry=ac.createGain(),wet=ac.createGain();cv.buffer=rb;dry.gain.value=.7;wet.gain.value=.45;
   out.connect(dry);out.connect(cv);cv.connect(wet);dry.connect(ac.destination);wet.connect(ac.destination);
+  return SND={ac,out}}catch(e){return null}}
+(window.requestIdleCallback||(f=>setTimeout(f,1200)))(prepSound,{timeout:2500});
+function openSound(){const S=prepSound();if(!S)return;const {ac,out}=S;try{ac.resume();const t0=ac.currentTime+.04;
   const mtof=m=>440*Math.pow(2,(m-69)/12);
   function piano(t,m,v,dur){const f=mtof(m);[[1,1],[2,.28],[3,.08]].forEach(([k,a])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f*k;
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.008);g.gain.exponentialRampToValueAtTime(v*a*.35,t+.3);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
@@ -837,19 +855,24 @@ function openSound(){try{const C=window.AudioContext||window.webkitAudioContext;
   // gentle string swell underneath
   const lp=ac.createBiquadFilter(),g=ac.createGain();lp.type='lowpass';lp.frequency.value=1000;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.03,t0+.7);g.gain.linearRampToValueAtTime(0,t0+2.3);
   lp.connect(g);g.connect(out);[53,57,60,64].forEach(m=>[-6,6].forEach(dt=>{const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=mtof(m);o.detune.value=dt;o.connect(lp);o.start(t0);o.stop(t0+2.4)}));
-  setTimeout(()=>ac.close(),5000)}catch(e){}}
+  setTimeout(()=>{ac.close();SND=null},5000)}catch(e){}}
 
 /* ---------- open envelope ---------- */
 async function openEnv(ev){if(opened)return;opened=true;if(ev){openSound();window.bgmAfterOpen&&window.bgmAfterOpen(3.2)}
   ov.classList.add('go');await wait(420);
   ov.classList.add('flip');petals();await wait(620);
   ov.classList.add('under');await wait(380);
-  ov.classList.add('rise');await wait(1400);
-  const r=card.getBoundingClientRect(),o=ov.getBoundingClientRect(),fl=document.createElement('div');
-  fl.className='fill';fl.innerHTML=card.innerHTML;const fc=fl.firstChild;
-  Object.assign(fl.style,{left:r.left-o.left+'px',top:r.top-o.top+'px',width:r.width+'px',height:r.height+'px'});
-  ov.appendChild(fl);card.style.visibility='hidden';fl.getBoundingClientRect();
-  ov.classList.add('fade');fl.classList.add('big');fc.style.transform='translate(-50%,-50%) scale(1)';
+  const r0=card.getBoundingClientRect(),o=ov.getBoundingClientRect(),lift=card.offsetHeight*.74;
+  ov.classList.add('rise');
+  const fl=document.createElement('div');fl.className='fill';fl.innerHTML='<div class="fbg"><b></b><i></i><i></i></div>'+card.innerHTML;
+  const fc=fl.querySelector('.fc'),cs=+card.dataset.s||1,rl=r0.left-o.left,rt=r0.top-lift-o.top;
+  fl.firstChild.style.transform=`translate(${rl}px,${rt}px) scale(${r0.width/o.width},${r0.height/o.height})`;
+  fc.style.transform=`translate(-50%,-50%) translate(${rl+r0.width/2-o.width/2}px,${rt+r0.height/2-o.height/2}px) scale(${cs})`;
+  ov.appendChild(fl);
+  await wait(1400);
+  fl.classList.add('show');card.style.visibility='hidden';
+  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+  ov.classList.add('fade');fl.classList.add('big');fc.style.transform='translate(-50%,-50%) translate(0px,0px) scale(1)';
   await wait(1000);
   document.querySelectorAll('.cover .rv').forEach(el=>{el.style.transition='none';el.classList.add('in')});
   document.documentElement.classList.remove('lock');window.scrollTo(0,0);
