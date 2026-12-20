@@ -276,7 +276,8 @@ html.lock .cover .rv{opacity:0;transform:translateY(22px);transition:none}
 .petal svg{display:block;width:var(--w);height:auto;animation:spin var(--r) linear infinite}
 @keyframes fall{0%{opacity:0;transform:translateY(0)}8%{opacity:.95}85%{opacity:.85}100%{opacity:0;transform:translateY(calc(100vh + 80px))}}
 @keyframes sway{from{transform:translateX(-22px) rotate(-14deg)}to{transform:translateX(26px) rotate(16deg)}}
-@keyframes spin{from{transform:rotateX(0) rotateZ(0)}to{transform:rotateX(360deg) rotateZ(160deg)}}
+@keyframes spin{0%{transform:rotate(0) scaleX(1)}25%{transform:rotate(40deg) scaleX(.3)}50%{transform:rotate(80deg) scaleX(-1)}75%{transform:rotate(120deg) scaleX(-.3)}100%{transform:rotate(160deg) scaleX(1)}}
+.petals:not(.on){visibility:hidden}.petals:not(.on) *{animation-play-state:paused!important}
 
 /* music */
 .bgm{position:fixed;top:14px;right:max(14px,calc(50% - 195px + 14px));z-index:75;width:44px;height:44px;border-radius:50%;border:1px solid rgba(54,66,42,.35);background:rgba(251,247,236,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 4px 14px rgba(40,38,18,.12);transition:background .3s,color .3s}
@@ -285,6 +286,7 @@ html.lock .cover .rv{opacity:0;transform:translateY(22px);transition:none}
 .bgm[aria-pressed="true"]{background:var(--olive);color:#f6efdc}
 .bgm[aria-pressed="true"] .sl{opacity:0}
 .bgm[aria-pressed="true"]::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid rgba(62,75,44,.35);animation:ring 2.4s ease-out infinite}
+html.lock .bgm{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(251,247,236,.94)}
 @keyframes ring{from{transform:scale(.9);opacity:1}to{transform:scale(1.25);opacity:0}}
 .bgm:focus-visible{outline:2px solid #94702e;outline-offset:3px}
 
@@ -824,16 +826,20 @@ fitCard();(document.fonts&&document.fonts.ready||Promise.resolve()).then(fitCard
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!opened)fitCard()},150)});
 
 /* ---------- petals ---------- */
-function petals(){if(reduce)return;const box=document.createElement('div');box.className='petals';box.setAttribute('aria-hidden','true');
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let petalBox=null;
+function buildPetals(){if(reduce||petalBox)return;const box=document.createElement('div');box.className='petals';box.setAttribute('aria-hidden','true');
   // muted petals and leaves: ivory, sage, dusty olive, soft beige-gold
   const cols=[['#f8f3e6','#e8dfc8'],['#dfe4cf','#bcc6a2'],['#c9cdae','#a3a982'],['#eee3cb','#d6c59e'],['#e9ecdc','#cdd3b6']];
   const PET='M10 25C5.5 22 2.5 16 3 10C3.4 5.5 6.4 3 8.6 4.2L10 6.4L11.4 4.2C13.6 3 16.6 5.5 17 10C17.5 16 14.5 22 10 25Z';
   const LEAF='M10 25.5C5 20 3.2 13 6 7C7.4 4 9 2.2 10 .8C11 2.2 12.6 4 14 7C16.8 13 15 20 10 25.5Z';
   let h='';
-  const nP=(navigator.hardwareConcurrency||4)<=4||(navigator.deviceMemory||8)<=3?14:24;
+  const nP=IOS?12:(navigator.hardwareConcurrency||4)<=4||(navigator.deviceMemory||8)<=3?14:24;
   for(let i=0;i<nP;i++){const leaf=i%2===1,c=leaf?cols[[1,2,4][i%3]]:cols[[0,3,0,4][i%4]],id='pg'+i,w=(leaf?10+rnd()*8:11+rnd()*9).toFixed(0);
     h+=`<span class="petal" style="--x:${(2+rnd()*92).toFixed(1)}%;--t:${(20+rnd()*9).toFixed(1)}s;--dl:${(rnd()*9).toFixed(2)}s;--s:${(3.2+rnd()*2).toFixed(1)}s;--r:${(8+rnd()*7).toFixed(1)}s;--w:${w}px"><i><svg viewBox="0 0 20 26"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><path d="${leaf?LEAF:PET}" fill="url(#${id})" stroke="rgba(110,105,70,.2)" stroke-width=".45"/>${leaf?'<path d="M10 24C10 18 10 10 10 3" fill="none" stroke="rgba(90,95,60,.28)" stroke-width=".5"/>':''}</svg></i></span>`}
-  box.innerHTML=h;document.body.appendChild(box);setTimeout(()=>box.remove(),40000)}
+  box.innerHTML=h;document.body.appendChild(box);petalBox=box}
+(window.requestIdleCallback||(f=>setTimeout(f,800)))(buildPetals,{timeout:2000});
+function petals(){buildPetals();if(!petalBox)return;const b=petalBox;b.classList.add('on');setTimeout(()=>b.remove(),40000)}
 
 /* ---------- open sound: soft piano harp arpeggio + string swell, same timbre as the music ---------- */
 // the reverb (the slow part) is built while the page is idle; the tap only resumes the context and schedules notes
@@ -843,7 +849,7 @@ function prepSound(){if(SND)return SND;try{const C=window.AudioContext||window.w
   for(let c=0;c<2;c++){const d=rb.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.8)}
   const cv=ac.createConvolver(),dry=ac.createGain(),wet=ac.createGain();cv.buffer=rb;dry.gain.value=.7;wet.gain.value=.45;
   out.connect(dry);out.connect(cv);cv.connect(wet);dry.connect(ac.destination);wet.connect(ac.destination);
-  return SND={ac,out}}catch(e){return null}}
+  window.sharedAC=ac;return SND={ac,out}}catch(e){return null}}
 (window.requestIdleCallback||(f=>setTimeout(f,1200)))(prepSound,{timeout:2500});
 function openSound(){const S=prepSound();if(!S)return;const {ac,out}=S;try{ac.resume();const t0=ac.currentTime+.04;
   const mtof=m=>440*Math.pow(2,(m-69)/12);
@@ -855,11 +861,11 @@ function openSound(){const S=prepSound();if(!S)return;const {ac,out}=S;try{ac.re
   // gentle string swell underneath
   const lp=ac.createBiquadFilter(),g=ac.createGain();lp.type='lowpass';lp.frequency.value=1000;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.03,t0+.7);g.gain.linearRampToValueAtTime(0,t0+2.3);
   lp.connect(g);g.connect(out);[53,57,60,64].forEach(m=>[-6,6].forEach(dt=>{const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=mtof(m);o.detune.value=dt;o.connect(lp);o.start(t0);o.stop(t0+2.4)}));
-  setTimeout(()=>{ac.close();SND=null},5000)}catch(e){}}
+  }catch(e){}}
 
 /* ---------- open envelope ---------- */
-async function openEnv(ev){if(opened)return;opened=true;if(ev){openSound();window.bgmAfterOpen&&window.bgmAfterOpen(3.2)}
-  ov.classList.add('go');await wait(420);
+async function openEnv(ev){if(opened)return;opened=true;ov.classList.add('go');if(ev){openSound();window.bgmAfterOpen&&window.bgmAfterOpen(4.7)}
+  await wait(420);
   ov.classList.add('flip');petals();await wait(620);
   ov.classList.add('under');await wait(380);
   const r0=card.getBoundingClientRect(),o=ov.getBoundingClientRect(),lift=card.offsetHeight*.74;
@@ -888,7 +894,7 @@ if(new URLSearchParams(location.search).get('open')==='1'||location.hash==='#ope
   let ac=null,gain=null,on=false,timer=null;
   // route through Web Audio so the volume can fade in and out (iOS ignores audio.volume)
   function graph(){if(ac)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
-    ac=new C();gain=ac.createGain();gain.gain.value=0;ac.createMediaElementSource(au).connect(gain);gain.connect(ac.destination)}
+    ac=window.sharedAC||new C();gain=ac.createGain();gain.gain.value=0;ac.createMediaElementSource(au).connect(gain);gain.connect(ac.destination)}
   function fadeTo(v,sec){if(!gain){au.volume=v;return}const t=ac.currentTime;gain.gain.cancelScheduledValues(t);gain.gain.setValueAtTime(gain.gain.value,t);gain.gain.linearRampToValueAtTime(v,t+sec)}
   const mark=()=>{btn.setAttribute('aria-pressed',on);btn.setAttribute('aria-label',on?'배경음악 끄기':'배경음악 켜기')};
   // must be called from a tap; delay lets the envelope chime finish first
