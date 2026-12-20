@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>이세호 · 서예은 결혼합니다</title>
 <meta name="description" content="2027.03.06(토) 오후 4시 30분&#10;빌라드지디 안산 5층 그랜드볼룸홀">
 <meta property="og:type" content="website">
@@ -276,7 +277,8 @@ html.lock .cover .rv{opacity:0;transform:translateY(22px);transition:none}
 .petal svg{display:block;width:var(--w);height:auto;animation:spin var(--r) linear infinite}
 @keyframes fall{0%{opacity:0;transform:translateY(0)}8%{opacity:.95}85%{opacity:.85}100%{opacity:0;transform:translateY(calc(100vh + 80px))}}
 @keyframes sway{from{transform:translateX(-22px) rotate(-14deg)}to{transform:translateX(26px) rotate(16deg)}}
-@keyframes spin{from{transform:rotateX(0) rotateZ(0)}to{transform:rotateX(360deg) rotateZ(160deg)}}
+@keyframes spin{0%{transform:rotate(0) scaleX(1)}25%{transform:rotate(40deg) scaleX(.3)}50%{transform:rotate(80deg) scaleX(-1)}75%{transform:rotate(120deg) scaleX(-.3)}100%{transform:rotate(160deg) scaleX(1)}}
+.petals:not(.on){visibility:hidden}.petals:not(.on) *{animation-play-state:paused!important}
 
 /* music */
 .bgm{position:fixed;top:14px;right:max(14px,calc(50% - 195px + 14px));z-index:75;width:44px;height:44px;border-radius:50%;border:1px solid rgba(54,66,42,.35);background:rgba(251,247,236,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 4px 14px rgba(40,38,18,.12);transition:background .3s,color .3s}
@@ -285,6 +287,7 @@ html.lock .cover .rv{opacity:0;transform:translateY(22px);transition:none}
 .bgm[aria-pressed="true"]{background:var(--olive);color:#f6efdc}
 .bgm[aria-pressed="true"] .sl{opacity:0}
 .bgm[aria-pressed="true"]::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid rgba(62,75,44,.35);animation:ring 2.4s ease-out infinite}
+html.lock .bgm{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(251,247,236,.94)}
 @keyframes ring{from{transform:scale(.9);opacity:1}to{transform:scale(1.25);opacity:0}}
 .bgm:focus-visible{outline:2px solid #94702e;outline-offset:3px}
 
@@ -824,27 +827,48 @@ fitCard();(document.fonts&&document.fonts.ready||Promise.resolve()).then(fitCard
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!opened)fitCard()},150)});
 
 /* ---------- petals ---------- */
-function petals(){if(reduce)return;const box=document.createElement('div');box.className='petals';box.setAttribute('aria-hidden','true');
+let petalBox=null;
+function buildPetals(){if(reduce||petalBox)return;const box=document.createElement('div');box.className='petals';box.setAttribute('aria-hidden','true');
   // muted petals and leaves: ivory, sage, dusty olive, soft beige-gold
   const cols=[['#f8f3e6','#e8dfc8'],['#dfe4cf','#bcc6a2'],['#c9cdae','#a3a982'],['#eee3cb','#d6c59e'],['#e9ecdc','#cdd3b6']];
   const PET='M10 25C5.5 22 2.5 16 3 10C3.4 5.5 6.4 3 8.6 4.2L10 6.4L11.4 4.2C13.6 3 16.6 5.5 17 10C17.5 16 14.5 22 10 25Z';
   const LEAF='M10 25.5C5 20 3.2 13 6 7C7.4 4 9 2.2 10 .8C11 2.2 12.6 4 14 7C16.8 13 15 20 10 25.5Z';
   let h='';
-  const nP=(navigator.hardwareConcurrency||4)<=4||(navigator.deviceMemory||8)<=3?14:24;
+  const nP=IOS?12:(navigator.hardwareConcurrency||4)<=4||(navigator.deviceMemory||8)<=3?14:24;
   for(let i=0;i<nP;i++){const leaf=i%2===1,c=leaf?cols[[1,2,4][i%3]]:cols[[0,3,0,4][i%4]],id='pg'+i,w=(leaf?10+rnd()*8:11+rnd()*9).toFixed(0);
     h+=`<span class="petal" style="--x:${(2+rnd()*92).toFixed(1)}%;--t:${(20+rnd()*9).toFixed(1)}s;--dl:${(rnd()*9).toFixed(2)}s;--s:${(3.2+rnd()*2).toFixed(1)}s;--r:${(8+rnd()*7).toFixed(1)}s;--w:${w}px"><i><svg viewBox="0 0 20 26"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><path d="${leaf?LEAF:PET}" fill="url(#${id})" stroke="rgba(110,105,70,.2)" stroke-width=".45"/>${leaf?'<path d="M10 24C10 18 10 10 10 3" fill="none" stroke="rgba(90,95,60,.28)" stroke-width=".5"/>':''}</svg></i></span>`}
-  box.innerHTML=h;document.body.appendChild(box);setTimeout(()=>box.remove(),40000)}
+  box.innerHTML=h;document.body.appendChild(box);petalBox=box}
+(window.requestIdleCallback||(f=>setTimeout(f,800)))(buildPetals,{timeout:2000});
+function petals(){buildPetals();if(!petalBox)return;const b=petalBox;b.classList.add('on');setTimeout(()=>b.remove(),40000)}
 
 /* ---------- open sound: soft piano harp arpeggio + string swell, same timbre as the music ---------- */
 // the reverb (the slow part) is built while the page is idle; the tap only resumes the context and schedules notes
-let SND=null;
-function prepSound(){if(SND)return SND;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;const ac=new C(),out=ac.createGain();out.gain.value=.6;
-  const len=Math.round(ac.sampleRate*2.8),rb=ac.createBuffer(2,len,ac.sampleRate);
-  for(let c=0;c<2;c++){const d=rb.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.8)}
-  const cv=ac.createConvolver(),dry=ac.createGain(),wet=ac.createGain();cv.buffer=rb;dry.gain.value=.7;wet.gain.value=.45;
-  out.connect(dry);out.connect(cv);cv.connect(wet);dry.connect(ac.destination);wet.connect(ac.destination);
-  return SND={ac,out}}catch(e){return null}}
-(window.requestIdleCallback||(f=>setTimeout(f,1200)))(prepSound,{timeout:2500});
+let SND=null,IR=null;
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+// reverb noise computed while idle, with no audio context (nothing touches audio before the first tap)
+function prepIR(){if(IR)return IR;const len=Math.round(48000*2.8);IR=[0,1].map(()=>{const d=new Float32Array(len);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.8);return d});return IR}
+(window.requestIdleCallback||(f=>setTimeout(f,1200)))(prepIR,{timeout:2500});
+// iPhone silent switch: ask for media playback BEFORE the audio context exists (iOS 17+),
+// or on older iOS keep a silent media element playing. Only ever called inside a tap.
+let silentEl=null;
+function unmuteIOS(){try{if(navigator.audioSession){try{navigator.audioSession.type='playback'}catch(e){}}
+  if(!IOS)return;if(!silentEl){const n=4000,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+    w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,16000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);for(let i=0;i<n;i++)v.setInt16(44+i*2,(i%2?1:-1),true);
+    silentEl=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));silentEl.loop=true;silentEl.playsInline=true;silentEl.preload='auto';silentEl.disableRemotePlayback=true;silentEl.setAttribute('x-webkit-airplay','deny')}
+  silentEl.play().catch(()=>{})}catch(e){}}
+// creates the one audio context, inside the tap
+function prepSound(){if(SND)return SND;try{unmuteIOS();const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
+  const ac=new C(),out=ac.createGain();out.gain.value=.6;const dry=ac.createGain();dry.gain.value=.7;out.connect(dry);dry.connect(ac.destination);
+  window.sharedAC=ac;SND={ac,out};
+  ac.onstatechange=()=>{if(ac.state!=='running'&&!document.hidden)ac.resume().catch(()=>{})};
+  const again=()=>{if(ac.state!=='running')ac.resume().catch(()=>{});if(silentEl&&silentEl.paused)silentEl.play().catch(()=>{})};
+  document.addEventListener('touchend',again,{passive:true});document.addEventListener('click',again);
+  // reverb joins two frames later: setting a convolver's buffer is slow, and the seal should already be moving
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{try{const ir=prepIR(),len=Math.min(ir[0].length,Math.round(ac.sampleRate*2.8)),rb=ac.createBuffer(2,len,ac.sampleRate);
+    for(let c=0;c<2;c++)rb.getChannelData(c).set(ir[c].subarray(0,len));
+    const cv=ac.createConvolver(),wet=ac.createGain();cv.buffer=rb;wet.gain.value=.45;out.connect(cv);cv.connect(wet);wet.connect(ac.destination)}catch(e){}}));
+  return SND}catch(e){return null}}
+document.addEventListener('visibilitychange',()=>{if(silentEl&&document.hidden)silentEl.pause()});
 function openSound(){const S=prepSound();if(!S)return;const {ac,out}=S;try{ac.resume();const t0=ac.currentTime+.04;
   const mtof=m=>440*Math.pow(2,(m-69)/12);
   function piano(t,m,v,dur){const f=mtof(m);[[1,1],[2,.28],[3,.08]].forEach(([k,a])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f*k;
@@ -855,11 +879,11 @@ function openSound(){const S=prepSound();if(!S)return;const {ac,out}=S;try{ac.re
   // gentle string swell underneath
   const lp=ac.createBiquadFilter(),g=ac.createGain();lp.type='lowpass';lp.frequency.value=1000;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.03,t0+.7);g.gain.linearRampToValueAtTime(0,t0+2.3);
   lp.connect(g);g.connect(out);[53,57,60,64].forEach(m=>[-6,6].forEach(dt=>{const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=mtof(m);o.detune.value=dt;o.connect(lp);o.start(t0);o.stop(t0+2.4)}));
-  setTimeout(()=>{ac.close();SND=null},5000)}catch(e){}}
+  }catch(e){}}
 
 /* ---------- open envelope ---------- */
-async function openEnv(ev){if(opened)return;opened=true;if(ev){openSound();window.bgmAfterOpen&&window.bgmAfterOpen(3.2)}
-  ov.classList.add('go');await wait(420);
+async function openEnv(ev){if(opened)return;opened=true;ov.classList.add('go');if(ev){openSound();window.bgmAfterOpen&&window.bgmAfterOpen(3.5,2.6)}
+  await wait(420);
   ov.classList.add('flip');petals();await wait(620);
   ov.classList.add('under');await wait(380);
   const r0=card.getBoundingClientRect(),o=ov.getBoundingClientRect(),lift=card.offsetHeight*.74;
@@ -883,27 +907,49 @@ env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDef
 ov.addEventListener('click',e=>{if(e.target===ov)openEnv(e)});
 if(new URLSearchParams(location.search).get('open')==='1'||location.hash==='#open')setTimeout(openEnv,900);
 
-/* ---------- background music (music/bgm.mp3, loops) ---------- */
-{const btn=$('bgm'),au=new Audio('music/bgm.mp3');au.loop=true;au.preload='auto';au.playsInline=true;
-  let ac=null,gain=null,on=false,timer=null;
-  // route through Web Audio so the volume can fade in and out (iOS ignores audio.volume)
-  function graph(){if(ac)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
-    ac=new C();gain=ac.createGain();gain.gain.value=0;ac.createMediaElementSource(au).connect(gain);gain.connect(ac.destination)}
-  function fadeTo(v,sec){if(!gain){au.volume=v;return}const t=ac.currentTime;gain.gain.cancelScheduledValues(t);gain.gain.setValueAtTime(gain.gain.value,t);gain.gain.linearRampToValueAtTime(v,t+sec)}
+/* ---------- background music (music/bgm.mp3, loops) ----------
+   Decoded ahead of time and played through the same Web Audio context as the opening chime,
+   so it can fade in under the chime's tail on the audio clock: no media element starting up
+   (which made iOS drop the sound for a moment), and no main-thread work at the hand-over. */
+{const btn=$('bgm'),SRC='music/bgm.mp3',VOL=.9,LS=.2;
+  let ac=null,buf=null,loading=null,gain=null,src=null,on=false,pos=.15,t0=0,pend=null,au=null;
+  const ctx=()=>{if(ac)return ac;prepSound();return ac=window.sharedAC||null};
+  function load(){if(loading)return loading;const O=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+    const c=ac||(O?new O(2,44100,44100):null);if(!c)return loading=Promise.reject(new Error('no audio'));
+    loading=fetch(SRC).then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()})
+      .then(ab=>new Promise((res,rej)=>c.decodeAudioData(ab,res,rej))).then(b=>buf=b);
+    loading.catch(()=>{});return loading}
+  // start downloading and decoding once the page has settled
+  addEventListener('load',()=>(window.requestIdleCallback||(f=>setTimeout(f,600)))(()=>load(),{timeout:2500}));
+  const out=()=>{if(!gain){gain=ac.createGain();gain.gain.value=0;gain.connect(ac.destination)}return gain};
+  const loopEnd=()=>Math.min(buf.duration,100.6);
+  function play(when,fade){const c=ac,g=out(),t=Math.max(c.currentTime+.03,when);
+    if(src){try{src.stop()}catch(e){}src.disconnect()}
+    src=c.createBufferSource();src.buffer=buf;src.loop=true;src.loopStart=LS;src.loopEnd=loopEnd();src.connect(g);
+    src.start(t,pos);t0=t;
+    g.gain.cancelScheduledValues(c.currentTime);g.gain.setValueAtTime(0,c.currentTime);
+    // ease-in curve: slow start, so it rises out of the chime instead of switching on
+    const n=32,curve=new Float32Array(n);for(let i=0;i<n;i++){const x=i/(n-1);curve[i]=VOL*(1-Math.cos(x*Math.PI))/2}
+    try{g.gain.setValueCurveAtTime(curve,t,fade)}catch(e){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(VOL,t+fade)}}
+  function where(){if(!src||!buf)return pos;const el=ac.currentTime-t0;if(el<0)return pos;
+    const L=loopEnd()-LS,p=pos+el;return p<loopEnd()?p:LS+((p-LS)%L)}
   const mark=()=>{btn.setAttribute('aria-pressed',on);btn.setAttribute('aria-label',on?'배경음악 끄기':'배경음악 켜기')};
-  // must be called from a tap; delay lets the envelope chime finish first
-  function start(delay=0){clearTimeout(timer);try{graph();ac&&ac.resume()}catch(e){}
-    if(delay>0){fadeTo(0,.05);au.pause();
-      // unlock playback during the tap, then rewind and start after the chime
-      au.play().then(()=>{au.pause();au.currentTime=0}).catch(()=>{});
-      timer=setTimeout(()=>{au.currentTime=0;au.play().then(()=>fadeTo(.9,2)).catch(()=>{on=false;mark()})},delay*1000)}
-    else au.play().then(()=>fadeTo(.9,1.2)).catch(()=>{on=false;mark()});
-    on=true;mark()}
-  function stop(){clearTimeout(timer);fadeTo(0,.5);setTimeout(()=>{if(!on)au.pause()},550);on=false;mark()}
-  btn.addEventListener('click',e=>{e.stopPropagation();on?stop():start()});
+  // plain media element, used only if Web Audio or decoding is not available
+  function fallback(){if(!au){au=new Audio(SRC);au.loop=true;au.playsInline=true}au.play().catch(()=>{on=false;mark()})}
+  // call from a tap (the context is resumed inside it); delay in seconds after the tap
+  function start(delay=0,fade=1.6){const c=ctx();on=true;mark();clearTimeout(pend);
+    if(!c){fallback();return}try{c.resume()}catch(e){}
+    const at=c.currentTime+delay;
+    if(buf)play(at,fade);
+    else load().then(()=>{if(on)play(Math.max(at,c.currentTime),Math.max(fade,2))}).catch(()=>{if(on)fallback()})}
+  function stop(){on=false;mark();if(au){au.pause();return}if(!src||!ac)return;const c=ac,t=c.currentTime;
+    pos=where();gain.gain.cancelScheduledValues(t);gain.gain.setValueAtTime(gain.gain.value,t);gain.gain.linearRampToValueAtTime(0,t+.6);
+    const s=src;src=null;try{s.stop(t+.65)}catch(e){}}
+  btn.addEventListener('click',e=>{e.stopPropagation();on?stop():start(0,1.2)});
   // pause when the page is hidden, resume when it comes back
-  document.addEventListener('visibilitychange',()=>{if(!on)return;if(document.hidden)au.pause();else au.play().catch(()=>{})});
-  window.bgmAfterOpen=delay=>start(delay)}
+  document.addEventListener('visibilitychange',()=>{if(!on)return;if(au){document.hidden?au.pause():au.play().catch(()=>{});return}
+    if(!ac)return;if(document.hidden)ac.suspend&&ac.suspend();else{if(silentEl)silentEl.play().catch(()=>{});ac.resume()}});
+  window.bgmAfterOpen=(delay,fade)=>start(delay,fade)}
 
 /* ---------- RSVP sheet ---------- */
 {const bg=$('shbg'),f=$('rsvpForm'),thx=$('thx');let n=1,last=null;
